@@ -1,4 +1,4 @@
-This page sums up a large amount of questions, along with accurate answers. If you cannot find your problem on this page, try searching the forum topic [http://www.minecraftforum.net/viewtopic.php?f=1023&t=27756](here).
+This page sums up a large amount of questions, along with accurate answers. If you cannot find your problem on this page, try searching the forum topic [here](http://www.minecraftforum.net/viewtopic.php?f=1023&t=27756).
 
 # General
 
@@ -12,7 +12,7 @@ Server wrappers are mods that do not modify the Minecraft server or its data fil
 The most up-to-date instructions can be found in the README file, supplied in the download. Most users can simply download and unzip SimpleServer into their existing Minecraft server folder, run SimpleServer once to install default settings, and then run it again to start the server.
 
 ## Why can't users connect to my server?
-First, make sure you [http://en.wikipedia.org/wiki/Rtfm](RTFM). If you don't correctly follow the installation instructions, it is your own fault. Second, verify that ipAddress=0.0.0.0 in simpleserver.properties. This setting is appropriate for almost all users (Yes that means you. Even if you think you need it, you don't. If you really needed it, you wouldn't be reading this FAQ. Believe me). Make sure that the port=##### specified in simpleserver.properties is forwarded for both your software firewall and your router firewall. Make sure that whitelist=false in simplserver.properties or all the users you wish to connect to your server are listed in simpleserver/white-list.txt (if whitelist=true). If these steps didn't work, tell someone.
+First, make sure you [RTFM](http://en.wikipedia.org/wiki/Rtfm). If you don't correctly follow the installation instructions, it is your own fault. Second, verify that ipAddress=0.0.0.0 in simpleserver.properties. This setting is appropriate for almost all users (Yes that means you. Even if you think you need it, you don't. If you really needed it, you wouldn't be reading this FAQ. Believe me). Make sure that the port=##### specified in simpleserver.properties is forwarded for both your software firewall and your router firewall. Make sure that whitelist=false in simplserver.properties or all the users you wish to connect to your server are listed in simpleserver/white-list.txt (if whitelist=true). If these steps didn't work, tell someone.
 
 ## Why won't SimpleServer start automatically on Windows XP?
 This is a known issue. Windows XP does not like how SimpleServer starts a process and hooks into its Input/Output stream. There is no known solution. Please invest in a Linux computer, a more recent version of Windows, or use a virtual machine.
