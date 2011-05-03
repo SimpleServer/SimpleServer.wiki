@@ -1,0 +1,22 @@
+## Introduction
+
+If you are already an experienced SimpleServer user, you might wonder, where the half of your configuration files is gone and what the hell this new permissions.xml is. The simple answer is - permissions.xml IS your old configuration - in a new format (plus some extras, but that comes later).
+The permissions.xml is probably the biggest change coming with SimpleServer 8.0, so you should take some time to become familiar with it.
+
+The first striking fact is - permissions.xml is, as already the filename says, an XML file. If you have no idea what this is, you might like to [read about it](http://en.wikipedia.org/wiki/XML). If you are lazy, here a Mini-Tutorial:
+What you need to know is that XML consists of elements enclosed in <> (brackets). Some of these elements might have a body in between an opening and closing tag. Example:
+`<a> some text </a>`. `<a>` is the opening tag, `some text` is the body and `</a>` is the closing tag. A closing tag is always the name of the opening tag, prepended with a slash. Elements without a body can be combined into a notation like `<a />`, making a closing tag unneccessary - you see, that the slash now is before the closing bracket. The body can also contain more such elements, so that XML allows to structure data precisely in a more or less human readable way. Elements can also have attributes - fields holding some value. Example: `<person firstname="adam" lastname="smith" />`. Here the attributes are firstname and lastname.
+
+This quick information should be enough to get you started hacking your permissions.xml, so now lets examine the different parts of permissions.xml...
+
+# Map-wide settings
+
+## Groups
+
+## Members
+
+## Commands
+
+## Blocks
+
+# Areas
