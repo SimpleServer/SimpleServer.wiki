@@ -3,7 +3,7 @@ Welcome to the SimpleServer wiki!
 ## User Guide
 * [[Installation]]
 * [[Commands]]
-* [[Settings]]
+* [[Configuration]]
 * [[FAQ]]
 
 ## Development Resources
