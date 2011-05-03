@@ -30,13 +30,15 @@ Set it back to 0.0.0.0
 
 ## How do I make myself Admin/Why do settings in .txt files not stick?
 After editing member-list.txt or any other SimpleServer.txt file, you must type reload into the console, or !reload in minecraft (if you are an Admin). This will reload the settings from all the text files. To make yourself Admin:
+
 * Open simpleserver/member-list.txt.
 * Add a line: yourname=4
 * Save the file.
 * Type reload into the server console.
 
 ## Why is SimpleServer overwriting my settings in server.properties?
-SimpleServer writes certain settings to server.properties based on their values in simpleserver.properties. It does this for two reasons
+SimpleServer writes certain settings to server.properties based on their values in simpleserver.properties. It does this for two reasons:
+
 * SimpleServer needs to enforce certain settings on the Minecraft server. Particularly the IP Address and Port settings. SimpleServer tunnels network traffic for Minecraft, so when users connect to your server, they're actually connecting to SimpleServer, which communicates with the Minecraft Server for you. In order for users to not be able to evade SimpleServer's user management features, the IP Address needs to be bound to localhost/127.0.0.1. In addition, the port needs to be different from the default Minecraft port so that SimpleServer can bind on that port.
 * Having all the most popular settings in simpleserver.properties allows users to easily modify their server settings without having to manage multiple properties files.
 
@@ -46,7 +48,7 @@ SimpleServer writes certain settings to server.properties based on their values 
 :'''A:''' For quick support to problems, follow these steps:
 1. Read the README file, it has a lot of useful information in how to set up SimpleServer.
 2. Read this FAQ. It is compiled from questions already asked in the forum, and might answer your question.
-3. Search the forum thread, chances are your question has already been asked. On the top left of the thread is a search box, [http://dl.dropbox.com/u/5656107/searchthedamnthread.png](USE IT)!
+3. Search the forum thread, chances are your question has already been asked. On the top left of the thread is a search box, [USE IT](http://dl.dropbox.com/u/5656107/searchthedamnthread.png)!
 4. Go to [pastebin.com](pastebin.com) and paste your simpleserver.properties file, and the output from the command window onto separate pages.
 5. Go to the SimpleServer forum topic. State clearly the problem you are having, what operating system you are using, the version of java you have, and the links you have to your files on pastebin.
 
