@@ -1,4 +1,4 @@
-This page sums up a large amount of questions, along with accurate answers. If you cannot find your problem on this page, try searching the forum topic [http://www.minecraftforum.net/viewtopic.php?f=1023&t=27756 here].
+This page sums up a large amount of questions, along with accurate answers. If you cannot find your problem on this page, try searching the forum topic [http://www.minecraftforum.net/viewtopic.php?f=1023&t=27756](here).
 
 # General
 
@@ -12,7 +12,7 @@ Server wrappers are mods that do not modify the Minecraft server or its data fil
 The most up-to-date instructions can be found in the README file, supplied in the download. Most users can simply download and unzip SimpleServer into their existing Minecraft server folder, run SimpleServer once to install default settings, and then run it again to start the server.
 
 ## Why can't users connect to my server?
-First, make sure you [[RTFM]]. If you don't correctly follow the installation instructions, it is your own fault. Second, verify that ipAddress=0.0.0.0 in simpleserver.properties. This setting is appropriate for almost all users (Yes that means you. Even if you think you need it, you don't. If you really needed it, you wouldn't be reading this FAQ. Believe me). Make sure that the port=##### specified in simpleserver.properties is forwarded for both your software firewall and your router firewall. Make sure that whitelist=false in simplserver.properties or all the users you wish to connect to your server are listed in simpleserver/white-list.txt (if whitelist=true). If these steps didn't work, tell someone.
+First, make sure you [http://en.wikipedia.org/wiki/Rtfm](RTFM). If you don't correctly follow the installation instructions, it is your own fault. Second, verify that ipAddress=0.0.0.0 in simpleserver.properties. This setting is appropriate for almost all users (Yes that means you. Even if you think you need it, you don't. If you really needed it, you wouldn't be reading this FAQ. Believe me). Make sure that the port=##### specified in simpleserver.properties is forwarded for both your software firewall and your router firewall. Make sure that whitelist=false in simplserver.properties or all the users you wish to connect to your server are listed in simpleserver/white-list.txt (if whitelist=true). If these steps didn't work, tell someone.
 
 ## Why won't SimpleServer start automatically on Windows XP?
 This is a known issue. Windows XP does not like how SimpleServer starts a process and hooks into its Input/Output stream. There is no known solution. Please invest in a Linux computer, a more recent version of Windows, or use a virtual machine.
@@ -46,9 +46,9 @@ SimpleServer writes certain settings to server.properties based on their values 
 :'''A:''' For quick support to problems, follow these steps:
 1. Read the README file, it has a lot of useful information in how to set up SimpleServer.
 2. Read this FAQ. It is compiled from questions already asked in the forum, and might answer your question.
-3. Search the forum thread, chances are your question has already been asked. On the top left of the thread is a search box, USE IT! [http://dl.dropbox.com/u/5656107/searchthedamnthread.png]
-4. Go to [pastebin.com] and paste your simpleserver.properties file, and the output from the command window onto separate pages.
-5. Go to the SimpleServer [http://www.minecraftforum.net/viewtopic.php?f=1023&t=27756 forum topic]. State clearly the problem you are having, what operating system you are using, the version of java you have, and the links you have to your files on pastebin.
+3. Search the forum thread, chances are your question has already been asked. On the top left of the thread is a search box, [http://dl.dropbox.com/u/5656107/searchthedamnthread.png](USE IT)!
+4. Go to [pastebin.com](pastebin.com) and paste your simpleserver.properties file, and the output from the command window onto separate pages.
+5. Go to the SimpleServer forum topic. State clearly the problem you are having, what operating system you are using, the version of java you have, and the links you have to your files on pastebin.
 
 ## When I exit my terminal session, the server closes. How do I fix this ? 
 Start screen with "screen -S minecraft". Then start the server (using launch.sh, etc.). Detach the screen by hitting Ctrl+a then d. Then you can logout. To get back to the server console, login and run screen with "screen -r minecraft".
