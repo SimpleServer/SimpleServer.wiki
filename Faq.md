@@ -1,0 +1,76 @@
+This page sums up a large amount of questions, along with accurate answers. If you cannot find your problem on this page, try searching the forum topic [http://www.minecraftforum.net/viewtopic.php?f=1023&t=27756 here].
+
+# General
+
+## What is SimpleServer?
+SimpleServer is a wrapper application that tunnels traffic to a local minecraft server. It provides extra functionality, grief protection, and admin functionality. SimpleServer launches and modifies traffic going to and from the minecraft server. It does not modify the server itself, and so it cannot provide a plugin/API/addon interface (such as within bukkit or hMod).
+
+## What is a Server Wrapper?
+Server wrappers are mods that do not modify the Minecraft server or its data files, but instead read its console output and supply console commands in order to add additional functionality. SimpleServer also wraps around the network traffic for minecraft, and thus acts as a proxy/tunnel as well.
+
+## How do I use SimpleServer?
+The most up-to-date instructions can be found in the README file, supplied in the download. Most users can simply download and unzip SimpleServer into their existing Minecraft server folder, run SimpleServer once to install default settings, and then run it again to start the server.
+
+## Why can't users connect to my server?
+First, make sure you [[RTFM]]. If you don't correctly follow the installation instructions, it is your own fault. Second, verify that ipAddress=0.0.0.0 in simpleserver.properties. This setting is appropriate for almost all users (Yes that means you. Even if you think you need it, you don't. If you really needed it, you wouldn't be reading this FAQ. Believe me). Make sure that the port=##### specified in simpleserver.properties is forwarded for both your software firewall and your router firewall. Make sure that whitelist=false in simplserver.properties or all the users you wish to connect to your server are listed in simpleserver/white-list.txt (if whitelist=true). If these steps didn't work, tell someone.
+
+## Why won't SimpleServer start automatically on Windows XP?
+This is a known issue. Windows XP does not like how SimpleServer starts a process and hooks into its Input/Output stream. There is no known solution. Please invest in a Linux computer, a more recent version of Windows, or use a virtual machine.
+
+# Settings
+
+## The MineCraft Server seems to be running on IP 127.0.0.1 or port 25566?
+This is correct, and is how SimpleServer, and other wrappers, work. You and your users connect to SimpleServer, and SimpleServer connects to the MineCraft Server. All connections are tunnelled through SimpleServer, which allows all its features to run. SimpleServer runs on port 25565 (the standard MineCraft port) to allow you to easily connect to it.
+
+## I'm trying to change my server settings in server.properties, but it's not working?
+To change the server properties, you need to edit simpleserver.properties, not server.properties. This file is overwritten by SimpleServer to allow it to control the server features. SimpleServer will overwrite the max-players, server-ip, port, online-mode and other settings.
+
+## I changed the setting ipAddress and now people can't connect?
+Set it back to 0.0.0.0
+
+## How do I make myself Admin/Why do settings in .txt files not stick?
+After editing member-list.txt or any other SimpleServer.txt file, you must type reload into the console, or !reload in minecraft (if you are an Admin). This will reload the settings from all the text files. To make yourself Admin:
+* Open simpleserver/member-list.txt.
+* Add a line: yourname=4
+* Save the file.
+* Type reload into the server console.
+
+## Why is SimpleServer overwriting my settings in server.properties?
+SimpleServer writes certain settings to server.properties based on their values in simpleserver.properties. It does this for two reasons
+* SimpleServer needs to enforce certain settings on the Minecraft server. Particularly the IP Address and Port settings. SimpleServer tunnels network traffic for Minecraft, so when users connect to your server, they're actually connecting to SimpleServer, which communicates with the Minecraft Server for you. In order for users to not be able to evade SimpleServer's user management features, the IP Address needs to be bound to localhost/127.0.0.1. In addition, the port needs to be different from the default Minecraft port so that SimpleServer can bind on that port.
+* Having all the most popular settings in simpleserver.properties allows users to easily modify their server settings without having to manage multiple properties files.
+
+#Errors
+
+## SimpleServer is not running properly / I am getting errors?
+:'''A:''' For quick support to problems, follow these steps:
+1. Read the README file, it has a lot of useful information in how to set up SimpleServer.
+2. Read this FAQ. It is compiled from questions already asked in the forum, and might answer your question.
+3. Search the forum thread, chances are your question has already been asked. On the top left of the thread is a search box, USE IT! [http://dl.dropbox.com/u/5656107/searchthedamnthread.png]
+4. Go to [pastebin.com] and paste your simpleserver.properties file, and the output from the command window onto separate pages.
+5. Go to the SimpleServer [http://www.minecraftforum.net/viewtopic.php?f=1023&t=27756 forum topic]. State clearly the problem you are having, what operating system you are using, the version of java you have, and the links you have to your files on pastebin.
+
+## When I exit my terminal session, the server closes. How do I fix this ? 
+Start screen with "screen -S minecraft". Then start the server (using launch.sh, etc.). Detach the screen by hitting Ctrl+a then d. Then you can logout. To get back to the server console, login and run screen with "screen -r minecraft".
+
+## Java does not exist on 64-Bit Windows?
+The 32-bit JRE does not properly register itself with 64-bit Windows. You can either add the JRE's path to your path variable (Advanced users only) or change launch.bat to:
+<pre>
+@echo off
+"%ProgramFiles(x86)%\Java\jre6\bin\java.exe" -Xmx256m -Xms32m -jar SimpleServer.jar
+pause
+</pre>
+
+## Error - 'java' is not recognised as an internal or external command
+Either you do not have Java installed, or it is not in your PATH variable. This [http://www.minecraftforum.net/viewtopic.php?f=10&t=160774 forum thread] explains more about this and how to do it.
+
+# Mods/Plugins
+
+## Can I install Plugins?
+As SimpleServer is a wrapper program, it does not directly use plugins. All the features available are based off the actual features of the vanilla MineCraft server. However, in using the "alternateJarFile=" setting in simpleserver.properties other modding systems can be used, such as Bukkit and hMod and it's variants. 
+
+## I'm trying to use SMP API!
+SMP API is no longer being developed, is is out of date, and won't work. If you want mods, try Bukkit or hMod.
+
+## How do I use SimpleServer with Bukkit/hMod/other?
+For most server mods such as Bukkit, hMod, etc you should first verify that the mod is working correctly by itself. Once you verify that the mod itself is working, install SimpleServer as instructed in README and before completing the final step (of starting the server) set "alternateJarFile=SERVERMOD.jar" in simplserver.properties where SERVERMOD.jar is replaced by the Mod jar file. For example, if your server mod application is called bukkit.jar, set alternateJarFile=bukkit.jar
