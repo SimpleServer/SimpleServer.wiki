@@ -1,4 +1,5 @@
 [[simpleserver.properties]]
+
 [[permissions.xml]]
 
 # Convenience
