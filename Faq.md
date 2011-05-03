@@ -65,7 +65,7 @@ pause
 </pre>
 
 ## Error - 'java' is not recognised as an internal or external command
-Either you do not have Java installed, or it is not in your PATH variable. This [http://www.minecraftforum.net/viewtopic.php?f=10&t=160774 forum thread] explains more about this and how to do it.
+Either you do not have Java installed, or it is not in your PATH variable. This [forum thread](http://www.minecraftforum.net/viewtopic.php?f=10&t=160774) explains more about this and how to do it.
 
 # Mods/Plugins
 
