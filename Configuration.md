@@ -14,7 +14,7 @@ Sometimes you might notice that you or your players need a whole set of items re
 
 the part called groups shall contain a group list as found in the permissions.xml. It says which groups are allowed to get the kit. What follows is the list of items and their amounts a player gets when demanding a this kit. You can find the item IDs in the Minecraft Wiki or give-alias-list.txt.
 
-# Server Customization
+# Customization
 
 ## helptext.txt
 If you are using custom mods or offering special features, you might like to inform new players about it. In this file you can add some text which is displayed additionally for players who issue the **!help** command (normally it just shows the available commands).
