@@ -45,7 +45,8 @@ SimpleServer writes certain settings to server.properties based on their values 
 #Errors
 
 ## SimpleServer is not running properly / I am getting errors?
-:'''A:''' For quick support to problems, follow these steps:
+For quick support to problems, follow these steps:
+
 1. Read the README file, it has a lot of useful information in how to set up SimpleServer.
 2. Read this FAQ. It is compiled from questions already asked in the forum, and might answer your question.
 3. Search the forum thread, chances are your question has already been asked. On the top left of the thread is a search box, [USE IT](http://dl.dropbox.com/u/5656107/searchthedamnthread.png)!
