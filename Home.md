@@ -1,5 +1,3 @@
-Welcome to the SimpleServer wiki!
-
 ## User Guide
 * [[Installation]]
 * [[Commands]]
