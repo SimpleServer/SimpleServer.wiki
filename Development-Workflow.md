@@ -17,5 +17,6 @@ Including new commands, options, config files and behavior
 1. Develop on a new branch
 1. Get feedback (if available)
 1. Merge into master branch
+1. Update the wiki reflecting your change or new feature (the documentation must not become outdated!)
 1. Delete old branch (it gets cluttered otherwise)
 1. Update zip file
