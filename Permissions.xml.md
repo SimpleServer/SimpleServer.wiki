@@ -12,7 +12,7 @@ This quick information should be enough to get you started hacking your permissi
 # Map-wide settings
 
 ## Groups
-The groups are specified within the <groups> Element. A group has the form:
+The groups are specified within the &lt;groups&gt; Element. A group has the form:
 
 `<group name="groupName" id="Number" color="clrStr" showTitle="true|false" ignoreChestlocks="true|false" />`
 
