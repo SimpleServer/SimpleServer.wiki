@@ -17,10 +17,14 @@ The groups are specified within the `<groups>` Element. A group has the form:
 `<group name="groupName" id="Number" color="clrStr" showTitle="true|false" ignoreChestlocks="true|false" />`
 
 `groupName` can hold any name you want the group to have (shown if `showTitle="true"`)
+
 The `id` must be a regular **integer number**, like 0,1,2,3,4,5...
+
 The `color` determines the color a player's name is seen in the chat depending of his group and has to be a hexadecimal digit - so valid values are **0-9** and **a-f** for the different colors.
+
 `showTitle` decides whether the group name is shown beside the player's name and can have one of the values **true** or **false**
-ignoreChestlocks should only be true for admin or mod groups. These have access to **ALL** chests, disregarding their locking state. It can also have a value of either **true** or **false**.
+
+`ignoreChestlocks` should only be true for admin or mod groups. These have access to **ALL** chests, disregarding their locking state. It can also have a value of either **true** or **false**.
 
 ## Members
 
