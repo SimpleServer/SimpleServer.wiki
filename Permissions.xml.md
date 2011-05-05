@@ -54,7 +54,7 @@ Now let's look in detail at the obligatory `allow` attribute. The `permissionStr
 
 `allow="1,3,5"` - Only the groups 1, 3 and 5 are allowed to use this command.
 
-`allow="2,4+"` - The group 2 and all groups higher-or-equal 4 can use this command. If you have groups **1,2,3,4,5,7,10** - **2,4,5 and 7** will be able to use this command.
+`allow="2,4+"` - The group 2 and all groups higher-or-equal 4 can use this command. If you have groups **1,2,3,4,5,7** - **2,4,5,7** will be able to use this command.
 
 `allow="-"` and `allow=""` mean the same thing - no group can use the command.
 
@@ -71,5 +71,21 @@ If you like, you can write `allow="-;baz"` instead, if that looks nicer to you, 
 Now, everytime you see `permissionString` in the following parts, you know that you can insert a group and/or nickname list as described here.
 
 ### Blocks
+The `<blocks>` element can have following optional attributes:
+
+`allowPlace="permissionString"`, `allowDestroy="permissionString"` and `allowUse="permissionString"`.
+
+If one of those is missing, SimpleServer assumes, that there are **no restrictions** concerning the action in question (block placement, digging and usage). The default global blocks setting looks loke this:
+`<blocks allowPlace="1+" allowDestroy="1+" allowUse="1+">
+<block id="7" allow="-" />
+</blocks>`
+
+As you see, only players in the groups >= 1 can interact with the world and noone is allowed to place TNT (id="7").
+
+Here you also see how to make exceptions to specific block types - you add a `<block>` element into the `<blocks>` container and override the setting for **block placement**. Note that you can not override the other actions for different block types, because SimpleServer does not know what kind of block the block being digged or used is.
+
+Now, for the single `<block>` elements you can also add the additional attribute `disallow="permissionString"`, to indicate who is explicitly **not** allowed to place such a block. Example:
+
+`<block id="1" allow="2+" disallow="10,12;foo" />` - here all groups >= 2 **except** the groups 10 and 12 and the player `foo` can place stone (id="1"). As you see, the disallow-attribute overrides the allow-attribute. You can use a combination of both attributes to achive quite complex permission settings, which might be especially useful, if you want to create areas...
 
 # Areas
