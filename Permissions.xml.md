@@ -36,9 +36,10 @@ Members are specified in the `<members>` element. A member definition tells Simp
 Where `group` shall be a valid id from a group you specified in the `<groups>` section, `name` shall be the **lowercase** nickname of the player and `address` shall be a well-formed IP address.
 
 If a player fits with both IP and nickname settings, the **higher** group is used.
+## Permissions
 
-## Commands
+### Commands
 
-## Blocks
+### Blocks
 
 # Areas
