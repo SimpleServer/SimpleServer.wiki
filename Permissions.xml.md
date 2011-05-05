@@ -76,9 +76,11 @@ The `<blocks>` element can have following optional attributes:
 `allowPlace="permissionString"`, `allowDestroy="permissionString"` and `allowUse="permissionString"`.
 
 If one of those is missing, SimpleServer assumes, that there are **no restrictions** concerning the action in question (block placement, digging and usage). The default global blocks setting looks loke this:
-`<blocks allowPlace="1+" allowDestroy="1+" allowUse="1+">
-<block id="7" allow="-" />
-</blocks>`
+`<blocks allowPlace="1+" allowDestroy="1+" allowUse="1+">`
+
+`<block id="7" allow="-" />`
+
+`</blocks>`
 
 As you see, only players in the groups >= 1 can interact with the world and noone is allowed to place TNT (id="7").
 
