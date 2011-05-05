@@ -149,6 +149,6 @@ The `<command>` elements within areas are only there to indicate permission stat
 
 Another interesting feature is that areas do not need to have subareas or permissions, so `<area name="My house" start="0,0" end="10,10" />` is also a perfectly valid area. The permissions are the same as in the parent area (or the global settings, if that area is top-level), so this area works just like a tag for players using the **!area** command, to inform them where they are.
 
-Now that should be everything you need to know to be able to decipher the given `area` example above...
+Now that should be everything you need to know to be able to decipher the given `area` example above and to create your own awesome area structures!
 
 Happy tinkering :)
