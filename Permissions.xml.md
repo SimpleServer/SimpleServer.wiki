@@ -5,7 +5,7 @@ The permissions.xml is probably the biggest change coming with SimpleServer 8.0,
 
 The first striking fact is - permissions.xml is, as already the filename says, an XML file. If you have no idea what this is, you might like to [read about it](http://en.wikipedia.org/wiki/XML). If you are lazy, here a Mini-Tutorial:
 What you need to know is that XML consists of elements enclosed in <> (brackets). Some of these elements might have a body in between an opening and closing tag. Example:
-`<a> some text </a>`. `<a>` is the opening tag, `some text` is the body and `</a>` is the closing tag. A closing tag is always the name of the opening tag, prepended with a slash. Elements without a body can be combined into a notation like `<a />`, making a closing tag unneccessary - you see, that the slash now is before the closing bracket. The body can also contain more such elements, so that XML allows to structure data precisely in a more or less human readable way. Elements can also have attributes - fields holding some value. Example: `<person firstname="adam" lastname="smith" />`. Here the attributes are firstname and lastname.
+`<a> some text </a>`. `<a>` is the opening tag, `some text` is the body and `</a>` is the closing tag. A closing tag is always the name of the opening tag, prepended with a slash. Elements without a body can be combined into a notation like `<a />`, making a closing tag unneccessary - you see, that the slash now is before the closing bracket. The body can also contain more such elements, so that XML allows to structure data precisely in a more or less human readable way by putting elements within elements (this is especially useful for the area permissions described below - it also was the reason for the format change in the first place). Elements can also have attributes - fields holding some value. Example: `<person firstname="adam" lastname="smith" />`. Here the attributes are firstname and lastname.
 
 This quick information should be enough to get you started hacking your permissions.xml, so now lets examine the different parts of permissions.xml...
 
@@ -92,3 +92,49 @@ Now, for the single `<block>` elements you can also add the additional attribute
 `<block id="1" allow="2+" disallow="10,12;foo" />` - here all groups >= 2 **except** the groups 10 and 12 and the player `foo` can place stone (id="1"). As you see, the disallow-attribute overrides the allow-attribute. You can use a combination of both attributes to achive quite complex permission settings, which might be especially useful, if you want to create areas...
 
 # Areas
+Now, with everything you learned above, we can move on to the probably most powerful and fun feature the permissions.xml has to offer - area permissions.
+
+Now first a definition of "area" - an area, in the SimpleServer jargon, is a part of the world where the permissions differ from the rest. The main purpose of areas is to make a kind of ownership for parts of the world possible. E.g. you have playerA who built a castle and doesn't want anyone else to mess with it and playerB who built a statue and is afraid of griefers.
+
+Now there are two solutions:
+**The simple one** - both of them would probably use the **!myarea** command to define 2 diagonally opposed corners of the rectangle they want to claim. The space in between would be marked in a way that no one else can do anything inside except themselves. This requires no further steps by the server administrator. SimpleServer ensures that such player areas can not be created within existing areas and only grants a single area with a size of max. 50x50x50 blocks. This way players can not do harm with areas by spamming them everywhere, etc.
+
+If a player saves an area with **!myarea**, an `<area>` entry within the `<areas>` element is created. The special thing about such areas is that they have an `owner` attribute containing the nickname of the creator. If you encounter such an area in your configuration, do not touch areas with a specified `owner` if you are not sure about what you do if you don't want to break the **!myarea** command. (If e.g. you remove the `owner` attribute, the player who created it will not be able to remove it anymore, as **!myarea** will think that he is not owning an area)
+
+**The powerful solution** - you as the server administrator, with full access to this configuration file, can create very interesting permission layouts - you can create huge areas for cities, put small areas for houses and their owners inside and set permissions for each of them exactly as you like. To do it, you need to know the anatomy of the `<area>` element (which is to be placed within the `<areas>` element). Lets look at yet another example:
+
+<pre>
+<area name="A cool name" start="0,0" end="100,100">
+  <permissions>
+    <commands>
+      <command name="teleport" allow="4+" disallow=";moron" />
+    </commands>
+    <blocks allowPlace="3" allowDestroy="4">
+      <block id="1" allow="2+;mason" disallow="5" />
+    </blocks>
+  </permissions>
+  <areas>
+    <area name="A subarea" start="10,10" end="30,40">
+      <permissions>
+        <blocks allowDestroy="2" />
+      </permissions>
+    </area>
+  </areas>
+</area>
+</pre>
+
+Looks quite difficult, doesn't it? But now let's take it apart. The `start` and `end` attributes are obligatory for an area and can either be in the format `"x,z"` or `"x,z,y"`. If you provide just 2 numbers, omitting the y value, the area will be declared on any height - from bedrock up into the sky. But if you provide a y-coordinate in both required attributes, the area will be a cube.
+
+The `start` and `end` coordinates shall be any two corners that would be NOT directly connected if you'd draw the rectangle you want to protect. 5,0 to 10,20 means that the area is from 5 to 10 on the x-axis and from 0 to 20 on the z-axis (this is important, so make sure you get it!).
+
+The `name` attribute is what is shown, if a player issues the **!area** command while being within this area. You can have spaces in the name (so an area can also be called like `name="North Pole"`).
+
+The `<area>` element itself can contain one `<permissions>` block as you know it from the global settings, with some minor differences, and another `<areas>` block, containing more areas which are seen as subareas of this area. **Subareas inherit the settings from the parent area if not overridden**, so you only need to specify the **difference** between the subarea and the parent in the subarea settings.
+
+The `<command>` elements within areas are only there to indicate permission state changes, so the only allowed attributes are `name`, `allow` and `disallow`. The `disallow` attribute can be used with commands within areas for the ability to negate the settings of a parent area, but note that you can not use `disallow` in the global command settings. Stuff like `aliases`, `hidden` and `forward` can not be changed within areas (that would not even make sense), so these attributes should not be set in areas.
+
+Another interesting feature is that areas do not need to have subareas or permissions, so `<area name="My house" start="0,0" end="10,10" />` is also a perfectly valid area. The permissions are the same as in the parent area (or the global settings, if that area is top-level), so this area works just like a tag for players using the **!area** command, to inform them where they are.
+
+Now that should be everything you need to know to be able to decipher the given `area` example above...
+
+Happy tinkering :)
