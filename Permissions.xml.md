@@ -97,11 +97,15 @@ Now, with everything you learned above, we can move on to the probably most powe
 Now first a definition of "area" - an area, in the SimpleServer jargon, is a part of the world where the permissions differ from the rest. The main purpose of areas is to make a kind of ownership for parts of the world possible. E.g. you have playerA who built a castle and doesn't want anyone else to mess with it and playerB who built a statue and is afraid of griefers.
 
 Now there are two solutions:
-**The simple one** - both of them would probably use the **!myarea** command to define 2 diagonally opposed corners of the rectangle they want to claim. The space in between would be marked in a way that no one else can do anything inside except themselves. This requires no further steps by the server administrator. SimpleServer ensures that such player areas can not be created within existing areas and only grants a single area with a size of max. 50x50x50 blocks. This way players can not do harm with areas by spamming them everywhere, etc.
+**The simple one**:
 
-If a player saves an area with **!myarea**, an `<area>` entry within the `<areas>` element is created. The special thing about such areas is that they have an `owner` attribute containing the nickname of the creator. If you encounter such an area in your configuration, do not touch areas with a specified `owner` if you are not sure about what you do if you don't want to break the **!myarea** command. (If e.g. you remove the `owner` attribute, the player who created it will not be able to remove it anymore, as **!myarea** will think that he is not owning an area)
+Both of them would probably use the **!myarea** command to define 2 diagonally opposed corners of the rectangle they want to claim. The space in between would be marked in a way that no one else can do anything inside except themselves. This requires no further steps by the server administrator. SimpleServer ensures that such player areas can not be created within existing areas and only grants a single area with a size of max. 50x50x50 blocks. This way players can not do harm with areas by spamming them everywhere, etc.
 
-**The powerful solution** - you as the server administrator, with full access to this configuration file, can create very interesting permission layouts - you can create huge areas for cities, put small areas for houses and their owners inside and set permissions for each of them exactly as you like. To do it, you need to know the anatomy of the `<area>` element (which is to be placed within the `<areas>` element). Lets look at yet another example:
+If a player saves an area with **!myarea**, an `<area>` entry within the `<areas>` element is created. The special thing about such areas is that they have an `owner` attribute containing the nickname of the creator. If you encounter such an area in your configuration, do not touch areas with a specified `owner` if you are not sure about what you do, or you might break the **!myarea** command. (If e.g. you remove the `owner` attribute, the player who created it will not be able to remove it anymore, as **!myarea** will think that he is not owning an area, this area effectively becoming an admin-managed area)
+
+**The powerful solution**:
+
+You as the server administrator, with full access to this configuration file, can create very interesting permission layouts - you can create huge areas for cities, put small areas for houses and their owners inside and set permissions for each of them exactly as you like. To do it, you need to know the anatomy of the `<area>` element (which is to be placed within the `<areas>` element). Lets look at yet another example:
 
 `<area name="A cool name" start="0,0" end="100,100">`
 
