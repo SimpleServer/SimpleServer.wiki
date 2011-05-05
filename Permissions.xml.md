@@ -27,6 +27,15 @@ The `color` determines the color a player's name is seen in the chat depending o
 `ignoreChestlocks` should only be true for admin or mod groups. These have access to **ALL** chests, disregarding their locking state. It can also have a value of either **true** or **false**.
 
 ## Members
+Members are specified in the `<members>` element. A member definition tells SimpleServer which group is to be assigned to a player. There are two types of members you can define here - based on nickname or based on the IP. The two common definitions are:
+
+`<player name="nickname" group="id" />`
+
+`<ip address="X.X.X.X" group="id" />`
+
+Where `group` shall be a valid id from a group you specified in the `<groups>` section, `name` shall be the **lowercase** nickname of the player and `address` shall be a well-formed IP address.
+
+If a player fits with both IP and nickname settings, the **higher** group is used.
 
 ## Commands
 
