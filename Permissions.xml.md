@@ -9,7 +9,8 @@ What you need to know is that XML consists of elements enclosed in <> (brackets)
 
 This quick information should be enough to get you started hacking your permissions.xml, so now lets examine the different parts of permissions.xml...
 
-# Map-wide settings
+# Global settings
+Global settings work on the whole world map, opposed to area settings (see below).
 
 ## Groups
 The groups are specified within the `<groups>` Element. A group has the form:
