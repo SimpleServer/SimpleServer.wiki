@@ -103,25 +103,23 @@ If a player saves an area with **!myarea**, an `<area>` entry within the `<areas
 
 **The powerful solution** - you as the server administrator, with full access to this configuration file, can create very interesting permission layouts - you can create huge areas for cities, put small areas for houses and their owners inside and set permissions for each of them exactly as you like. To do it, you need to know the anatomy of the `<area>` element (which is to be placed within the `<areas>` element). Lets look at yet another example:
 
-<pre>
-<area name="A cool name" start="0,0" end="100,100">
-  <permissions>
-    <commands>
-      <command name="teleport" allow="4+" disallow=";moron" />
-    </commands>
-    <blocks allowPlace="3" allowDestroy="4">
-      <block id="1" allow="2+;mason" disallow="5" />
-    </blocks>
-  </permissions>
-  <areas>
-    <area name="A subarea" start="10,10" end="30,40">
-      <permissions>
-        <blocks allowDestroy="2" />
-      </permissions>
-    </area>
-  </areas>
-</area>
-</pre>
+`<area name="A cool name" start="0,0" end="100,100">`
+`  <permissions>`
+`    <commands>`
+`      <command name="teleport" allow="4+" disallow=";moron" />`
+`    </commands>`
+`    <blocks allowPlace="3" allowDestroy="4">`
+`      <block id="1" allow="2+;mason" disallow="5" />`
+`    </blocks>`
+`  </permissions>`
+`  <areas>`
+`    <area name="A subarea" start="10,10" end="30,40">`
+`      <permissions>`
+`        <blocks allowDestroy="2" />`
+`      </permissions>`
+`    </area>`
+`  </areas>`
+`</area>`
 
 Looks quite difficult, doesn't it? But now let's take it apart. The `start` and `end` attributes are obligatory for an area and can either be in the format `"x,z"` or `"x,z,y"`. If you provide just 2 numbers, omitting the y value, the area will be declared on any height - from bedrock up into the sky. But if you provide a y-coordinate in both required attributes, the area will be a cube.
 
