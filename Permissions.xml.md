@@ -76,6 +76,7 @@ The `<blocks>` element can have following optional attributes:
 `allowPlace="permissionString"`, `allowDestroy="permissionString"` and `allowUse="permissionString"`.
 
 If one of those is missing, SimpleServer assumes, that there are **no restrictions** concerning the action in question (block placement, digging and usage). The default global blocks setting looks loke this:
+
 `<blocks allowPlace="1+" allowDestroy="1+" allowUse="1+">`
 
 `<block id="7" allow="-" />`
