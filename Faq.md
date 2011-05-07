@@ -28,13 +28,8 @@ To change the server properties you need to edit simpleserver.properties, not se
 ### I changed the setting ipAddress and now people can't connect?
 Set it back to 0.0.0.0
 
-### How do I make myself Admin/Why do settings in .txt files not stick?
-After editing member-list.txt or any other SimpleServer.txt file, you have to type reload into the console, or !reload in minecraft (if you are an admin). This will reload the settings from all the text files. To make yourself admin:
-
-* Open simpleserver/member-list.txt.
-* Add a line: yourname=4
-* Save the file.
-* Type reload into the server console.
+### Why do settings in the configuration files not stick?
+After editing any SimpleServer configuration file, you have to type reload into the console, or /reload in minecraft (if you are an admin). This will reload the settings from all the text files
 
 ### Why is SimpleServer overwriting my settings in server.properties?
 SimpleServer writes certain settings to server.properties based on their values in simpleserver.properties. It does this for two reasons:
