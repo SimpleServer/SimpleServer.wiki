@@ -20,16 +20,16 @@ This is a known issue. Windows XP does not like how SimpleServer starts a proces
 ## Settings
 
 ### The MineCraft Server seems to be running on IP 127.0.0.1 or port 25566?
-This is correct, and is how SimpleServer, and other wrappers, work. You and your users connect to SimpleServer, and SimpleServer connects to the MineCraft Server. All connections are tunnelled through SimpleServer, which allows all its features to run. SimpleServer runs on port 25565 (the standard MineCraft port) to allow you to easily connect to it.
+This is correct and is how SimpleServer and other wrappers work. You and your users connect to SimpleServer and SimpleServer connects to the MineCraft Server. All connections are tunnelled through SimpleServer, which allows all its features to run. SimpleServer runs on port 25565 (the standard MineCraft port) to allow you to easily connect to it.
 
 ### I'm trying to change my server settings in server.properties, but it's not working?
-To change the server properties, you need to edit simpleserver.properties, not server.properties. This file is overwritten by SimpleServer to allow it to control the server features. SimpleServer will overwrite the max-players, server-ip, port, online-mode and other settings.
+To change the server properties you need to edit simpleserver.properties, not server.properties. This file is overwritten by SimpleServer to allow it to control the server features. SimpleServer will overwrite the max-players, server-ip, port, online-mode and other settings.
 
 ### I changed the setting ipAddress and now people can't connect?
 Set it back to 0.0.0.0
 
 ### How do I make myself Admin/Why do settings in .txt files not stick?
-After editing member-list.txt or any other SimpleServer.txt file, you must type reload into the console, or !reload in minecraft (if you are an Admin). This will reload the settings from all the text files. To make yourself Admin:
+After editing member-list.txt or any other SimpleServer.txt file, you have to type reload into the console, or !reload in minecraft (if you are an admin). This will reload the settings from all the text files. To make yourself admin:
 
 * Open simpleserver/member-list.txt.
 * Add a line: yourname=4
@@ -39,7 +39,7 @@ After editing member-list.txt or any other SimpleServer.txt file, you must type 
 ### Why is SimpleServer overwriting my settings in server.properties?
 SimpleServer writes certain settings to server.properties based on their values in simpleserver.properties. It does this for two reasons:
 
-* SimpleServer needs to enforce certain settings on the Minecraft server. Particularly the IP Address and Port settings. SimpleServer tunnels network traffic for Minecraft, so when users connect to your server, they're actually connecting to SimpleServer, which communicates with the Minecraft Server for you. In order for users to not be able to evade SimpleServer's user management features, the IP Address needs to be bound to localhost/127.0.0.1. In addition, the port needs to be different from the default Minecraft port so that SimpleServer can bind on that port.
+* SimpleServer needs to enforce certain settings on the Minecraft server. Particularly the IP Address and port settings. SimpleServer tunnels network traffic for Minecraft, so when users connect to your server, they're actually connecting to SimpleServer, which communicates with the Minecraft Server for you. In order for users to not be able to evade SimpleServer's user management features, the IP Address needs to be bound to localhost/127.0.0.1. In addition, the port needs to be different from the default Minecraft port so that SimpleServer can bind on that port.
 * Having all the most popular settings in simpleserver.properties allows users to easily modify their server settings without having to manage multiple properties files.
 
 ## Errors
@@ -75,5 +75,8 @@ As SimpleServer is a wrapper program, it does not directly use plugins. All the 
 ### I'm trying to use SMP API!
 SMP API is no longer being developed, is is out of date, and won't work. If you want mods, try Bukkit or hMod.
 
-### How do I use SimpleServer with Bukkit/hMod/other?
+### Does SimpleServer work with Bukkit?
+Yes, there is an entire section on this topic: [[Bukkit]]
+
+### How do I use SimpleServer with hMod/other?
 For most server mods such as Bukkit, hMod, etc you should first verify that the mod is working correctly by itself. Once you verify that the mod itself is working, install SimpleServer as instructed in README and before completing the final step (of starting the server) set "alternateJarFile=SERVERMOD.jar" in simplserver.properties where SERVERMOD.jar is replaced by the Mod jar file. For example, if your server mod application is called bukkit.jar, set alternateJarFile=bukkit.jar
