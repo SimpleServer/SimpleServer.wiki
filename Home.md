@@ -2,6 +2,7 @@
 * [[Installation]]
 * [[Commands]]
 * [[Configuration]]
+* [[Bukkit guide|Bukkit]]
 * [[FAQ]]
 
 ## Development Resources
