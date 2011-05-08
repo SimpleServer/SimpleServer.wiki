@@ -5,7 +5,7 @@
 * These are just guidelines, do what you think is best.
 
 ## Coding Standards
-* Use 2 spaces for indenting, not tabs! Otherwise it'll be a mess.
+* Set your IDE/editor to use 2 spaces for indenting, not tabs! Otherwise it'll be a mess.
 * When adding new features, try to build self-sufficient modules, loosely bound with the server, so that each module is more or less independent, hence replaceable and testable.
 
 ## Workflow
