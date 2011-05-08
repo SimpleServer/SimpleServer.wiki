@@ -55,7 +55,7 @@ Now let's look in detail at the obligatory `allow` attribute. The `permissionStr
 
 `allow="1,3,5"` - Only the groups 1, 3 and 5 are allowed to use this command.
 
-`allow="2,4+"` - The group 2 and all groups higher-or-equal 4 can use this command. If you have groups **1,2,3,4,5,7** - **2,4,5,7** will be able to use this command.
+`allow="2-3,5+"` - The group range 2-3 and all groups >= 4 can use this command. If you have groups **1,2,3,4,5,7,8** - **2,3,5,7,8** will be able to use this command.
 
 `allow="-"` and `allow=""` mean the same thing - no group can use the command.
 
