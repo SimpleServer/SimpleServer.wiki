@@ -21,7 +21,7 @@ The groups are specified within the `<groups>` Element. A group has the form:
 
 The `id` must be a regular **integer number**, like 0,1,2,3,4,5...
 
-The `color` determines the color a player's name is seen in the chat depending of his group and has to be a hexadecimal digit - so valid values are **0-9** and **a-f** for the different colors.
+The `color` determines the color a player's name is seen in the chat depending of his group and has to be a hexadecimal digit - so valid values are **0-9** and **a-f** for the different colors. You may refer to [this page](http://wiki.vg/Chat) to get an idea about the color encodig.
 
 `showTitle` decides whether the group name is shown beside the player's name and can have one of the values **true** or **false**
 
