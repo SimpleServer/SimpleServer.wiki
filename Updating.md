@@ -6,7 +6,8 @@
 ## Update to a new version of minecraft_server.jar
 This is very easy. SimpleServer automatically recognizes if the _minecraft_server.jar_ file is missing and then downloads the latest release. 
 
-1. So just delete the old _minecraft_server.jar_ and relaunch SimpleServer (make sure you stopped it before). 
+1. First stop the server with the `stop` command.
+1. Now just delete the old _minecraft_server.jar_ and relaunch SimpleServer. 
 1. It then downloads the latest release and starts it automatically.
 
 If this for some reason doesn't work, you have to manually download the latest release from [minecraft.net](http://www.minecraft.net/download.jsp) and put it into your SimpleServer folder.
