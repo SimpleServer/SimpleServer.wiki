@@ -1,5 +1,6 @@
 ## User Guide
 * [[Installation]]
+* [[Updating]]
 * [[Commands]]
 * [[Configuration]]
 * [[Bukkit guide|Bukkit]]
