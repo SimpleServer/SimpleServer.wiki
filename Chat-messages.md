@@ -58,3 +58,10 @@ In the class ```Player``` we have some methods to send a message to the player r
 
 The idea is to pass all variable elements of a chat message with the optional ```args``` parameter. The use of _varargs_ allows passing multiple arguments separately instead of having to build an array manually.
 Moreover colors should always be set by using the parameter ```color``` of the methods mentioned above and not by manually inserting a color escape sequence to the message.
+
+### Allowed Characters
+Note that by far not every character of UTF-8 is supported in the minecraft chat. You can only use the following characters in Chat messages:
+
+```" !\"#$%&'()*+,-./0123456789:;```
+```<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_abcdefghijklmnopqrstuvwxyz```
+```{|}~⌂ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»"```
