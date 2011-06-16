@@ -42,7 +42,7 @@ We use the following color codes for different kind of messages:
 * ```YELLOW```
     Player joins or leaves
 
-Moreover every playername is colored according to the color specified in [permissions.xml](https://github.com/SimpleServer/SimpleServer/wiki/Permissions.xml) as chat color of his group. Please try to use the same coloring scheme for your own commits to SimpleServer.
+Moreover every playername is colored according to the color specified in [permissions.xml|Permissions.xml] as chat color of his group. Please try to use the same coloring scheme for your own commits to SimpleServer.
 
 ## Send Messages
 In the class ```Player``` we have some methods to send a message to the player represented through a specific Player Object. These are:
