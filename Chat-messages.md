@@ -63,5 +63,9 @@ Moreover colors should always be set by using the parameter ```color``` of the m
 Note that by far not every character of UTF-8 is supported in the minecraft chat. You can only use the following characters in Chat messages:
 
 ```" !\"#$%&'()*+,-./0123456789:;```
+
 ```<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_abcdefghijklmnopqrstuvwxyz```
+
 ```{|}~⌂ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»"```
+
+Other characters could cause the player to disconnect and the client to die.
