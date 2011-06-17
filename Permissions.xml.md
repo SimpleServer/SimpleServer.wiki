@@ -49,7 +49,7 @@ The `<commands>` element contains the permissions and settings for all available
 
 The `aliases`-attribute is optional and can be set to a list of comma seperated names, which should also refer to this command (here - `cmd` and `comd` will both invoke the `command`-command.
 
-the `<command>` element can also have 2 optional attributes, which are set to **false** as default - you can set `hidden="true"` and `forward="true"`. If you set **hidden**, the command will not be shown, when using the **!help** command (but is still useable). If you set **forward**, the command will be forwarded to the mod you are using (e.g. Bukkit).
+the `<command>` element can also have 2 optional attributes, which are set to **false** as default - you can set `hidden="true"` and `forward="true"` or `forward="only"`. If you set **hidden**, the command will not be shown, when using the **!help** command (but is still useable). If you set **forward**, the command will be forwarded to the mod you are using (e.g. Bukkit). The difference between `forward="true"` and `forward="only"` is, that with `forward="true"` the command is still executed by SimpleServer, whereas with `forward="only"`, the execution on SimpleServer is completely disabled and only the mod is responsible for parsing and execution.
 
 Now let's look in detail at the obligatory `allow` attribute. The `permissionString` is the crucial part of the element, telling SimpleServer who is allowed to use this command. Because it's very flexible, let's look at some examples:
 
