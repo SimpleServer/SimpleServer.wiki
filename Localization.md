@@ -10,7 +10,7 @@ Every message SimpleServer sends in chat or notifies player with can be localize
 * Swedish (sv)
 
 ## Changing the language
-The preferred language can be set in the *simpleserver.properties* file with the `serverLanguage` option. Use the language codes listed above (e.g. `en`).
+The preferred language can be set in the *simpleserver.properties* file with the `serverLanguage` option. You need to use the language codes listed above (e.g. `en`).
 
 ## Translating
 SimpleServer is open and can be translated by anyone.
