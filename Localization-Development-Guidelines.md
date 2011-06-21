@@ -16,6 +16,6 @@ Developing shouldn't be slowed down by localization, therefore we need some simp
  * Methods used very often should have a second localized version (e.g. `sendMessage`)
 
 ## How it works
-The class Translation (or whatever) is singleton and has no language defined. It implements the `t` method which at the beginning just returns the string passed to it. When the Server class successfully loaded the options it sets the language of the Translation object. It then looks for the file *<language>.lang* in the external and internal localization folder and loads its contents.
+The class `Translations` is singleton and has no language defined. It implements the `t` method which at the beginning just returns the string passed to it. When the Server class successfully loaded the options it sets the language of the Translation object. It then looks for the file *<language>.lang* in the external and internal localization folder and loads its contents.
 
 Each time a new version is released our IRC bot Herobrine creates the *template.json* file from the newest source code. This file is used by the tool mentioned earlier. He also includes the localization repo in the build so everyone gets the latest translations. This way there won't be any translation files in the main repo.
