@@ -12,7 +12,8 @@ After the codebase gets updated there are missing translations. The translators 
 ## Developing
 Developing shouldn't be slowed down by localization, therefore we need some simple tools:
 
- * A static method `String t(String default, String ... args)`
+ * A static method `String t(String key)` for loading the translation itself
+ * A static method `String t(String key, Object... args)` for loading translated & formatted messages
  * Methods used very often should have a second localized version (e.g. `sendMessage`)
 
 ## How it works
