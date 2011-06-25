@@ -1,4 +1,4 @@
-**This page describes a feature not present in the latest release!**
+**This page describes a feature present in source code, but not present in the latest stable release!**
 ***
 
 
