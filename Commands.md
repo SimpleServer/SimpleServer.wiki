@@ -44,6 +44,7 @@
 * `/unmute PLAYER` -- Allow the named player to use normal chat again
 * `/unwhitelist PLAYER` -- Remove player from server access list
 * `/visit PLAYER` -- Teleport to the player if he agrees with ok
+* `/warp [list|remove|add] [name]` -- Use and manage warp points
 * `/warpmeto PLAYER` -- Teleport to the named player
 * `/warptome PLAYER` -- Teleport the named player to you
 * `/whitelist PLAYER` -- Add player to server access list
