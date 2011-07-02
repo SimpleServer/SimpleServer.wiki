@@ -8,7 +8,6 @@
 
 ## Special Features
 * [[Custom Authentication]]
-* [[Bot Control]]
 
 ## Development Resources
 * [[Development Workflow]]
