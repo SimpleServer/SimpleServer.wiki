@@ -6,6 +6,10 @@
 * [[Bukkit guide|Bukkit]]
 * [[FAQ]]
 
+## Special Features
+* [[Custom Authentication]]
+* [[Bot Control]]
+
 ## Development Resources
 * [[Development Workflow]]
 * [[Chat Messages|Chat-messages]]
