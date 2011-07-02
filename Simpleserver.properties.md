@@ -33,6 +33,7 @@
 * `pvp` Allow players to attack one-another.
 * `rconPassword` Password for RCON
 * `rconPort` Port for RCON
+* `serverLanguage` Language code for localization. See [[Localization]].
 * `showListOnConnect` Show a list of connected players when joining
 * `spawnAnimals` Spawn passive mobs
 * `spawnMonsters` Spawn hostile mobs
