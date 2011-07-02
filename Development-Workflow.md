@@ -24,3 +24,6 @@ Including new commands, options, config files and behavior
 1. Update the wiki reflecting your change or new feature (the documentation must not become outdated!)
 1. Delete old branch (it gets cluttered otherwise)
 1. Update zip file
+
+## Localization Development
+see [[Localization Development Guidelines]]
