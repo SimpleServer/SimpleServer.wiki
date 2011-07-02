@@ -4,6 +4,9 @@ see [[simpleserver.properties]]
 ## Permissions
 see [[permissions.xml]] guide
 
+## Localization
+see [[Localization]]
+
 ## Convenience
 ### give-alias-list.txt
 In this file you find the list of aliases you can use when you issue the **!give** or **!giveplayer** command. This list should already include most of the stuff you might like to have, but if it is missing something, you can add an entry by appending a line of the form
@@ -26,6 +29,3 @@ You can write it down in this file and players can see it when they use the **!r
 
 ### motd.txt
 The Message Of The Day (MOTD) is something the server displays to every player on every login. You might like to put some fresh news concerning your server here and update it regulary. This message is also shown when the command **!motd** is used.
-
-### language.properties
-If the main conversation language on your server is not English, you might like to display messages in your preferred language. In this file you find some messages for different situations. Feel free to replace the English text on the right, so that the message will be shown translated to your players. In the future we might extend the list of translateable messages.
