@@ -84,7 +84,7 @@ If one of those is missing, SimpleServer assumes, that there are **no restrictio
 
 `</blocks>`
 
-As you see, only players in the groups >= 1 can interact with the world and noone is allowed to place TNT (id="7"). (All block ids can be found [here](http://www.minecraftwiki.net/wiki/Data_values))
+As you see, only players in the groups >= 1 can interact with the world and noone is allowed to place bedrock (id="7"). (All block ids can be found [here](http://www.minecraftwiki.net/wiki/Data_values))
 
 Here you also see how to make exceptions to specific block types - you add a `<block>` element into the `<blocks>` container and override the setting for **block placement**. Note that you can not override the other actions for different block types, because SimpleServer does not know what kind of block the block being digged or used is.
 
