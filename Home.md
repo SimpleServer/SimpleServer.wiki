@@ -3,7 +3,6 @@
 * [[Updating]]
 * [[Commands]]
 * [[Configuration]]
-* [[Localization]]
 * [[Bukkit guide|Bukkit]]
 * [[FAQ]]
 
