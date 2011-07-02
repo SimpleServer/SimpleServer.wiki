@@ -13,7 +13,7 @@ After the codebase gets updated there might be missing translations. The transla
 Developing isn't slowed down by localization at any time and there are easy methods for getting translations which should be used for all messages/notifications the player receives. Those methods are:
 
  * A `Translations.t(String key)` method for loading the translation directly (should be used with a static import)
- * A `Translation.t(String key, Object... args)` method for loading translated & formatted messages (should be used with a static import)
+ * A `Translations.t(String key, Object... args)` method for loading translated & formatted messages (should be used with a static import)
  * Methods used very often for output for players have a Localized version (e.g. `Player.addTMessage(String msg)`)
 
 ## How it works
