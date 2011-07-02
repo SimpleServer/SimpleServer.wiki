@@ -1,7 +1,3 @@
-**This page describes a feature present in source code, but not present in the latest stable release!**
-***
-
-
 Every message SimpleServer displays in-game can be localized (i.e. translated) in any language.
 
 ### Currently available languages
