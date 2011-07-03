@@ -9,7 +9,7 @@ see [[Localization]]
 
 ## Convenience
 ### give-alias-list.txt
-In this file you find the list of aliases you can use when you issue the **!give** or **!giveplayer** command. This list should already include most of the stuff you might like to have, but if it is missing something, you can add an entry by appending a line of the form
+In this file you find the list of aliases you can use when you issue the **/give** or **/giveplayer** command. This list should already include most of the stuff you might like to have, but if it is missing something, you can add an entry by appending a line of the form
 `aliasname=ItemOrBlockID` where aliasname is the name you want to use and ItemOrBlockID is a valid ID of a giveable block or item (you can find all the values [here](http://www.minecraftwiki.net/wiki/Data_values))
 
 ### kit-list.txt
@@ -21,11 +21,11 @@ the part called groups shall contain a group list as found in the permissions.xm
 ## Customization
 
 ### helptext.txt
-If you are using custom mods or offering special features, you might like to inform new players about it. In this file you can add some text which is displayed additionally to players who issue the **!help** command (normally it just shows the available commands).
+If you are using custom mods or offering special features, you might like to inform new players about it. In this file you can add some text which is displayed additionally to players who issue the **/help** command (normally it just shows the available commands).
 
 ### rules.txt
 Your server certainly has some rules, like no griefing, etc.
-You can write it down in this file and players can see it when they use the **!rule** command.
+You can write it down in this file and players can see it when they use the **/rule** command.
 
 ### motd.txt
-The Message Of The Day (MOTD) is something the server displays to every player on every login. You might like to put some fresh news concerning your server here and update it regulary. This message is also shown when the command **!motd** is used.
+The Message Of The Day (MOTD) is something the server displays to every player on every login. You might like to put some fresh news concerning your server here and update it regulary. This message is also shown when the command **/motd** is used.
