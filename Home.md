@@ -1,4 +1,4 @@
-## User Guide
+## User Guides
 * [[Installation]]
 * [[Updating]]
 * [[Commands]]
