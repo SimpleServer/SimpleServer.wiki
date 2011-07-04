@@ -25,7 +25,7 @@ If you are using custom mods or offering special features, you might like to inf
 
 ### rules.txt
 Your server certainly has some rules, like no griefing, etc.
-You can write it down in this file and players can see it when they use the **/rule** command.
+You can write it down in this file and players can see it when they use the **/rules** command.
 
 ### motd.txt
 The Message Of The Day (MOTD) is something the server displays to every player on every login. You might like to put some fresh news concerning your server here and update it regulary. This message is also shown when the command **/motd** is used.
