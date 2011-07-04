@@ -1,6 +1,6 @@
 1. Make sure you have installed the Java Runtime Enviroment properly. [Here](http://www.minecraftwiki.net/wiki/Tutorials/Setting_up_a_server#Verifying_and_Installing_the_Latest_Java) is a tutorial.
-1. Download the [latest Simpler Server Wrapper](https://github.com/SimpleServer/SimpleServer/archives/master) and unzip it where you like.
-1. Run launch.bat if you are a windows user and launch.sh if you are a Linux or Mac user to start the server for the first time. Simpleserver will issue some warnings about missing files, will create all neccessary configuration files and try to download the latest minecraft_server.jar automatically.
+1. Download the [latest SimpleServer Wrapper](https://github.com/SimpleServer/SimpleServer/archives/master) package and unzip it where you like.
+1. Run launch.bat if you are a Windows user and launch.sh if you are a Linux or Mac user to start the server for the first time. SimpleServer will issue some warnings about missing files, will create all necessary configuration files and try to download the latest minecraft_server.jar automatically.
 If the download of minecraft_server.jar fails, you have to download it [here](http://www.minecraft.net/download/minecraft_server.jar) and put it into the directory containing the SimpleServer.jar.
 1. Now stop the server again by typing "stop" into the server console.
 1. Open simpleserver.properties and adjust the values as needed. This can only be done when the server is not running.
