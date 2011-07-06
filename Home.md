@@ -3,6 +3,7 @@
 * [[Updating]]
 * [[Commands]]
 * [[Configuration]]
+* [[Backup guide|Backups]]
 * [[Bukkit guide|Bukkit]]
 * [[FAQ]]
 
