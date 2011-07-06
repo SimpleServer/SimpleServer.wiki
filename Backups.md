@@ -8,5 +8,6 @@ In the *config/* folder the Simple Server configuration files are stored. Those 
 ## Restoring to an older backup
 1. Stop the server before restoring.
 1. Extract the archive file that you will be restoring to.
-1. Move the contents of *config/* folder to *simpleserver/* folder with exception for the *simpleserver.properties* which needs to be moved to the folder in which the SimpleServer.jar is in.
+1. Move the contents of *config/* folder to *simpleserver/* folder.
+  * *simpleserver.properties* needs to be moved to the folder in which the SimpleServer.jar is in instead.
 1. Move all the other files and folders just the way they are to the *world/* folder.
