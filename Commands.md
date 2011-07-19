@@ -3,14 +3,18 @@
 * Type `/help <command>` to get help for a specific command
 
 ## Command Reference
+* `/adminregister NAME PW` -- Register a player for custAuth
 * `/area` -- Show the name of current area
 * `/backup` -- Backup the map
 * `/ban PLAYER [REASON]` -- Kick and ban the named player
 * `/banip IPADDRESS` -- Kick and ban players with this IP
+* `/external` -- External command
+* `/give` -- Spawn items for players
 * `/give ITEM[:DAMAGE] [AMOUNT]` -- Spawn items for yourself
 * `/giveplayer PLAYER ITEM [AMOUNT]` -- Spawn items for another player
 * `/gps [PLAYER]` -- Display block coordinates of named player or yourself
 * `/help [COMMAND]` -- List commands or get help for one command
+* `/home [help|set|delete|public|private|ilist|list|invite|uninvite] [name]` -- Teleport to and manage your home
 * `/idbehold` -- Make tools work instantly for yourself
 * `/iddqd` -- Make yourself invulnerable to other players attacks
 * `/kick PLAYER [REASON]` -- Kick the named player from the server
