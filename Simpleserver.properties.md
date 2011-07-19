@@ -51,3 +51,6 @@
 * `useXincgc` Use the Xincgc argument for better performance
 * `viewDistance` Change how big area is sent/updated for the players
 * `worldSeed` The seed that the world will use; if left empty, a random seed will be used
+
+## Hidden options
+* `disableAddressFactory` Disable the LocalAddressFactory
