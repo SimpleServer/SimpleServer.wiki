@@ -14,7 +14,7 @@
 * `/giveplayer PLAYER ITEM [AMOUNT]` -- Spawn items for another player
 * `/gps [PLAYER]` -- Display block coordinates of named player or yourself
 * `/help [COMMAND]` -- List commands or get help for one command
-* `/home [help|set|delete|public|private|ilist|list|invite|uninvite] [name]` -- Teleport to and manage your home
+* `/home [COMMAND] [NAME]` -- Teleport to and manage your home
 * `/idbehold` -- Make tools work instantly for yourself
 * `/iddqd` -- Make yourself invulnerable to other players attacks
 * `/kick PLAYER [REASON]` -- Kick the named player from the server
