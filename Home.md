@@ -9,6 +9,7 @@
 
 ## Special Features
 * [[Custom Authentication]]
+* [[NBT Utility|NBT]]
 
 ## Development Resources
 * [[Development Workflow]]
