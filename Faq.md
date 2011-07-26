@@ -17,6 +17,9 @@ First, make sure you [RTFM](http://en.wikipedia.org/wiki/Rtfm). If you don't cor
 ### Why won't SimpleServer start automatically on Windows XP?
 This is a known issue. Windows XP does not like how SimpleServer starts a process and hooks into its Input/Output stream. There is no known solution. Please invest in a Linux computer, a more recent version of Windows, or use a virtual machine.
 
+### Why can't I issue commands in game?
+Press 'T' first.
+
 ## Settings
 ### How to make myself admin?
 To make yourself admin, add `<player name="younickname" group="5" />` within the `<members>` section of the permissions.xml.
