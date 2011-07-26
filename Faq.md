@@ -18,7 +18,7 @@ First, make sure you [RTFM](http://en.wikipedia.org/wiki/Rtfm). If you don't cor
 This is a known issue. Windows XP does not like how SimpleServer starts a process and hooks into its Input/Output stream. There is no known solution. Please invest in a Linux computer, a more recent version of Windows, or use a virtual machine.
 
 ### Why can't I issue commands in game?
-Press 'T' first.
+Press the chat key first (standard is 'T').
 
 ## Settings
 ### How to make myself admin?
