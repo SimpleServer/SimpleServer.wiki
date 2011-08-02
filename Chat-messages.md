@@ -44,6 +44,11 @@ We use the following color codes for different kind of messages:
 
 Moreover every playername is colored according to the color specified in [[permissions.xml|Permissions.xml]] as chat color of his group. Please try to use the same coloring scheme for your own commits to SimpleServer.
 
+## Message wrapping
+SimpleServer wraps each sent message if the option `msgWrap` is set to `true`. The wrapping tries to choose whitespaces as wrappoints and does not split words if it's not necessary. Wrapping happens at least after 60 characters. (including color codes)
+
+If you use bukkit with SimpleServer it is possible that messages are wrapped by both SimpleServer and bukkit. Since bukkit performs hardwraps after a certain amount of characters it interfers with the wrapmethod of SimpleServer and you have to disable SimpleServer wrapping by setting `msgWrap=false` in _simpleserver.properties_.
+
 ## Send Messages
 In the class ```Player``` we have some methods to send a message to the player represented through a specific Player Object. These are:
 
