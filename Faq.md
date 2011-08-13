@@ -1,4 +1,4 @@
-This page sums up a large amount of questions, along with accurate answers. If you cannot find your problem on this page, try searching the forum topic [here](http://www.minecraftforum.net/viewtopic.php?f=1023&t=27756).
+This page sums up a large amount of questions, along with accurate answers. If you cannot find your problem on this page, try searching the forum topic [here](http://www.minecraftforum.net/viewtopic.php?f=1023&t=336496).
 
 ## General
 
