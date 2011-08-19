@@ -3,7 +3,6 @@
 * Type `/help <command>` to get help for a specific command
 
 ## Command Reference
-* `/adminregister NAME PW` -- Register a player for custAuth
 * `/area` -- Show the name of current area
 * `/backup` -- Backup the map
 * `/ban PLAYER [REASON]` -- Kick and ban the named player
