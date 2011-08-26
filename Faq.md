@@ -68,6 +68,9 @@ pause
 ### Error - 'java' is not recognised as an internal or external command
 Either you do not have Java installed, or it is not in your PATH variable. This [forum thread](http://www.minecraftforum.net/viewtopic.php?f=10&t=160774) explains more about this and how to do it.
 
+### What can I do if everytime someone tries to connect it takes several seconds before he spawns on the servre?
+This maybe is caused by the AddressFactory in SimpleServer. Try adding `disableAddressFactory=true` into your _simpleserver.properties_.
+
 ## Mods/Plugins
 
 ### Can I install Plugins?
