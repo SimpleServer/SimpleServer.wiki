@@ -82,5 +82,8 @@ SMP API is no longer being developed, is is out of date, and won't work. If you 
 ### Does SimpleServer work with Bukkit?
 Yes, there is an entire section on this topic: [[Bukkit]]
 
+### Does SimpleServer work with other mods?
+Yes, most mods based on ModLoaderMP and some others are supported. Some of them are listed [[here|Mods]].
+
 ### How do I use SimpleServer with hMod/other?
 For most server mods such as Bukkit, hMod, etc you should first verify that the mod is working correctly by itself. Once you verify that the mod itself is working, install SimpleServer as instructed in README and before completing the final step (of starting the server) set "alternateJarFile=SERVERMOD.jar" in simplserver.properties where SERVERMOD.jar is replaced by the Mod jar file. For example, if your server mod application is called bukkit.jar, set alternateJarFile=bukkit.jar
