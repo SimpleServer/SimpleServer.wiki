@@ -3,7 +3,7 @@ SimpleServer is perfectly suited to work with Bukkit.
 ## Installation
 * Copy the CraftBukkit.jar into the same directory as SimpleServer.jar
 * Edit the simpleserver.properties file 
-    * Change the line `alternativeJarFile=` to `alternativeJarFile=CraftBukkit.jar` 
+    * Change the line `alternativeJarFile=` to `alternativeJarFile=craftbukkit-0.0.1-SNAPSHOT.jar`  (or how else your bukkit .jar is named)
     * Change `msgWrap=false` to `msgWrap=true`
 
 ## Configuration
