@@ -1,4 +1,4 @@
-This page sums up a large amount of questions, along with accurate answers. If you cannot find your problem on this page, try searching the forum topic [here](http://www.minecraftforum.net/viewtopic.php?f=1023&t=336496).
+This page sums up a large amount of questions, along with accurate answers. If you cannot find your problem on this page, try searching the forum topic [here](http://www.minecraftforum.net/viewtopic.php?f=1023&t=336496) or join us in our irc channel at *irc.euirc.net#SimpleServer*. ([direct link to mibbit](http://www.mibbit.com/?server=irc.euirc.net&channel=%23SimpleServer))
 
 ## General
 
@@ -22,7 +22,8 @@ Press the chat key first (standard is 'T').
 
 ## Settings
 ### How to make myself admin?
-To make yourself admin, add `<player name="younickname" group="5" />` within the `<members>` section of the permissions.xml.
+Just type `setgroup YOURNICKNAME 5` into the server console where `YOURNICKNAME` is your minecraft nick name.
+Alternatively add `<player name="younickname" group="5" />` within the `<members>` section of the *permissions.xml*.
 Note that 5 is the admin group if you have a DEFAULT config, if you converted from the old SimpleServer version, the admin/owner group is most likely 4 (you can see it in the `<groups>` section).
 
 ### The MineCraft Server seems to be running on IP 127.0.0.1 or port 25566?
@@ -53,6 +54,10 @@ For quick support to problems, follow these steps:
 3. Search the forum thread, chances are your question has already been asked. On the top left of the thread is a search box, [USE IT](http://dl.dropbox.com/u/5656107/searchthedamnthread.png)!
 4. Go to [pastebin.com](pastebin.com) and paste your simpleserver.properties file, and the output from the command window onto separate pages.
 5. Go to the SimpleServer forum topic. State clearly the problem you are having, what operating system you are using, the version of java you have, and the links you have to your files on pastebin.
+
+### When starting the server it says "FAILED TO BIND TO PORT!"
+This most likely is caused due to a unclean shutdown (or there really is a server already running on that port). Make sure you always use the `stop` command in the server console to stop SimpleServer.
+To fix this, kill all java processes or restart your computer and try again.
 
 ### When I exit my terminal session, the server closes. How do I fix this ? 
 Start screen with "screen -S minecraft". Then start the server (using launch.sh, etc.). Detach the screen by hitting Ctrl+a then d. Then you can logout. To get back to the server console, login and run screen with "screen -r minecraft".
