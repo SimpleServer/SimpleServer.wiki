@@ -144,7 +144,7 @@ not := ! | ~ | ¬
 * `id`: A comma-separated list of single block IDs and ranges of them.
 
 ### Notes
-* `block` tags override the `all blocks` tag.
+* `block` tags override the `allblocks` tag.
 * `block` tags must not include IDs already defined by another `block` tag in the same container.
 * Forbidding the usage of blocks also restricts placing or destroying blocks.
 
