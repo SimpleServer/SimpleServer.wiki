@@ -49,6 +49,7 @@ not := ! | ~ | ¬
 
 ### Notes
 * Make sure to properly escape values (see example).
+* Unlike the properties in *simpleserver.properties* those can be changed while the server is running.
 
 
 <a name="groups" />
@@ -94,7 +95,6 @@ not := ! | ~ | ¬
 
 ### Notes
 * If a player matches botch a `player` and an `ip` tag the higher group is used.
-* Unlike the properties in *simpleserver.properties* those can be changed while the server is running.
 
 
 <a name="commands" />
