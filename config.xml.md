@@ -217,7 +217,7 @@ not := ! | ~ | ¬
 * Placing bedrock: *
 * Using chests: *
 
-#### Purple
+### Purple&nbsp;
 * Placing bedrock: 3+
 * Using chests: -
 
