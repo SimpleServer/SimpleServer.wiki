@@ -1,4 +1,5 @@
 ## Content
+* [Permission Syntax](#permission-syntax)
 * [Properties](#properties)
 * [Groups](#groups)
 * [Players](#players)
@@ -7,6 +8,36 @@
 * [Chests](#chests)
 * [Areas](#areas)
 
+
+<a name="permission-syntax" />
+## Permission Syntax
+### Formal definition
+```
+permission := <groups> | <groups>;<players>
+groups := <groupEntry> | <groupEntry>,<groups> | -
+groupEntry := <group> | <not><group> | *
+group := <id> | <id>+ | <id>-<id>
+id := group ID
+players := <playerEntry> | <playerEntry>,<players>
+playerEntry := <player> | <not><player>
+player := player name
+not := ! | ~ | ¬
+```
+
+### Examples
+```
+* : everyone
+- : nobody
+3 : members of group 3
+3+ : members of groups with ID 3 or higher
+1-3 : members of groups with ID between 1 and 3 (including the endpoints)
+1,3,5 : member of the groups 1,3 and 5
+!3 : everyone except members of group 3
+1-5,!3 : members of the groups 1 through 5 excluding group 3
+;Notch : only Notch
+;!Notch : everyone except Notch
+1+;Notch;!sadimusi : everyone in groups with ID 1 or greater plus Notch, but not sadimusi
+```
 
 <a name="properties" />
 ## Properties
@@ -150,7 +181,7 @@
 * `area`
 
 ### Notes
-* The y coordinate for areas can be omitted which defaults to 0 for `start` and 128 for `end`.
+* The y coordinate for areas can be omitted which defaults to 0 for `start` and 127 for `end`.
 * Areas must be inside a `dimension` tag.
 
 ### Inheritance
