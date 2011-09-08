@@ -192,16 +192,16 @@ not := ! | ~ | ¬
 ### Example
 ```
 <config>
-  <block id="7" allow="-" />
+  <block id="7" place="-" />
   <dimension name="earth">
     <area start="0,0" end="32,32" name="A">
-      <block id="7" allow="3+" />
+      <block id="7" place="3+" />
       <area start="24,8" end="40,24" name="C">
         <chests allow="-" />
       </area>
     </area>
     <area start="16,16" end="48,48" name="B">
-      <block id="7" allow="*" />
+      <block id="7" place="*" />
     </area>
   </dimension>
 </config>
