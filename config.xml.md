@@ -42,7 +42,7 @@ not := ! | ~ | ¬
 <a name="properties" />
 ## Properties
 ### Syntax
-```
+```xml
 <property name="messageFormat">§%3$s&lt;%1$s&gt;\u00A7f</property>
 <property name="useSlashes"><true /></property>
 ```
@@ -55,7 +55,7 @@ not := ! | ~ | ¬
 <a name="groups" />
 ## Groups
 ### Syntax
-```
+```xml
 <group id="3" name="Trusted" color="f">
   <ignoreChestLocks />
   <ignoreAreas />
@@ -85,7 +85,7 @@ not := ! | ~ | ¬
 <a name="players" />
 ## Players
 ### Syntax
-```
+```xml
 <player group="5">Notch</player>
 <ip group="5">127.0.0.1</ip>
 ```
@@ -100,7 +100,7 @@ not := ! | ~ | ¬
 <a name="commands" />
 ## Commands
 ### Syntax
-```
+```xml
 <command name="warp" allow="1+">
   <rename>teleport</rename>
   <alias>tp</alias>
@@ -131,7 +131,7 @@ not := ! | ~ | ¬
 <a name="blocks" />
 ## Blocks
 ### Syntax
-```
+```xml
 <allblocks destroy="1+" place="1+" use="1+" give="*" />
 <block id="1-10,12" place="2+" give="2+" />
 ```
@@ -152,7 +152,7 @@ not := ! | ~ | ¬
 <a name="chests" />
 ## Chests
 ### Syntax
-```
+```xml
 <chests allow="1+" />
 ```
 
@@ -164,12 +164,12 @@ not := ! | ~ | ¬
 ## Areas
 ### Syntax
 
-```
+```xml
 <dimension name="earth">
   ...
 </dimension>
 <area start="0,0,0" end="16,64,16" name="my area" priority="5">
-...
+ ...
 </area>
 ```
 
@@ -190,7 +190,7 @@ not := ! | ~ | ¬
 * If in any container (`dimension` or `area`) there are multiple areas a block or player is in only the one with the highest priority is considered. If the priority is equal the one defined earlier is used.
 
 ### Example
-```
+```xml
 <config>
   <block id="7" place="-" />
   <dimension name="earth">
@@ -224,7 +224,7 @@ not := ! | ~ | ¬
 ### Coordinates
 Areas include the blocks at the start and end coordinate.
 
-```
+```xml
 <area start="0,0" end="0,1" name="blue" />
 <area start="2,0" end="3,3" name="orange" />
 ```
