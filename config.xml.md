@@ -50,7 +50,7 @@
 * It is recommended to order groups by their power for easier permission management.
 
 
-<a name="palyers" />
+<a name="players" />
 ## Players
 ### Syntax
 ```
