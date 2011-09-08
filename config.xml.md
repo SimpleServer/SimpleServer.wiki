@@ -69,7 +69,7 @@ not := ! | ~ | ¬
 ### Attributes
 * `id`: Unique ID
 * `name`: Name displayed in chat
-* `color`: 
+* `color`: A  [[color code|Chat-messages]]
 * `ignoreChestLocks`: Group members can open and destroy all locked chests.
 * `ignoreAreas`: Group members can build and destroy blocks in any area.
 * `showTitle`: The group's name is displayed in every chat message.
