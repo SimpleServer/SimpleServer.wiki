@@ -3,6 +3,7 @@ see [[simpleserver.properties]]
 
 ## Permissions
 see [[permissions.xml]] guide
+or [[config.xml]] for newer installiations
 
 ## Localization
 see [[Localization]]
