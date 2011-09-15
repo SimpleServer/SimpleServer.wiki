@@ -54,4 +54,3 @@
 
 ## Hidden options
 * `disableAddressFactory` Disable the LocalAddressFactory
-* `forwardChat` forward all chat messages to the server (8.3)
