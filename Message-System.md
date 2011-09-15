@@ -1,14 +1,14 @@
-With SimpleServer 8.3 a new great feature comes to all users. The improved MessageSystem.
+With SimpleServer 8.3 a new great feature comes to all users. The improved message system.
 
 ## What it's all about
-The new MessageSystem directly controls every sent Chat Message inside SimpleServer and is no longer depending on the chat System of vanilla. (or whatever server you use in the backend) This allows SimpleServer to bring some neat features to you and can slightly increase the performance since no chat packets have to take the turn through another server in the background.
+The new message system directly controls every sent chat message inside SimpleServer and is no longer depending on the chat system of vanilla. (or whatever server you use in the backend) This allows SimpleServer to bring some neat features to you and can slightly increase the performance since no chat packets have to take the turn through another server in the background.
 
 ## What's new
 Basically you can use the chat as before. Just write and get messages as you always did.
-Some of you may have used special chat features like the localChat or privateChat before. But now the whole messageSystem is based on different chat forms and you can switch between them.
+Some of you may have used special chat features like the localChat or privateChat before. But now the whole message system is based on different chat forms and you can switch between them.
 
-### chatForms
-The list below contains all current chatForms, their according command (and standard alias with omitted arguments) and a short description.
+### chat rooms
+The list below contains all current chat rooms, their according command (and standard alias with omitted arguments) and a short description.
 
 * __GlobalChat__, `/global MESSAGE`, _chat with all online players_
 * __PrivateChat__, `/tell PLAYER MESSAGE` or `/t`, _chat with only one player_
@@ -19,10 +19,10 @@ The list below contains all current chatForms, their according command (and stan
 
 Of course the sender itself can see each sent message regardless of whether he or she would match the filter condition. (so if you're on Earth and use `/d Nether How's it going down there?` you youself of course can see the message as well as everybody in the Nether)
 
-### Change your default chatForm
-Sometimes you want to use a special chatForm over longer time for multiple consecutive (or nearly consecutive) messages. Therefor we added the possibility to change the standard chatForm (we also say chatMode). By default every player starts in the _GlobalChat_-Mode when he joins the server. That means that every message he normally sends in the chat is sent as if he would have written `/global MESSAGE`.
+### Change your default chat room
+Sometimes you want to use a special chat room over longer time for multiple consecutive (or nearly consecutive) messages. Therefor we added the possibility to change the standard chat room (we also say chatMode). By default every player starts in the _GlobalChat_ room when he joins the server. That means that every message he normally sends in the chat is sent as if he would have written `/global MESSAGE`.
 
-With the new `/chat CHATMODE` command you can change that behaviour to every existing chatForm. The `/chat` command can be used in the following ways:
+With the new `/chat CHATMODE` command you can change that behaviour to every existing chat room. The `/chat` command can be used in the following ways:
 
 * `/chat global`
 * `/chat private PLAYER`
@@ -31,9 +31,9 @@ With the new `/chat CHATMODE` command you can change that behaviour to every exi
 * `/chat area`
 * `/chat dimension [DIMENSION]`
 
-As intuitively clear it changes the chatMode to the according chatForm explained above. After changing the chatMode every message is only sent to the players that matches the filter the selected chatForm applies. (so after a `/chat private sadimusi` only sadimusi will get your further chat messages)
+As intuitively clear it changes the chatMode to the according chat room explained above. After changing the chatMode every message is only sent to the players that matches the filter the selected chat room applies. (so after a `/chat private sadimusi` only sadimusi will get your further chat messages)
 
-Of course you still can (and should) use the direct chatForm commands to sometimes send messages to other groups of players or even all players (that's why there is the `/global` command, that might appears a bit stranely at first view)
+Of course you still can (and should) use the direct chat room commands to sometimes send messages to other groups of players or even all players (that's why there is the `/global` command, that might appears a bit stranely at first view)
 
 This new command is kind of a improved `/localtoggle` which we removed with 8.3 since it's no longer needed.
 
@@ -74,7 +74,7 @@ The message formats are normal [java format strings](http://download.oracle.com/
 
 Those formats make use of placeholders like _%1$s_, %2$s_ and so on. The integer is the identifier to which we refer in the following section listing the different parameters that belong to each placeholder of a special property:
 
-* `logMessageFormat` is by default `%1$s-&gt;%2$s: %3$s` where the parameters are _sender name_, _detailed chatForm_ (e.g. a playername, a groupId or a dimension name like 'Nether'), _message_
-* `msgForwardFormat` is by default `%2$s`, where the parameters are _detailed chatForm_, _message_
+* `logMessageFormat` is by default `%1$s-&gt;%2$s: %3$s` where the parameters are _sender name_, _detailed chat room_ (e.g. a playername, a groupId or a dimension name like 'Nether'), _message_
+* `msgForwardFormat` is by default `%2$s`, where the parameters are _detailed chat room_, _message_
 * `msgFormat` is by default `§%3$s&lt;%1$s&gt;§f`, where the parameters are _sender name_, _group name_, _group color_ (the message is appended afterwards)
 * `msgTitleFormat` is by default `§%3$s&lt;[%2$s]%1$s&gt;§f`, where the parameters are the same as in `msgFormat`
