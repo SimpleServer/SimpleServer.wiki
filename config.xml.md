@@ -145,6 +145,7 @@ not := ! | ~ | ¬
 
 ### Notes
 * `block` tags override the `allblocks` tag.
+* The attributes `use` and `destroy` are not allowed in `block` tags.
 * `block` tags must not include IDs already defined by another `block` tag in the same container.
 * Forbidding the usage of blocks also restricts placing or destroying blocks.
 
