@@ -9,6 +9,7 @@
 
 ## Special Features
 * [[Custom Authentication]]
+* [[Exports]]
 * [[Message System|Message-System]]
 * [[NBT Utility|NBT]]
 
