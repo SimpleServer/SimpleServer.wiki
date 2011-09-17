@@ -7,6 +7,7 @@ This export provides login information so you can use them for other services on
 
  * __File name:__ _custAuthData.txt_
  * __Location:__ _simpleserver/exports/_
+ * __Option:__ _enableCustAuthExport_ (default it `false`)
  * __Format:__ `playerName=groupId,passwordHash`
 
 Entries are sorted ascending by playerName, which are stored in lower case.
