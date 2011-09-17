@@ -2,8 +2,10 @@
 see [[simpleserver.properties]]
 
 ## Permissions
-see [[permissions.xml]] guide
-or [[config.xml]] for newer installiations
+As of SimpleServer 8.3 the _permission.xml_ was replaced by the new and better _config.xml_.
+See the [[config.xml]] guide for more instructions.
+
+(or see the old guide for [[permissions.xml]])
 
 ## Localization
 see [[Localization]]
