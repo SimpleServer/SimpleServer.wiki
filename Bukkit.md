@@ -8,11 +8,11 @@ SimpleServer is perfectly suited to work with Bukkit.
     * Add `<forwardUnknownCommands />` to all groups you want to use CraftBukkit commands.
 
 ## Configuration
-You can use the permissions of SimpleServer to control the execution of Bukkit commands. Simply add the command to the [[Permissions.xml]] file like this:
+You can use the permissions of SimpleServer to control the execution of Bukkit commands. Simply add the command to the [[config.xml]] file like this:
 ```
 <command name="worldedit" allow="3+" />
 ```
-For an explanation on the syntax see the [[Permissions.xml]] guide.
+For an explanation on the syntax see the [[config.xml]] guide.
 
 ## FAQ
 ### `/time` or `/give` stopped working
