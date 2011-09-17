@@ -59,4 +59,4 @@ function generateHash($pw, $playerName){
 }
 ?>
 ```
-See the documentation of the [hash function](http://ch.php.net/manual/de/function.hash.php) for detailed information.
+See the documentation of the php [hash() function](http://ch.php.net/manual/de/function.hash.php) for detailed information.
