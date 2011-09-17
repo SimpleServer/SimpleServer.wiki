@@ -17,22 +17,30 @@ SimpleServer uses a relatively secure hashing method to store passwords. Like th
 The exact method of hashing in SimpleServer is best shown by the java code used for it:
 
 ```java
-private byte[] generateHash(String pw, String playerName) {
+public byte[] getHash(String pw, String playerName) {
   byte[] salt = getSHA(playerName.toLowerCase().getBytes());
   byte[] pwArray = pw.getBytes();
   byte[] toHash = new byte[salt.length + pwArray.length];
   System.arraycopy(pwArray, 0, toHash, 0, pwArray.length);
   System.arraycopy(salt, 0, toHash, pwArray.length, salt.length);
-  return getSHA(toHash);
+  return hashToHex(getSHA(toHash));
 }
 
 private byte[] getSHA(byte[] s) {
   // returns SHA-256 Hash of a String
-  shaMD = MessageDigest.getInstance("SHA-256");
+  shaMD = MessageDigest.getInstance("SHA-256");  // better move this out to a class constructor
   shaMD.reset();
   shaMD.update(s);
   byte[] encrypted = shaMD.digest();
   return encrypted;
+}
+
+private String hashToHex(byte[] pwHash) {
+  StringBuffer hexString = new StringBuffer();
+  for (byte element : pwHash) {
+    hexString.append(Integer.toHexString(0xFF & element));
+  }
+  return hexString.toString();
 }
 ```
 
