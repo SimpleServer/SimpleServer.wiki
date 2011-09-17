@@ -13,7 +13,7 @@ This export provides login information so you can use them for other services on
 Entries are sorted ascending by playerName, which are stored in lower case.
 
 ### passwordHashing
-SimpleServer uses a relatively secure hashing method to store passwords. Like that it is hard for an attacker to find out what the password in clear text was but it's still simple for you to verify if someone submitted the right password when loggin in.
+SimpleServer uses a relatively secure hashing method to store passwords. Like that it is hard for an attacker to find out what the password in clear text was but it's still simple for you to verify if someone submitted the right password when logging in.
 
 The exact method of hashing in SimpleServer is best shown by the java code used for it:
 
