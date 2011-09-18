@@ -23,7 +23,7 @@
 * `/localtoggle [on|off]` -- Toggle local chat mode
 * `/lock [name|list]` -- Create or list locked chests
 * `/login PLAYER PASSWORD` -- Login using CustAuth.
-* `/me MESSAGE` -- sends a message like _ * Notch's a nice guy_
+* `/me MESSAGE` -- sends a message like _* Notch's a nice guy_
 * `/motd` -- Display the message of the day
 * `/mute PLAYER` -- Block the named player from normal chat
 * `/myarea [start|end|save|unsave|rename]` -- Manage your personal area
