@@ -38,9 +38,13 @@ Of course you still can (and should) use the direct chat room commands to someti
 This new command is kind of a improved `/localtoggle` which we removed with 8.3 since it's no longer needed.
 
 ### Other neat chat related commands
-Don't forget that there still is the awesome `/reply` command:
+Don't forget that there still are the time saving `/reply` and the nice `/me` commands:
 
-`/reply MESSAGE` or `/r MESSAGE`, _reply to the last private message you recieved_
+ * `/reply MESSAGE` or `/r MESSAGE`, _reply to the last private message you recieved_
+ * `/me MESSAGE`, _send a message to your current chatRoom that gets prepended by ' * YOURNAME '_
+
+Note that if the message for the `/me` command starts with a _'_ like in _'s going to bed now_ the first space after your name is automatically omitted. You can even change the output format of the `me` command by changing the `meCommandFormat` property in _config.xml_. More about that below.
+
 
 ### Chat logging
 SimpleServer now by default logs chat messages into a logfile in the _logs_-Folder. You can disable this feature with the `logMessages` property in [[config.xml]]. Get more information about further configuration below.
@@ -51,7 +55,6 @@ Since chat messages are no longer sent to the vanilla server they won't be visib
 For that reason we implemented a neat method that lets chat messages circulate through the backend server and recognizes them again if they come back to suppress their broadcast to all players (since they were already sent through SimpleServer itself). You can enable this feature with the `forwardChat` property in [[config.xml]]. Get more information about further configuration below.
 
 ### planned Extensions
-* A /me command that direclty works over SimpleServer and takes regard on the current chatMode.
 * A whole new mail system (kind of chat with players that don't have to be online when the message is sent) with multiple mailtypes, each with different behaviour regarding notification method, storage time, display method and others
 
 ## Customize the MessageSystem
@@ -68,6 +71,7 @@ There are also some properties in the [[config.xml]] that let you configure the 
 * `useMsgFormats`, format global chat messages specially
 * `msgFormat`, format for normal global messages
 * `msgTitleFormat`, format for global messages with displayed group name
+* `meCommandFormat`, format of messages sent by the /me command
 
 ### Message Formats
 The message formats are normal [java format strings](http://download.oracle.com/javase/1.5.0/docs/api/java/util/Formatter.html) that are directly used by SimpleServer. Due to the storing format (xml), special characters have to be escaped (e.g. < goes _&amp;lt;_ , > goes _&amp;gt;_ and § goes `\u00a7`).
@@ -78,3 +82,4 @@ Those formats make use of placeholders like _%1$s_, %2$s_ and so on. The integer
 * `msgForwardFormat` is by default `%2$s`, where the parameters are _detailed chat room_, _message_
 * `msgFormat` is by default `§%3$s&lt;%1$s&gt;§f`, where the parameters are _sender name_, _group name_, _group color_ (the message is appended afterwards)
 * `msgTitleFormat` is by default `§%3$s&lt;[%2$s]%1$s&gt;§f`, where the parameters are the same as in `msgFormat`
+* `meCommandFormat` is by default ` * %1$s%3$s%2$s`, where the parameters are _sender name_, _message_, _a whitespace_ (or nothing if the message start with an apostrophe)
