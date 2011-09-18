@@ -82,4 +82,4 @@ Those formats make use of placeholders like _%1$s_, %2$s_ and so on. The integer
 * `msgForwardFormat` is by default `%2$s`, where the parameters are _detailed chat room_, _message_
 * `msgFormat` is by default `§%3$s&lt;%1$s&gt;§f`, where the parameters are _sender name_, _group name_, _group color_ (the message is appended afterwards)
 * `msgTitleFormat` is by default `§%3$s&lt;[%2$s]%1$s&gt;§f`, where the parameters are the same as in `msgFormat`
-* `meCommandFormat` is by default ` * %1$s%3$s%2$s`, where the parameters are _sender name_, _message_, _a whitespace_ (or nothing if the message start with an apostrophe)
+* `meCommandFormat` is by default `  * %1$s%3$s%2$s`, where the parameters are _sender name_, _message_, _a whitespace_ (or nothing if the message start with an apostrophe)
