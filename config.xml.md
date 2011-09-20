@@ -1,3 +1,4 @@
+This article describes the _config.xml_ file that was introduced in SimpleServer 8.3 for permission and configuration. It can be found inside the _simpleserver/_ folder of your server directory.
 ## Content
 * [Permission Syntax](#permission-syntax)
 * [Properties](#properties)
