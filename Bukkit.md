@@ -5,7 +5,7 @@ SimpleServer is perfectly suited to work with Bukkit.
 * Edit the simpleserver.properties file 
     * Change the line `alternativeJarFile=` to `alternativeJarFile=craftbukkit-0.0.1-SNAPSHOT.jar`  (or how else your bukkit .jar is named)
 * Edit [[config.xml]]
-    * Add `<forwardUnknownCommands />` to all groups you want to use CraftBukkit commands.
+    * Add `forwardUnknownCommands="true"` to all groups you want to use CraftBukkit commands.
 
 ## Configuration
 You can use the permissions of SimpleServer to control the execution of Bukkit commands. Simply add the command to the [[config.xml]] file like this:
