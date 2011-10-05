@@ -67,6 +67,12 @@ not := ! | ~ | ¬
 </group>
 ```
 
+NOTE: syntax changed w/ update, this is a in the mean time update:
+use something like 
+```xml
+<group id="8" name="Owner" color="1" ignoreChestLocks="true" showTitle="true" forwardUnknownCommands="true"/>
+```
+
 ### Attributes
 * `id`: Unique ID
 * `name`: Name displayed in chat
