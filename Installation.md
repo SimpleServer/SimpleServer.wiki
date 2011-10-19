@@ -4,7 +4,7 @@
 If the download of minecraft_server.jar fails, you have to download it [here](http://www.minecraft.net/download/minecraft_server.jar) and put it into the directory containing the SimpleServer.jar.
 Mac users might need to give launch.command **permission** to run. To do this, Open up Terminal and type: `chmod +x {Drag your launch.command file here}` Then press ENTER.
 1. Now stop the server again by typing `stop` into the server console.
-1. Open simpleserver.properties and adjust the values as needed. This can only be done when the server is not running.
+1. Open simpleserver.properties and adjust the values as needed. This is best done when the server is not running.
 1. After restarting (by running launch.bat/sh/command), you can now connect to the server using your IP Address and the port indicated in simpleserver.properties/console! You may find your Internet IP Address via [this site](http://www.whatismyip.com). Alternatively for a local server just for yourself, you may connect via 127.0.0.1 or use localhost. 
 To explore and activate the different features Simple Server has to offer, read the page about [[Configuration]].
 
