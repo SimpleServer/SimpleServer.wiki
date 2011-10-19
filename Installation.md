@@ -1,4 +1,4 @@
-1. Make sure you have installed the Java Runtime Enviroment properly. [Here](http://www.minecraftwiki.net/wiki/Tutorials/Setting_up_a_server#Verifying_and_Installing_the_Latest_Java) is a tutorial.
+1. Make sure you have installed the Java Runtime Enviroment (JRE) properly. [Here](http://www.minecraftwiki.net/wiki/Tutorials/Setting_up_a_server#Verifying_and_Installing_the_Latest_version_of_Java) is a tutorial. Please note that Mac computers are automatically up-to-date with JRE with Software Update.
 1. Download the [latest Simple Server Wrapper](https://github.com/SimpleServer/SimpleServer/archives/master) package and unzip it where you like.
 1. Run launch.bat if you are a Windows user and launch.sh if you are a Linux or Mac user to start the server for the first time. Simple Server will issue some warnings about missing files, will create all necessary configuration files and try to download the latest minecraft_server.jar automatically.
 If the download of minecraft_server.jar fails, you have to download it [here](http://www.minecraft.net/download/minecraft_server.jar) and put it into the directory containing the SimpleServer.jar.
