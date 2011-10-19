@@ -5,8 +5,10 @@ This article describes the simpleserver.properties file used instead to configur
 * `alternateJarFile` Name of modified minecraft server jar file (e.g. CraftBukkit.jar)
 * `c10tArgs` Scripts to run periodically (e.g. c10t world mapper)
 * `c10tMins` Interval for periodic script to run
+* `enableCustAuthExport` Export Custom Authentication
 * `enableRcon` If set to `true`, your server can be accessed using RCon
 * `enableTelnet` If set to `true`, your server can be accessed using `telnet {IP} {telnet port}`
+* `gameMode` Set the Default GameMode of Players (0 = Survival; 1 = Creative)
 * `internalPort` Port to start the minecraft server jar on. Don't connect to that port!
 * `ipAddress` IP address to accept connections on. You normally don't have to change this!
 * `javaArguments` Add additional command line options when starting the server
