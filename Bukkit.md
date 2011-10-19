@@ -1,19 +1,19 @@
-SimpleServer is perfectly suited to work with Bukkit.
+SimpleServer is perfectly suited and compatible to work in sync with Bukkit Servers.
 
 ## Installation
-* Copy the CraftBukkit.jar into the same directory as SimpleServer.jar
-* Edit the simpleserver.properties file 
-    * Change the line `alternativeJarFile=` to `alternativeJarFile=craftbukkit-0.0.1-SNAPSHOT.jar`  (or how else your bukkit .jar is named)
-* Edit [[config.xml]]
-    * Add `forwardUnknownCommands="true"` to all groups you want to use CraftBukkit commands.
+* Copy the Bukkit jar file into the same directory as SimpleServer.jar
+* Edit the simpleserver.properties file:
+    * Change the line/option `alternativeJarFile=` to `alternativeJarFile=craftbukkit-0.0.1-SNAPSHOT.jar`  (or what your Bukkit jar file is named)
+* Edit [[config.xml]]:
+    * Add `forwardUnknownCommands="true"` to the groups that you want that can use CraftBukkit commands.
 
 ## Configuration
 You can use the permissions of SimpleServer to control the execution of Bukkit commands. Simply add the command to the [[config.xml]] file like this:
 ```
-<command name="worldedit" allow="3+" />
+<command name="{command}" allow="{group no.}" />
 ```
-For an explanation on the syntax see the [[config.xml]] guide.
+For an explanation on the syntax see the [[config.xml]] for guidance.
 
 ## FAQ
-### `/time` or `/give` stopped working
-You probably installed a plugin which overrides the default `time` or `give` console commands. To fix this you need to remove the plugin.
+### This `/command` has stopped working.
+You probably installed a plugin which overrides the default `/command` console commands. To fix this you will need to remove the plugin.
