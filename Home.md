@@ -1,21 +1,21 @@
 ## User Guides
+### General
 * [[Installation]]
 * [[Updating]]
 * [[Commands]]
-* [[Configuration]]
+* [[FAQ]]
+### [[Configuration]]
 * [[config.xml]]
 * [[simpleserver.properties]]
+### Backups
 * [[Backup guide|Backups]]
 * [[Bukkit guide|Bukkit]]
-* [[FAQ]]
-
-## Special Features
+### Special Features
 * [[Custom Authentication]]
 * [[Exports]]
 * [[Message System|Message-System]]
 * [[NBT Utility|NBT]]
-
-## Development Resources
+### Development Resources
 * [[Development Workflow]]
 * [[Chat Messages|Chat-messages]]
 * [Protocol specification](http://wiki.vg/Protocol)
