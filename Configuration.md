@@ -1,5 +1,5 @@
-## Options
-see [[Options]]
+## For a full list of Configuration Options
+See [[Options Summary]]
 
 ## Permissions
 As of SimpleServer 8.3 the _permission.xml_ was replaced by the new and better _config.xml_.
