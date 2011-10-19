@@ -6,6 +6,7 @@
 * [[FAQ]]
 
 ### [[Configuration]]
+* [[Options Summary]]
 * [[config.xml]]
 * [[simpleserver.properties]]
 
