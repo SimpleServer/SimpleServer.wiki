@@ -3,6 +3,8 @@
 * [[Updating]]
 * [[Commands]]
 * [[Configuration]]
+** [[config.xml]]
+** [[simpleserver.properties]]
 * [[Backup guide|Backups]]
 * [[Bukkit guide|Bukkit]]
 * [[FAQ]]
