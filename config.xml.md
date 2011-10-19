@@ -11,7 +11,7 @@ This article describes the _config.xml_ file that was introduced in SimpleServer
 
 
 <a name="permission-syntax" />
-## Permission Syntax
+## Syntax
 ### Formal definition
 ```
 permission := <groups> | <groups>;<players>
