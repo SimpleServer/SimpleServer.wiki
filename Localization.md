@@ -28,7 +28,7 @@ We encourage you to contact us if you are willing to add a new language or work 
 * [[Install SimpleServer|Installation]]
 * Clone the [localization repository](https://github.com/SimpleServer/Localization) into your SimpleServer folder. To do that simply navigate to said folder using [cd](http://en.wikipedia.org/wiki/Cd_(command\)) and then execute <br>
 ```
-git clone git@github.com:SimpleServer/Localization.git
+git clone git://github.com/SimpleServer/Localization.git
 ```
 * Rename the newly created folder *Localization* to *translations*
 
