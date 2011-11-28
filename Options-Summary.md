@@ -37,12 +37,14 @@ These options are only loaded at startup.
 * `autoRestartMins` Intervall for automated restarting (in minutes)
 * `autoSave` Automatically save the world
 * `autoSaveMins` Intervall for automated saving (in minutes)
+* `chatToConsole` display chat messages in the server console
 * `custAuth` Allow the usage of CustAuth (see [[Custom Authentication]])
 * `chatConsoleToOps` Send notifications to ops when executing console commands
 * `debug` Turn on server debug
 * `defaultGroup` Rank new users automatically get
 * `exitOnFailure` Shut down server when experiencing major problems
 * `forwardAllCommands` Forward absolutely every command to the mod
+* `forwardChat` forward chat messages to the server
 * `keepBackupHours` How long to keep backups (in hours)
 * `localChatRadius` How far local chat can be heard
 * `maxPlayers` Maximum number of players on the server
