@@ -49,8 +49,10 @@ Note that if the message for the `/me` command starts with a _'_ like in _'s goi
 ### Chat logging
 SimpleServer now by default logs chat messages into a logfile in the _logs_-Folder. You can disable this feature with the `logMessages` property in [[config.xml]]. Get more information about further configuration below.
 
-### Chat forwarding
+### Chat forwarding and display in console
 Since chat messages are no longer sent to the vanilla server they won't be visible in the server console or the server log. Additionally you don't have access to chat messages over plugins you may have installed on your backend server.
+
+If you only want to see chat messages in the server console, you can set the `chatToConsole` to `true`. However it might be possible, that you need the chat to go through the backend server.
 
 For that reason we implemented a neat method that lets chat messages circulate through the backend server and recognizes them again if they come back to suppress their broadcast to all players (since they were already sent through SimpleServer itself). You can enable this feature with the `forwardChat` property in [[config.xml]]. Get more information about further configuration below.
 
@@ -64,6 +66,7 @@ There are also some properties in the [[config.xml]] that let you configure the 
 
 * `logMessages`, enable or disable message logging
 * `logMessageFormat`, the format of the logged messages
+* `chatToConsole`, display chat messages in the server console
 * `forwardChat`, enable or disable chat forwarding to the backend server
 * `msgForwardFormat`, format of the forwarded messages
 * `localChatRadius`, radius in blocks in which local messages can be heard
