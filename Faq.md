@@ -5,6 +5,9 @@ This page sums up a large amount of questions, along with accurate answers. If y
 ### What is SimpleServer?
 SimpleServer is a wrapper application that tunnels traffic to a local minecraft server. It provides extra functionality, grief protection, and admin functionality. SimpleServer launches and modifies traffic going to and from the minecraft server. It does not modify the server itself, and so it cannot provide a plugin/API/addon interface (such as within bukkit or hMod).
 
+### Why SimpleServer?
+SimpleServer is, as its name implies, simple to use. Easy to setup and maintain with a low barrier to entry. You don't have to take an afternoon off to learn how to use this system. SimpleServer is a one stop shop for chat functions, area protection, commands, and group functions. Its functionality grows with each version. Even better, SimpleServer is the perfect server manager for admins who use mods that are not ported to bukkit.
+
 ### What is a Server Wrapper?
 Server wrappers are mods that do not modify the Minecraft server or its data files, but instead read its console output and supply console commands in order to add additional functionality. SimpleServer also wraps around the network traffic for minecraft, and thus acts as a proxy/tunnel as well.
 
