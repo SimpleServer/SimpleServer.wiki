@@ -36,8 +36,9 @@ not := ! | ~ | ¬
 !3 : everyone except members of group 3
 1-5,!3 : members of the groups 1 through 5 excluding group 3
 ;Notch : only Notch
+;Notch,sadimusi : Notch and sadimusi
 ;!Notch : everyone except Notch
-1+;Notch;!sadimusi : everyone in groups with ID 1 or greater plus Notch, but not sadimusi
+1+;Notch,!sadimusi : everyone in groups with ID 1 or greater plus Notch, but not sadimusi
 ```
 
 <a name="properties" />
