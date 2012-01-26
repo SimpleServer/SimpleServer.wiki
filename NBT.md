@@ -43,6 +43,13 @@ This command adds a tag to an existing list or compound tag. The `name` and `typ
 * List (can't be set directly)
 * Compound (can't be set directly)
 
+### Using a NBT Editor
+
+An easier way to edit the NBT format files would be to use [NBTedit](http://www.minecraftforum.net/topic/6661-nbtedit/) or [NBTExplorer](http://www.minecraftforum.net/topic/840677-nbtexplorer/). Both of them have the same capability where the only difference is that NBTExplorer is useful in editing multiple files at once as it views each folder and NBT file in "tree" view. Mac and Linux users can use [Mono](http://www.mono-project.com/) (roughly 200-30MB) to run NBTedit/NBTExplorer. To launch open up Terminal or the like and type:
+`
+mono <Location of NBTedit/NBTExplorer>
+`
+
 ### Links
 * [Specification](http://wiki.vg/NBT)
 * [Java library](http://jnbt.sourceforge.net/)
