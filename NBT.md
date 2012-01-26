@@ -54,5 +54,5 @@ mono <Location of NBTedit/NBTExplorer>
 
 ### Links
 * [Specification](http://wiki.vg/NBT)
-* [Java library](http://jnbt.sourceforge.net/)
-* [python library](https://github.com/twoolie/NBT)
+* [Java Library](http://jnbt.sourceforge.net/)
+* [Python Library](https://github.com/twoolie/NBT)
