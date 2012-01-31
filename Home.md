@@ -3,7 +3,6 @@
 * [[Windows|Installing-On-Windows]]
 * [[Mac OS X|Installing-on-Mac-OS-X]]
 * [[Linux/BSD|Installing-on-Linux-BSD]]
-
 * [[Bukkit Guide|Bukkit]]
 
 ### General
