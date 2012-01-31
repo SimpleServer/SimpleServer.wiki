@@ -1,6 +1,12 @@
 ## User Guides
+### Installation
+* [Windows|Installing-On-Windows]
+* [Mac OS X|Installing-on-Mac-OS-X]
+* [Linux/BSD|Installing-on-Linux-BSD]
+
+* [[Bukkit Guide|Bukkit]]
+
 ### General
-* [[Installation]]
 * [[Updating]]
 * [[Commands]]
 * [[FAQ]]
@@ -12,7 +18,6 @@
 
 ### Backups
 * [[Backup guide|Backups]]
-* [[Bukkit guide|Bukkit]]
 
 ### Special Features
 * [[Custom Authentication]]
