@@ -7,6 +7,9 @@
 * `/backup` -- Backup the map
 * `/ban PLAYER [REASON]` -- Kick and ban the named player
 * `/banip IPADDRESS` -- Kick and ban players with this IP
+* `/chat MODE [ARGUMENTS]` -- Set default chatroom
+* `/dimension [DIMENSION] MESSAGE` -- Send message only in specified dimension and to yourself
+* `/enchant [ITEM | add ID:LEVEL | give | remove ID]` -- Spawns enchanted items
 * `/external` -- External command
 * `/give` -- Spawn items for players
 * `/give ITEM[:DAMAGE] [AMOUNT]` -- Spawn items for yourself
@@ -56,6 +59,7 @@
 * `/warptome PLAYER` -- Teleport the named player to you
 * `/whitelist PLAYER` -- Add player to server access list
 * `/who` -- Display online players names
+* `/xp [PLAYER] AMOUNT` -- Gives XP to a player
 
 ## Aliases
 Commands can have aliases that you can set in the _permissions.xml_ file. Some commands like `tell` with `t` and `local` with `l` already got aliases. Feel free to add your own over the `aliases="alias1,alias2"` attribute for every command in _permissions.xml_. but be sure to only use every command name once.
