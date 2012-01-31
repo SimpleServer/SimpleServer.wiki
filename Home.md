@@ -8,15 +8,13 @@
 ### General
 * [[Updating]]
 * [[Commands]]
+* [[Backups|Backup-System]]
 * [[FAQ]]
 
 ### [[Configuration]]
 * [[Options Summary]]
 * [[config.xml]]
 * [[simpleserver.properties]]
-
-### Backups
-* [[Backup guide|Backups]]
 
 ### Special Features
 * [[Custom Authentication]]
