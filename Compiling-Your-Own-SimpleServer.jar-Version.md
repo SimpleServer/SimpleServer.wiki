@@ -1,25 +1,21 @@
-== Template ==
+## Dependencies
+* [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/jdk-6u30-download-1377139.html) for Java 6 or newer
+* [Apache Ant](http://ant.apache.org)
 
-How to compile using <Insert-IDE-Name>.
+## Acquiring the source code
+You can either clone the git repository directly:
 
-1) 
+    git clone git://github.com/SimpleServer/SimpleServer.git
 
-2)
+Or download a tarball from the [downloads section](https://github.com/SimpleServer/SimpleServer/downloads). 
 
-3)
+## Building from command line
+* Switch to the SimpleServer folder
+* Execute
 
-== /Template ==
+    ant
 
-== Template ==
+If everything went fine the *SimpleServer.jar* should be inside the *release* folder.
 
-Branch name:
-
-Recommended IDE:
-
-External JAR Dependancies:
-
-Javadocs:
-
-Other Steps & Info:
-
-== /Template ==
+## Building from Eclipse
+* Right-click on *build.xml* and choose *Run As > Ant Build*
