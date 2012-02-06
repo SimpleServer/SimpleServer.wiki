@@ -11,9 +11,7 @@ Or download a tarball from the [downloads section](https://github.com/SimpleServ
 
 ## Building from command line
 * Switch to the SimpleServer folder
-* Execute
-
-    ant
+* Execute  `ant`
 
 If everything went fine the *SimpleServer.jar* should be inside the *release* folder.
 
