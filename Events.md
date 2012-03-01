@@ -8,7 +8,7 @@ SimpleServer now includes an event scripting system, which allows to execute var
 
 ### Accepted attributes
 * **name** (required!) = A unique name identifying this event.
-* **coordinate** = The coordinate in "x,y,z" format, which triggers the event. When missing, the event can't be triggered. _To prevent confusion, use the coordinates as given by the /gps command (the block you're standing on), not the ones from F3!_
+* **coordinate** = The coordinate in "x,y,z" format, which triggers the event. When missing, the event can't be triggered.
 * **dimension** = if set, specifies name of the dimension (default = "Earth")
 * **interval** = if present, the event will be only triggered once in the specified number of seconds (cooldown/timeout)
 * **allow** = if present, the event will only be triggered by a player with the specified permissions
@@ -61,6 +61,8 @@ The amount value is optional and set to 1, if not specified.
 This event can be used once a minute and would be triggered by a player within group 3 or above who walks on the given coordinate. It gives the player 60 cobblestone, teleports him to 0,0,0 and tells the player with the name admin, that someone used it.
 
 This example is not very useful, but shows all the basic stuff you can do without digging further into it.
+
+**By the way, if you have trouble finding the right coordinates, use the ``/addevent NAME`` command within the game. It will add a dummy event without code, just with the name and coordinate of the block you're standing on, to the config.xml.**
 
 ## Event scripting concept (for programmers)
 Only read on, if you have experience with programming. The following section will go in detail about the whole scripting system and the possibilities it offers. _If you need some motivation to read through this or want to see some code in action, scroll down and look at the examples._
