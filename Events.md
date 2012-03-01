@@ -182,7 +182,7 @@ Delays the execution of the event by the given amount of milliseconds. (_Thread.
 
 ### Variable manipulation
 #### set
-**Form:** ``set varname strval``
+**Form:** ``set varname postfixexp``
 
 **Example:** ``set '#counter 10``
 
