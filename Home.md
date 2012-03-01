@@ -21,6 +21,7 @@
 * [[Exports]]
 * [[Message System|Message-System]]
 * [[NBT Utility|NBT]]
+* [[Event Scripting System|Events]]
 
 ### Development Resources
 * [[Compiling Github Source Code|Compiling-Your-Own-SimpleServer.jar-Version]]
