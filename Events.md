@@ -230,7 +230,9 @@ The arguments are **player**, **itemid** or **itemname** and the optional **amou
 
 **Effect:** Teleports notch to the given coordinates, then teleports jeb to notch.
 
-The arguments are the **player** to be teleported and the **destination**. The destination may be a **player**, **coordinate** or a **waypoint**.
+The arguments are the **player** to be teleported and the **destination**. The destination may be a **player**, **coordinate**, a **waypoint** or **eventname** (escaped, with prefix).
+
+All these except of waypoints are rough coordinate based and do not preserve the players orientation or exact (floating point) position. Waypoints work as expected (-> if you need precision, use waypoint position markers)
 
 ###Various commands
 #### rem
