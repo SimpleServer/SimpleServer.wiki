@@ -226,9 +226,9 @@ The arguments are **player**, **itemid** or **itemname** and the optional **amou
 #### teleport
 **Form:** ``teleport strval strval``
 
-**Example:** ``teleport notch 10,64,10 ; teleport jeb notch``
+**Example:** ``teleport notch 10,64,10 ; teleport jeb notch ; teleport foobar '$someevent``
 
-**Effect:** Teleports notch to the given coordinates, then teleports jeb to notch.
+**Effect:** Teleports notch to the given coordinates, then teleports jeb to notch. Afterwards foobar gets teleported to the position of the event someevent.
 
 The arguments are the **player** to be teleported and the **destination**. The destination may be a **player**, **coordinate**, a **waypoint** or **eventname** (escaped, with prefix).
 
