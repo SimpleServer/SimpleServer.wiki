@@ -1,0 +1,376 @@
+## General
+SimpleServer now includes an event scripting system, which allows to execute various actions which are triggered by a player by walking on a specified coordinate. This is accomplished by specifying a new element in the config.xml which looks like this:
+```xml
+<event name="event1" coordinate="10,65,14" interval="5" allow="3+">
+  (event code)
+</event>
+```
+
+### Accepted attributes
+* **name** (required!) = A unique name identifying this event.
+* **coordinate** = The coordinate in "x,y,z" format, which triggers the event. When missing, the event can't be triggered. _To prevent confusion, use the coordinates as given by the /gps command (the block you're standing on), not the ones from F3!_
+* **dimension** = if set, specifies name of the dimension (default = "Earth")
+* **interval** = if present, the event will be only triggered once in the specified number of seconds (cooldown/timeout)
+* **allow** = if present, the event will only be triggered by a player with the specified permissions
+* **disabled** = if present and not false, the event will not get triggered by any player
+* **value** = arbitrary string data bound to this event
+* **isbutton** = If true, the event will not be triggered by running onto it, but instead by right-clicking the block on that coordinate.
+
+The contained script code is optional as well.
+
+_To enable event processing, you have to set enableEvents in the simpleserver.properties!_
+
+## Simple usage (non-programmers)
+There are **3 direct interactions** with Minecraft which are possible with events. In the following definitions note that **#PLAYER** will be replaced by the name of the triggering player, or you can apply the action to someone else, using a fixed name.
+
+### Teleport
+``
+teleport player destination
+``
+
+The destination can be:
+
+* a coordinate (x,y,z - form)
+* a player name
+* a waypoint
+
+### Say
+``
+say player "some string"
+``
+
+The quoted text will be displayed to the player.
+
+### Give
+``
+give player item [amount]
+``
+
+The item can be either an item id or a item name as used by the simpleserver in-game give command.
+The amount value is optional and set to 1, if not specified.
+
+### Usage example
+```xml
+<event name="testevent" coordinate="10,64,10" interval="60" allow="3+">
+  give #PLAYER cobblestone 60
+  teleport #PLAYER 0,0,0
+  say admin "Someone used the cobblestone spawner!"
+</event>
+```
+
+This event can be used once a minute and would be triggered by a player within group 3 or above who walks on the given coordinate. It gives the player 60 cobblestone, teleports him to 0,0,0 and tells the player with the name admin, that someone used it.
+
+This example is not very useful, but shows all the basic stuff you can do without digging further into it.
+
+## Event scripting concept (for programmers)
+Only read on, if you have experience with programming. The following section will go in detail about the whole scripting system and the possibilities it offers. _If you need some motivation to read through this or want to see some code in action, scroll down and look at the examples._
+
+### General concept
+Events are much more than the simple triggers described above. An event rather has to be seen as a **hybrid code storage, global variable and the optional trigger binding to call that code**. That is the reason why coordinate is optional - you can also have events just used as value or code storage. The code within events can be called from other events, this way you can create a kind of subroutines.
+
+### How it works
+After a player successfully triggers an event, an interpreter thread is run for it. All subroutines (event code calls) are run in the same thread. The depth of subroutines is limited, as recursion is not encouraged to prevent a huge memory footprint.
+
+There is no intermediate parse tree created. The interpreter thread just strips all the whitespace, other than the whitespace within strings in double quotes. Then, the code is split by newlines and semicolons (which are optional) to separate commands and executed in order, after all variable names of the current line are replaced by the corresponding value (like in shell scripts).
+
+### Special events
+There are a few event names which are automatically run by the server if something happens:
+
+* **onServerStart** = This event is run when the server starts up
+* **onPlayerConnect** = Is run when a player connects (that player is passed as the triggering player)
+* **onPlayerRespawn** = Is run when a player respawns (that player is passed as the triggering player)
+
+### Variables
+Global, permanent variables are stored within the value-attribute of an event. Other than this, there are also event-scope (local) variables, online-player-scope variables (current player who triggered the event) and the thread-scope data stack. All of these are not permanent and only exist in the specific context. **The prefixes for the variable scopes are $ for global variables (events), @ for player variables and # for local variables**. The thread stack can be used for passing arguments to calls of subroutines or as a general purpose stack and is only accessed passively by using the push command and the special #POP variable. You can use variables without declaration. Reading unset variables returns "null", Setting a variable also creates it. An exception are global variables, which are bound to events in the xml file and are **not** generated automatically.
+
+What is also important to know is that **variables are weakly typed** and are all stored in string representation. There are facilities to use them as booleans or integer numbers and if an invalid value is passed, it will be replaced by a zero value of the correct data type. The benefit is that one can hack together scripts very fast, the drawback is that one has to be **very careful** when stuff is getting more complicated.
+
+There are some **special local variables** which are bound to some special and enviroment values and can not be overwritten:
+
+* **#PLAYER**: The name of the player who triggered the event / player name passed to a subroutine.
+* **#EVENT**: The name of the current event executed.
+* **#THIS**: Same as above, but with $ prefix (to use with set)
+* **#VALUE**: The value stored in the current event.
+* **#CURRTIME**: The current system time (_System.currentTimeMillis()_)
+* **#COORD**: The coordinate of the current event (or null if not present)
+* **#POP**: The top element on the thread data stack (consuming, null if empty)
+* **Color codes (like #RED,#GREEN,#BLUE)**: Evaluate to the corresponding color code
+
+### The language
+The whole thing is designed to be small, dynamic and useful, not safe or maintainable. If you don't take care, you **can** bring the whole server down, even though there are taken some measures to prevent it. So it is important to understand the language first.
+
+Everything is just a string, with some strings at some places having special meanings. Double quotes make the parser leave the whitespace, a single quote (') before a variable makes the parser ignore a variable name to prevent the replacement with a corresponding value. A prefix ($, @ or #) makes a string a variable, at the beginning of the line a string is seen as a command and within expressions some strings are seen as operators. The expression evaluation is in postfix notation and evaluates on a simple stack. All tokens left are seen as string literals, unless the semantic of some operator makes an implicit conversion.
+
+_The language is mainly just a stack-based language with shellscript-like variable evaluation, PHP-like typing, assembler-like function calling and with custom variable scoping and possible world interactions. It may be the worst language ever created, but it works ;)_
+
+## Commands
+Commands are the keywords which can be used as the beginning of a line. All of these are used for interaction with the world, changing state (variables) and program flow.
+
+* ``varname`` means a value which can be interpreted as variable name ( -> with scope prefix )
+* ``intval`` means a value which can be interpreted as an integer.
+* ``strval`` means that a command accepts double-quoted strings, variables containing such strings or escaped variables (leading single quote).
+* ``postfixexp`` means that a command accepts an expression in postfix notation (see next section), which implies that it can also be any single value (which is a valid expression for itself).
+
+### Program flow
+#### if
+**Form:**
+
+```
+if postfixexp
+  ...
+[else
+ ...
+]
+endif
+```
+
+**Example:**
+
+```
+if #PLAYER admin eq
+  say #PLAYER "Hello, master!"
+else
+ say #PLAYER "You are not my master..."
+endif
+```
+
+The expression after the if gets evaluated. If the resulting value is true (i.e. not false, empty string, null or 0), the code block is executed. If an else code block is present, it will be executed if the condition is false.
+
+#### while
+**Form:**
+
+```
+while postfixexp
+ ...
+endwhile
+```
+
+**Example:**
+
+```
+while #i 10 lt
+  say #PLAYER #i
+  set '#i #i 1 +
+endwhile
+```
+
+As long as the expression given evaluates to a true-ish value, the code within will be executed.
+
+#### return
+**Form:** ``return``
+
+**Example:** ``return``
+
+Works exactly like return in a void java function and just leaves an event.
+
+#### run
+**Form:** ``run strval [strval]``
+
+**Example:** ``run mySubroutine`` | ``run warpHimAway #PLAYER``
+
+Runs the script of the given event (WITHOUT prefix!) as a subroutine of current event in the same thread. The second optional argument is the playername (to set the context). If you need to pass anything else, use push.
+
+#### sleep
+**Form:** ``sleep intval``
+
+**Example:** ``sleep 2000`` | ``sleep $sleeptime``
+
+Delays the execution of the event by the given amount of milliseconds. (_Thread.sleep(...)_)
+
+### Variable manipulation
+#### set
+**Form:** ``set varname strval``
+
+**Example:** ``set '#counter 10``
+
+Arguments are obviously a variable name and a value to be assigned.
+
+#### push
+**Form:** ``push postfixexp``
+
+**Example:** ``push world ; push hello ; push #POP #POP ..``
+
+**Effect:** Pushes "world" to the stack, pushes "hello" to the stack, pushes "hello world" to the stack by taking the two words from the stack and applying string concatenation.
+
+Pushes some value or expression to the thread stack. It can be used for preparing strings for say or to pass arguments to subroutines (Assembler-style).
+
+### Minecraft world interaction
+#### say
+**Form:** ``say strval strval``
+
+**Example:** ``push "Hello," #RED . #PLAYER .. ; say #PLAYER #POP``
+
+**Effect:** the player (here: notch) sees the message: ``Hello, notch`` (notch written in red)
+
+The first string is used as a player name, the second string as the message. Shows the message to the specified player.
+
+#### give
+**Form:** ``give strval|intval [intval]``
+
+**Example:** ``give notch wood 60 ; give notch 1``
+
+**Effect:** Gives notch 60 pieces of wood and 1 piece of stone.
+
+The arguments are **player**, **itemid** or **itemname** and the optional **amount**. It gives the requested item to the specified player.
+
+#### teleport
+**Form:** ``teleport strval strval``
+
+**Example:** ``teleport notch 10,64,10 ; teleport jeb notch``
+
+**Effect:** Teleports notch to the given coordinates, then teleports jeb to notch.
+
+The arguments are the **player** to be teleported and the **destination**. The destination may be a **player**, **coordinate** or a **waypoint**.
+
+###Various commands
+#### rem
+**Form:** ``rem ...``
+
+**Example:** ``rem This is some comment text``
+
+Introduces a comment line (**rem**ark). Anything after it is just ignored. Should be familiar to former BASIC programmers.
+
+#### print
+**Form:** ``print strval``
+
+**Example:** ``print "I'm here!"``
+
+**Effect:** Output on the console like: ``L1@event123 msg: I'm here!``
+
+Prints a string value to the console, also printing the current event and line. It is meant for debugging your scripts.
+
+## Postfix expression operators
+The scripting language uses postfix expressions for two reasons:
+
+* easy to implement
+* no ambiguity (no precedence or parantheses necessary)
+
+So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem strange, but it's quite fast to get accustomed to it. Here is a list of operators which are understood. Some of them work more like things you could also have implemented as a command, but are integrated as stack operators to be more combinable. The following list shows most of them, but the only complete reference is the SimpleServer source...
+
+<table>
+  <tr>
+    <th>Name</th><th>Arguments</th><th>Description</th><th>Example</th>
+  </tr>
+  <tr><td>not</td><td>1</td><td>Inverts a boolean value</td><td>true not -> false</td></tr>
+  <tr><td>and</td><td>2</td><td>AND on 2 boolean values</td><td>true false and -> false</td></tr>
+  <tr><td>or</td><td>2</td><td>OR on 2 boolean values</td><td>true false or -> true</td></tr>
+  <tr><td>+</td><td>2</td><td>Adds 2 values (numeric)</td><td>true 1 + -> 2</td></tr>
+  <tr><td>-</td><td>2</td><td>subtracts second pushed value from first</td><td>5 2 - -> 3</td></tr>
+  <tr><td>*</td><td>2</td><td>multiplies 2 values</td><td>5 2 * -> 10</td></tr>
+  <tr><td>/</td><td>2</td><td>divides first pushed value by the second</td><td>10 2 / -> 5</td></tr>
+  <tr><td>%</td><td>2</td><td>mod operator for division of first pushed value by the second</td><td>8 3 % -> 2</td></tr>
+  <tr><td>rand</td><td>1</td><td>Takes the (exclusive) upper bound, puts a random integer between 0 and n-1 back.</td><td>10 rand -> 7</td></tr>
+  <tr><td>eq</td><td>2</td><td>Checks for equality (any data, compared as string)</td><td>true 1 eq -> false</td></tr>
+  <tr><td>lt</td><td>2</td><td>Less-than on 2 numeric values (1st pushed &lt; 2nd pushed)</td><td>2 true lt -> false</td></tr>
+  <tr><td>eq</td><td>2</td><td>Greater-than on 2 numeric values (1st pushed &gt; 2nd pushed)</td><td>2 true gt -> true</td></tr>
+  <tr><td>int</td><td>1</td><td>Takes any value and pushes back the explicit converted integer form</td><td>foobar int -> 0 | true int -> 1</td></tr>
+  <tr><td>bool</td><td>1</td><td>Takes any value and pushes back the explicit converted boolean form</td><td>foobar -> true | null -> false | 0 -> false</td></tr>
+  <tr><td>evalvar</td><td>1</td><td>Takes a string containing a variable name (with prefix) and pushes back it's value.</td><td>'$topscore evalvar -> 123</td></tr>
+  <tr><td>.</td><td>2</td><td>merges 2 strings</td><td>hello world . -> "helloworld"</td></tr>
+  <tr><td>..</td><td>2</td><td>merges 2 strings (with space in between)</td><td>hello world .. -> "hello world"</td></tr>
+
+</table>
+
+## Examples
+### Checkpoints
+```xml
+    <event name="adv_check0" coordinate="34,63,55"/>
+    <event name="adv_check1" coordinate="30,63,56">
+        set '$adv_save 1
+        say #PLAYER "Checkpoint saved!"
+    </event>
+    <event name="adv_check2" coordinate="25,63,60">
+        set '$adv_save 2
+        say #PLAYER "Checkpoint saved!"
+    </event>
+    <event name="adv_check3" coordinate="21,63,64">
+        set '$adv_save 3
+        say #PLAYER "Checkpoint saved!"
+    </event>
+    <event name="adv_finish" coordinate="17,63,70">
+        if $adv_player "" eq not
+          set '$adv_player ""
+          set '$adv_save null
+          say #PLAYER "Congratulations, you did it!"
+        endif
+    </event>
+    <event name="adv_player"/>
+    <event name="adv_save"/>
+    <event name="adv_start" coordinate="34,63,55">
+        if $adv_player "" eq
+          set '$adv_player #PLAYER
+          set '$adv_save 0
+          say #PLAYER "Welcome, dear player!"
+        else
+          if $adv_player #PLAYER eq not
+            say #PLAYER "Someone else is inside, come back later!"
+          endif
+        endif
+    </event>
+    <event name="adv_wp2check">
+        push '$adv_check $adv_save .
+        teleport #PLAYER #POP
+    </event>
+    <event name="onPlayerRespawn">
+        if #PLAYER $adv_player eq
+          sleep 1000
+          run adv_wp2check #PLAYER
+        endif
+    </event>
+```
+
+This one is quite straight forward and is build around a kind of "reflection" (combining a common prefix with an index to access a specific variable/event).
+
+ When a player passes the starting point, he is saved as the current adventurer. Until he's done he will always be transported back to the last passed checkpoint. After a player is finished, the adventure dungeon is open for the next player.
+
+This example code still has some loopholes, which you can fix as an exercise ;)
+
+### A race with highscore
+Just change the coordinates to your liking and try it out!
+
+```xml
+    <event name="raceend" coordinate="461,73,300" interval="2">
+        push #GREEN "Current Highscore: " . #VALUE int . ms ..
+        say #PLAYER #POP
+
+        if @starttime int 0 eq bool
+          say #PLAYER "Go back to the start to challenge the score!"
+          return
+        endif
+
+        set '#time #CURRTIME @starttime - 
+        push #YELLOW "Your time:" . #time .. ms ..
+        say #PLAYER #POP
+
+        if #VALUE int 0 eq #VALUE int #time gt or
+          set #THIS #time
+          push #RED "Congratulations, new high score!" .
+          say #PLAYER #POP
+        endif
+
+        set '@starttime 0
+    </event>
+    <event name="racereset" coordinate="461,73,300" isbutton="true">
+        set '$raceend 0
+        say #PLAYER "Score reset!"
+    </event>
+    <event name="racestart" coordinate="448,72,290" interval="1">
+        set '@starttime #CURRTIME
+        say #PLAYER "READY, SET, GO!!!"
+    </event>
+```
+
+What you could improve:
+
+* Calculate seconds from the milliseconds for output
+* Save the name of the fastest player along with the score
+* Add some checkpoints one has to pass to make a run valid
+* Teleport the player back to the start after the finish
+
+### Other ideas
+
+* Use teleport events as portals instead of using warp commands
+* Show some random funny message upon a players death (_onPlayerRespawn_ event)
+* Create some logic riddle and use event-buttons instead of tendious redstone circuits
+* Create an awesome adventure dungeon and lock players within it (like in example above)
+* **If you create something awesome with events, don't hesitate to share it with the rest of the world!**
