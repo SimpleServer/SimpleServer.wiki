@@ -94,6 +94,7 @@ There are some **special local variables** which are bound to some special and e
 * **#CURRTIME**: The current system time (_System.currentTimeMillis()_)
 * **#COORD**: The coordinate of the current event (or null if not present)
 * **#POP**: The top element on the thread data stack (consuming, null if empty)
+* **#TOP**: The top element on the thread data stack (non-consuming, null if empty)
 * **Color codes (like #RED,#GREEN,#BLUE)**: Evaluate to the corresponding color code
 
 ### The language
@@ -195,6 +196,13 @@ Arguments are obviously a variable name and a value to be assigned.
 Pushes some value or expression to the thread stack. It can be used for preparing strings for say or to pass arguments to subroutines (Assembler-style).
 
 ### Minecraft world interaction
+#### broadcast
+**Form:** ``broadcast strval``
+
+**Example:** ``broadcast "Now its time for our XYZ!"``
+
+The passed string will be shown to all players as a server message.
+ 
 #### say
 **Form:** ``say strval strval``
 
@@ -268,6 +276,8 @@ So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem 
   <tr><td>evalvar</td><td>1</td><td>Takes a string containing a variable name (with prefix) and pushes back it's value.</td><td>'$topscore evalvar -> 123</td></tr>
   <tr><td>.</td><td>2</td><td>merges 2 strings</td><td>hello world . -> "helloworld"</td></tr>
   <tr><td>..</td><td>2</td><td>merges 2 strings (with space in between)</td><td>hello world .. -> "hello world"</td></tr>
+  <tr><td>isempty</td><td>1</td><td>Returns whether a value is not an empty string (equals: var "" eq)</td><td>"foobar" empty -> false</td></tr>
+  <tr><td>length</td><td>1</td><td>Returns the length of a string</td><td>"foobar" length -> 6</td></tr>
 
 </table>
 
