@@ -26,8 +26,6 @@ Press the chat key first (standard is 'T').
 ## Settings
 ### How to make myself admin?
 Just type `setgroup YOURNICKNAME 5` into the server console where `YOURNICKNAME` is your minecraft nick name.
-Alternatively add `<player name="younickname" group="5" />` within the `<members>` section of the *permissions.xml*.
-Note that 5 is the admin group if you have a DEFAULT config, if you converted from the old SimpleServer version, the admin/owner group is most likely 4 (you can see it in the `<groups>` section).
 
 ### The MineCraft Server seems to be running on IP 127.0.0.1 or port 25566?
 This is correct and is how SimpleServer and other wrappers work. You and your users connect to SimpleServer and SimpleServer connects to the MineCraft Server. All connections are tunnelled through SimpleServer, which allows all its features to run. SimpleServer runs on port 25565 (the standard MineCraft port) to allow you to easily connect to it.
