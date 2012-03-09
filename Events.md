@@ -243,6 +243,13 @@ All these except of waypoints are rough coordinate based and do not preserve the
 
 The execcmd command passes everything that follows as a command to be executed by the current #PLAYER. **This overrides the command permissions, so if you just write ``execcmd stop``, any player triggering that event could stop the server, even though the stop command is normally not accessible at all! Use if-expressions with the getgroup operator to establish event permission checks!**
 
+#### execsvrcmd
+**Form:** ``execsvrcmd ...``
+
+**Example:** ``execsvrcmd setgroup #PLAYER 5``
+
+See above. Difference: the command is not run by the player, but as a server command (like from the server console). This way you can use some commands which refuse to work otherwise (e.g. example above, setting a player's rank higher than he would be able to, even with the command permissions).
+
 ###Various commands
 #### rem
 **Form:** ``rem ...``
