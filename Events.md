@@ -234,6 +234,15 @@ The arguments are the **player** to be teleported and the **destination**. The d
 
 All these except of waypoints are rough coordinate based and do not preserve the players orientation or exact (floating point) position. Waypoints work as expected (-> if you need precision, use waypoint position markers)
 
+#### execcmd
+**Form:** ``execcmd ...``
+
+**Example:** ``execcmd gamemode 0``
+
+**Effect:** Puts the current player into survival mode.
+
+The execcmd command passes everything that follows as a command to be executed by the current #PLAYER. **This overrides the command permissions, so if you just write ``execcmd stop``, any player triggering that event could stop the server, even though the stop command is normally not accessible at all!**
+
 ###Various commands
 #### rem
 **Form:** ``rem ...``
