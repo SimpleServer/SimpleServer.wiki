@@ -241,7 +241,7 @@ All these except of waypoints are rough coordinate based and do not preserve the
 
 **Effect:** Puts the current player into survival mode.
 
-The execcmd command passes everything that follows as a command to be executed by the current #PLAYER. **This overrides the command permissions, so if you just write ``execcmd stop``, any player triggering that event could stop the server, even though the stop command is normally not accessible at all!**
+The execcmd command passes everything that follows as a command to be executed by the current #PLAYER. **This overrides the command permissions, so if you just write ``execcmd stop``, any player triggering that event could stop the server, even though the stop command is normally not accessible at all! Use if-expressions with the getgroup operator to establish event permission checks!**
 
 ###Various commands
 #### rem
