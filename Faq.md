@@ -25,7 +25,11 @@ Press the chat key first (standard is 'T').
 
 ## Settings
 ### How to make myself admin?
-Just type `setgroup YOURNICKNAME 5` into the server console where `YOURNICKNAME` is your minecraft nick name.
+By default:
+Just type the command `setgroup [PLAYER] 4` into the server console where `[PLAYER]` is your In-Game-Name.
+
+To make yourself [OWNER] Rank:
+Just type `setgroup [PLAYER] 5` into the server console where `[PLAYER]` is your In-Game-Name.
 
 ### The MineCraft Server seems to be running on IP 127.0.0.1 or port 25566?
 This is correct and is how SimpleServer and other wrappers work. You and your users connect to SimpleServer and SimpleServer connects to the MineCraft Server. All connections are tunnelled through SimpleServer, which allows all its features to run. SimpleServer runs on port 25565 (the standard MineCraft port) to allow you to easily connect to it.
@@ -34,7 +38,7 @@ This is correct and is how SimpleServer and other wrappers work. You and your us
 To change the server properties you need to edit simpleserver.properties, not server.properties. This file is overwritten by SimpleServer to allow it to control the server features. SimpleServer will overwrite the max-players, server-ip, port, online-mode and other settings.
 
 ### I changed the setting ipAddress and now people can't connect?
-Set it back to 0.0.0.0
+Set it back to 0.0.0.0 - Which means anything that points towards SimpleServer Wrapper.
 
 ### Why do settings in the configuration files not stick?
 After editing any SimpleServer configuration file, you have to type reload into the console, or /reload in minecraft (if you are an admin). This will reload the settings from all the text files
@@ -74,8 +78,11 @@ pause
 ### Error - 'java' is not recognised as an internal or external command
 Either you do not have Java installed, or it is not in your PATH variable. This [forum thread](http://www.minecraftforum.net/viewtopic.php?f=10&t=160774) explains more about this and how to do it.
 
-### What can I do if everytime someone tries to connect it takes several seconds before he spawns on the servre?
+### What can I do if everytime someone tries to connect it takes several seconds before he spawns on the server?
 This maybe is caused by the AddressFactory in SimpleServer. Try adding `disableAddressFactory=true` into your _simpleserver.properties_.
+
+### Help! SimpleServer doesn't seem to be able to support colours. Hosting on a Mac.
+Please note, Mac Users, TextEdit and a few other Mac Text editing software likes to default encrypt everything into "Western (Mac OS Roman)". To fix this, use Save As... and change the encoding at the bottom.
 
 ## Mods/Plugins
 
