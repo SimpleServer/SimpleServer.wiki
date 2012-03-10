@@ -30,6 +30,8 @@ In SimpleServer we provide an easy way to use colors as developper for output to
 ### Get Color Codes
 There is an [enum](https://github.com/SimpleServer/SimpleServer/blob/master/src/simpleserver/Color.java) ```Color``` in the package ```simpleserver``` that translates from a color given as text (The first column in the table above) to the according color code. E.g. ```Color.RED``` becomes ```§c``` in string outputs.
 
+Please note, Mac Users, TextEdit and a few other Mac Text editing software likes to default encrypt everything into "Western (Mac OS Roman)". To fix this, use Save As... and change the encoding at the bottom.
+
 ### Common Color Codes in SimpleServer
 We use the following color codes for different kind of messages:
 
