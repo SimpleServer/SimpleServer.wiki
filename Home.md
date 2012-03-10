@@ -9,6 +9,7 @@
 * [[Updating]]
 * [[Commands]]
 * [[Backups|Backup-System]]
+* [[Chat Messages|Chat-messages]]
 * [[FAQ]]
 
 ### [[Configuration]]
@@ -28,4 +29,3 @@
 * [[Development Workflow]]
 * [[Chat Messages|Chat-messages]]
 * [Protocol specification](http://wiki.vg/Protocol)
-
