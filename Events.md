@@ -323,11 +323,25 @@ So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem 
   <tr><td>evalvar</td><td>1</td><td>Takes a string containing a variable name (with prefix) and pushes back it's value.</td><td>'$topscore evalvar -> 123</td></tr>
   <tr><td>.</td><td>2</td><td>merges 2 strings</td><td>hello world . -> "helloworld"</td></tr>
   <tr><td>..</td><td>2</td><td>merges 2 strings (with space in between)</td><td>hello world .. -> "hello world"</td></tr>
-  <tr><td>isempty **UPCOMING FEATURE!**</td><td>1</td><td>Returns whether a value is not an empty string (equals: var "" eq)</td><td>"foobar" empty -> false</td></tr>
-  <tr><td>length **UPCOMING FEATURE!**</td><td>1</td><td>Returns the length of a string</td><td>"foobar" length -> 6</td></tr>
-  <tr><td>getgroup **UPCOMING FEATURE!**</td><td>1</td><td>Returns the group ID of a player</td><td>admin getgroup -> 4 | nosuchplayer getgroup -> -1</td></tr>
-  <tr><td>dup **UPCOMING FEATURE!**</td><td>1</td><td>Duplicates an item on the stack.</td><td>foo dup -> foo, foo</td></tr>
-  <tr><td>drop **UPCOMING FEATURE!**</td><td>1</td><td>Drops an item on the stack (e.g. discarding results)</td><td>bar drop -> (nothing put back)</td></tr>
+  <tr><td><strong>UPCOMING FEATURES</strong></td></tr>
+  <tr><td>isempty</td><td>1</td><td>Returns whether a value is not an empty string (equals: var "" eq)</td><td>"foobar" empty -> false</td></tr>
+  <tr><td>length</td><td>1</td><td>Returns the length of a string</td><td>"foobar" length -> 6</td></tr>
+  <tr><td>getgroup</td><td>1</td><td>Returns the group ID of a player</td><td>admin getgroup -> 4 | nosuchplayer getgroup -> -1</td></tr>
+  <tr><td>dup</td><td>1</td><td>Duplicates an item on the stack</td><td>foo dup -> foo, foo</td></tr>
+  <tr><td>drop</td><td>1</td><td>Drops an item on the stack (e.g. discarding results)</td><td>bar drop -> (nothing put back)</td></tr>
+  <tr><td>Anew</td><td>0</td><td>Create a new empty array</td><td>Anew -> []</td></tr>
+  <tr><td>Acreate</td><td>1-n</td><td>Create an array from given string values on the stack. Last argument shall be the number of items to be read.</td><td>a b c d e 5 Acreate -> [a,b,c,d,e]</td></tr>
+  <tr><td>Apush</td><td>2</td><td>Takes an array and a value and returns an array with this value at the end.</td><td>[a,b,c] d Apush -> [a,b,c,d]</td></tr>
+  <tr><td>Apop</td><td>1</td><td>Removes last element from given array. Does nothing, if empty.</td><td>[a,b,c,d] Apop -> [a,b,c]</td></tr>
+  <tr><td>Ainsert</td><td>3</td><td>Inserts an element into the array. If the index is invalid, does nothing.</td><td>[a,c] 1 b Ainsert -> [a,b,c]</td></tr>
+  <tr><td>Aremove</td><td>2</td><td>Removes an element from the array.</td><td>[a,b,c] 1 Aremove -> [a,c]</td></tr>
+  <tr><td>Asize</td><td>1</td><td>Returns the array size.</td><td>[a,b,c] Asize -> 3</td></tr>
+  <tr><td>Aisempty</td><td>1</td><td>Returns whether the array is empty.</td><td>[a,b,c] Aisempty -> false</td></tr>
+  <tr><td>Aget</td><td>2</td><td>Get the item at given index. null if not set.</td><td>[a,b,c] 1 Aget -> b | [a,b,c] 4 Aget -> null</td></tr>
+  <tr><td>Ajoin</td><td>2</td><td>Joins the array to a string, seperating the items by a delimeter.</td><td>[a,b,c,d,e] ":" Ajoin -> a:b:c:d:e</td></tr>
+<!--
+  <tr><td>name</td><td>amount</td><td>Description</td><td>Example</td></tr>
+-->
 </table>
 
 ## Examples
