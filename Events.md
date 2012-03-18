@@ -82,6 +82,26 @@ There are a few event names which are automatically run by the server if somethi
 * **onPlayerConnect** = Is run when a player connects (that player is passed as the triggering player)
 * **onPlayerRespawn** = Is run when a player respawns (that player is passed as the triggering player)
 
+### Player command hooks **UPCOMING FEATURE!**
+You can also bind an event to an existing or new player command, to create some kind of macro. All passed arguments will be put onto the stack of this event. Example:
+
+```xml
+<command name="test" alias="test2" event="testCommand" />
+
+<event name="testCommand">
+set '#name #POP
+if #name null eq
+  set '#name #PLAYER
+endif
+
+push "Hello" #name .. "!" .
+say #PLAYER #POP
+execcmd gps
+</event>
+```
+
+So if a player issues ``/test`` or ``/test2`` without arguments, he will be greeted and shown his coordinates. If the player issues e.g. ``/test foobar``, foobar the top element of the stack, so _foobar_ is written instead of the player name. **So this is more or less a generic "command line interface" to call arbitrary events, which in turn can be used to automate some other player commands.**
+
 ### Variables
 Global, permanent variables are stored within the value-attribute of an event. Other than this, there are also event-scope (local) variables, online-player-scope variables (current player who triggered the event) and the thread-scope data stack. All of these are not permanent and only exist in the specific context. **The prefixes for the variable scopes are $ for global variables (events), @ for player variables and # for local variables**. The thread stack can be used for passing arguments to calls of subroutines or as a general purpose stack and is only accessed passively by using the push command and the special #POP variable. You can use variables without declaration. Reading unset variables returns "null", Setting a variable also creates it. An exception are global variables, which are bound to events in the xml file and are **not** generated automatically.
 
@@ -96,7 +116,7 @@ There are some **special local variables** which are bound to some special and e
 * **#CURRTIME**: The current system time (_System.currentTimeMillis()_)
 * **#COORD**: The coordinate of the current event (or null if not present)
 * **#POP**: The top element on the thread data stack (consuming, null if empty)
-* **#TOP**: The top element on the thread data stack (non-consuming, null if empty)
+* **#TOP**: The top element on the thread data stack (non-consuming, null if empty) **UPCOMING FEATURE!**
 * **Color codes (like #RED,#GREEN,#BLUE)**: Evaluate to the corresponding color code
 
 ### The language
@@ -171,7 +191,14 @@ Works exactly like return in a void java function and just leaves an event.
 
 **Example:** ``run mySubroutine`` | ``run warpHimAway #PLAYER``
 
-Runs the script of the given event (WITHOUT prefix!) as a subroutine of current event in the same thread. The second optional argument is the playername (to set the context). If you need to pass anything else, use push.
+Runs the script of the given event (WITHOUT prefix!) as a subroutine of current event in the same thread. The second optional argument is the playername (to set the context). If you need to pass anything else, use push (as the thread stack is shared).
+
+#### launch
+**Form:** ``launch strval [strval]`` **UPCOMING FEATURE!**
+
+**Example:** ``launch backgroundEvent``
+
+Works like above. Difference: The event is started in a seperate thread. **The stack content passed is a clone, not interfering with the stack of the parent event!**
 
 #### sleep
 **Form:** ``sleep intval``
@@ -235,7 +262,7 @@ The arguments are the **player** to be teleported and the **destination**. The d
 All these except of waypoints are rough coordinate based and do not preserve the players orientation or exact (floating point) position. Waypoints work as expected (-> if you need precision, use waypoint position markers)
 
 #### execcmd
-**Form:** ``execcmd ...``
+**Form:** ``execcmd ...`` **UPCOMING FEATURE!**
 
 **Example:** ``execcmd gamemode 0``
 
@@ -243,7 +270,7 @@ All these except of waypoints are rough coordinate based and do not preserve the
 
 The execcmd command passes everything that follows as a command to be executed by the current #PLAYER. **This overrides the command permissions, so if you just write ``execcmd stop``, any player triggering that event could stop the server, even though the stop command is normally not accessible at all! Use if-expressions with the getgroup operator to establish event permission checks!**
 
-#### execsvrcmd
+#### execsvrcmd **UPCOMING FEATURE!**
 **Form:** ``execsvrcmd ...``
 
 **Example:** ``execsvrcmd setgroup #PLAYER 5``
@@ -296,9 +323,11 @@ So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem 
   <tr><td>evalvar</td><td>1</td><td>Takes a string containing a variable name (with prefix) and pushes back it's value.</td><td>'$topscore evalvar -> 123</td></tr>
   <tr><td>.</td><td>2</td><td>merges 2 strings</td><td>hello world . -> "helloworld"</td></tr>
   <tr><td>..</td><td>2</td><td>merges 2 strings (with space in between)</td><td>hello world .. -> "hello world"</td></tr>
-  <tr><td>isempty</td><td>1</td><td>Returns whether a value is not an empty string (equals: var "" eq)</td><td>"foobar" empty -> false</td></tr>
-  <tr><td>length</td><td>1</td><td>Returns the length of a string</td><td>"foobar" length -> 6</td></tr>
-  <tr><td>getgroup</td><td>1</td><td>Returns the group ID of a player</td><td>admin getgroup -> 4 | nosuchplayer getgroup -> -1</td></tr>
+  <tr><td>isempty **UPCOMING FEATURE!**</td><td>1</td><td>Returns whether a value is not an empty string (equals: var "" eq)</td><td>"foobar" empty -> false</td></tr>
+  <tr><td>length **UPCOMING FEATURE!**</td><td>1</td><td>Returns the length of a string</td><td>"foobar" length -> 6</td></tr>
+  <tr><td>getgroup **UPCOMING FEATURE!**</td><td>1</td><td>Returns the group ID of a player</td><td>admin getgroup -> 4 | nosuchplayer getgroup -> -1</td></tr>
+  <tr><td>dup **UPCOMING FEATURE!**</td><td>1</td><td>Duplicates an item on the stack.</td><td>foo dup -> foo, foo</td></tr>
+  <tr><td>drop **UPCOMING FEATURE!**</td><td>1</td><td>Drops an item on the stack (e.g. discarding results)</td><td>bar drop -> (nothing put back)</td></tr>
 </table>
 
 ## Examples
