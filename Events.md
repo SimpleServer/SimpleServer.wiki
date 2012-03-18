@@ -193,8 +193,8 @@ Works exactly like return in a void java function and just leaves an event.
 
 Runs the script of the given event (WITHOUT prefix!) as a subroutine of current event in the same thread. The second optional argument is the playername (to set the context). If you need to pass anything else, use push (as the thread stack is shared).
 
-#### launch
-**Form:** ``launch strval [strval]`` **UPCOMING FEATURE!**
+#### launch **UPCOMING FEATURE!**
+**Form:** ``launch strval [strval]``
 
 **Example:** ``launch backgroundEvent``
 
@@ -261,8 +261,8 @@ The arguments are the **player** to be teleported and the **destination**. The d
 
 All these except of waypoints are rough coordinate based and do not preserve the players orientation or exact (floating point) position. Waypoints work as expected (-> if you need precision, use waypoint position markers)
 
-#### execcmd
-**Form:** ``execcmd ...`` **UPCOMING FEATURE!**
+#### execcmd **UPCOMING FEATURE!**
+**Form:** ``execcmd ...``
 
 **Example:** ``execcmd gamemode 0``
 
