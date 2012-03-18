@@ -64,8 +64,8 @@ This example is not very useful, but shows all the basic stuff you can do withou
 
 **By the way, if you have trouble finding the right coordinates, use the ``/addevent NAME`` command within the game. It will add a dummy event without code, just with the name and coordinate of the block you're standing on, to the config.xml.**
 
-## Event scripting concept (for programmers)
-Only read on, if you have experience with programming. The following section will go in detail about the whole scripting system and the possibilities it offers. _If you need some motivation to read through this or want to see some code in action, scroll down and look at the examples._
+## Event scripting concept (for programmers ONLY)
+**Only read on, if you have experience with programming.** The following section will go in detail about the whole scripting system and the possibilities it offers. _If you need some motivation to read through this or want to see some code in action, scroll down and look at the examples._
 
 ### General concept
 Events are much more than the simple triggers described above. An event rather has to be seen as a **hybrid code storage, global variable and the optional trigger binding to call that code**. That is the reason why coordinate is optional - you can also have events just used as value or code storage. The code within events can be called from other events, this way you can create a kind of subroutines.
