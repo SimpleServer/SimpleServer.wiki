@@ -317,7 +317,7 @@ So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem 
   <tr><td>rand</td><td>1</td><td>Takes the (exclusive) upper bound, puts a random integer between 0 and n-1 back.</td><td>10 rand -> 7</td></tr>
   <tr><td>eq</td><td>2</td><td>Checks for equality (any data, compared as string)</td><td>true 1 eq -> false</td></tr>
   <tr><td>lt</td><td>2</td><td>Less-than on 2 numeric values (1st pushed &lt; 2nd pushed)</td><td>2 true lt -> false</td></tr>
-  <tr><td>eq</td><td>2</td><td>Greater-than on 2 numeric values (1st pushed &gt; 2nd pushed)</td><td>2 true gt -> true</td></tr>
+  <tr><td>gt</td><td>2</td><td>Greater-than on 2 numeric values (1st pushed &gt; 2nd pushed)</td><td>2 true gt -> true</td></tr>
   <tr><td>int</td><td>1</td><td>Takes any value and pushes back the explicit converted integer form</td><td>foobar int -> 0 | true int -> 1</td></tr>
   <tr><td>bool</td><td>1</td><td>Takes any value and pushes back the explicit converted boolean form</td><td>foobar -> true | null -> false | 0 -> false</td></tr>
   <tr><td>evalvar</td><td>1</td><td>Takes a string containing a variable name (with prefix) and pushes back it's value.</td><td>'$topscore evalvar -> 123</td></tr>
@@ -428,7 +428,7 @@ What you could improve:
 
 ### Other ideas
 
-* Use teleport events as portals instead of using warp commands
+* Use teleport events as portals instead of using warp commands to improve the atmosphere
 * Show some random funny message upon a players death (_onPlayerRespawn_ event)
 * Create some logic riddle and use event-buttons instead of tendious redstone circuits
 * Create an awesome adventure dungeon and lock players within it (like in example above)
