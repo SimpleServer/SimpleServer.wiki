@@ -116,7 +116,7 @@ There are some **special local variables** which are bound to some special and e
 * **#CURRTIME**: The current system time (_System.currentTimeMillis()_)
 * **#COORD**: The coordinate of the current event (or null if not present)
 * **#POP**: The top element on the thread data stack (consuming, null if empty)
-* **#TOP**: The top element on the thread data stack (non-consuming, null if empty) **UPCOMING FEATURE!**
+* **#TOP**: The top element on the thread data stack (non-consuming, null if empty)
 * **Color codes (like #RED,#GREEN,#BLUE)**: Evaluate to the corresponding color code
 
 ### The language
@@ -261,7 +261,7 @@ The arguments are the **player** to be teleported and the **destination**. The d
 
 All these except of waypoints are rough coordinate based and do not preserve the players orientation or exact (floating point) position. Waypoints work as expected (-> if you need precision, use waypoint position markers)
 
-#### execcmd **UPCOMING FEATURE!**
+#### execcmd
 **Form:** ``execcmd ...``
 
 **Example:** ``execcmd gamemode 0``
@@ -270,7 +270,7 @@ All these except of waypoints are rough coordinate based and do not preserve the
 
 The execcmd command passes everything that follows as a command to be executed by the current #PLAYER. **This overrides the command permissions, so if you just write ``execcmd stop``, any player triggering that event could stop the server, even though the stop command is normally not accessible at all! Use if-expressions with the getgroup operator to establish event permission checks!**
 
-#### execsvrcmd **UPCOMING FEATURE!**
+#### execsvrcmd
 **Form:** ``execsvrcmd ...``
 
 **Example:** ``execsvrcmd setgroup #PLAYER 5``
@@ -323,10 +323,10 @@ So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem 
   <tr><td>evalvar</td><td>1</td><td>Takes a string containing a variable name (with prefix) and pushes back it's value.</td><td>'$topscore evalvar -> 123</td></tr>
   <tr><td>.</td><td>2</td><td>merges 2 strings</td><td>hello world . -> "helloworld"</td></tr>
   <tr><td>..</td><td>2</td><td>merges 2 strings (with space in between)</td><td>hello world .. -> "hello world"</td></tr>
-  <tr><td><strong>UPCOMING FEATURES</strong></td></tr>
   <tr><td>isempty</td><td>1</td><td>Returns whether a value is not an empty string (equals: var "" eq)</td><td>"foobar" empty -> false</td></tr>
   <tr><td>length</td><td>1</td><td>Returns the length of a string</td><td>"foobar" length -> 6</td></tr>
   <tr><td>getgroup</td><td>1</td><td>Returns the group ID of a player</td><td>admin getgroup -> 4 | nosuchplayer getgroup -> -1</td></tr>
+  <tr><td><strong>UPCOMING FEATURES</strong></td></tr>
   <tr><td>dup</td><td>1</td><td>Duplicates an item on the stack</td><td>foo dup -> foo, foo</td></tr>
   <tr><td>drop</td><td>1</td><td>Drops an item on the stack (e.g. discarding results)</td><td>bar drop -> (nothing put back)</td></tr>
   <tr><td>Anew</td><td>0</td><td>Create a new empty array</td><td>Anew -> []</td></tr>
