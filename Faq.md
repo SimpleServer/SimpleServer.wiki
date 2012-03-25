@@ -82,7 +82,7 @@ Either you do not have Java installed, or it is not in your PATH variable. This 
 This maybe is caused by the AddressFactory in SimpleServer. Try adding `disableAddressFactory=true` into your _simpleserver.properties_.
 
 ### Help! SimpleServer doesn't seem to be able to support colours. Hosting on a Mac.
-Please note, Mac Users, TextEdit and a few other Mac Text editing software likes to default encrypt everything into "Western (Mac OS Roman)". To fix this, use Save As... and change the encoding at the bottom.
+Please note, Mac Users, TextEdit and a few other Mac Text editing software likes to default encrypt everything into "Western (Mac OS Roman)". To fix this, use Save As... and change the encoding at the bottom to UTF-8.
 
 ## Mods/Plugins
 
