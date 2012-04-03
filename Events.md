@@ -355,6 +355,7 @@ So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem 
   <tr><td>length</td><td>1</td><td>Returns the length of a string</td><td>"foobar" length -> 6</td></tr>
   <tr><td>getgroup</td><td>1</td><td>Returns the group ID of a player</td><td>admin getgroup -> 4 | nosuchplayer getgroup -> -1</td></tr>
   <tr><td><strong>UPCOMING FEATURES</strong></td></tr>
+  <tr><td>totime</td><td>1</td><td>Convert a millisecond integer to a time string.</td><td>282776435 totime -> "3d 6h 32m 56s 435ms"</td></tr>
   <tr><td>dup</td><td>1</td><td>Duplicates an item on the stack</td><td>foo dup -> foo, foo</td></tr>
   <tr><td>drop</td><td>1</td><td>Drops an item on the stack (e.g. discarding results)</td><td>bar drop -> (nothing put back)</td></tr>
   <tr><td>flip</td><td>2</td><td>Flips last 2 items on the current expression stack.</td><td>a b flip -> b, a</td></tr>
