@@ -215,6 +215,19 @@ Delays the execution of the event by the given amount of milliseconds. (_Thread.
 
 Arguments are obviously a variable name and a value to be assigned.
 
+#### set (multiple assignment) **UPCOMING FEATURE**
+**Form:** ``set var1 var2 to postfixexp``
+
+**Example:** ``set '#a '#b to 1 2 3 4 *``
+
+**Effect:** Sets ``#a`` to ``1`` and ``#b`` to ``[2,12]``
+
+Set also allows multiple assignment, if you specify multiple variables and seperate them from the value stack with the ``to`` keyword. Set behaves in the following way:
+
+1. If the number of values of the stack matches the number of variable names, they will be assigned accordingly.
+2. If there are more variables than values given, the **variables lacking a value will be set to ``null``**.
+3. If there are more values than variables given, the last variable will be assigned **an array, containing all the remaining values** (as seen in the example).
+
 #### push
 **Form:** ``push postfixexp``
 
