@@ -343,8 +343,6 @@ So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem 
   <tr><td>dup</td><td>1</td><td>Duplicates an item on the stack</td><td>foo dup -> foo, foo</td></tr>
   <tr><td>drop</td><td>1</td><td>Drops an item on the stack (e.g. discarding results)</td><td>bar drop -> (nothing put back)</td></tr>
   <tr><td>flip</td><td>2</td><td>Flips last 2 items on the current expression stack.</td><td>a b flip -> b, a</td></tr>
-  <tr><td>rotr</td><td>0</td><td>Rotates expression stack to the right.</td><td>a b c rotr -> c a b</td></tr>
-  <tr><td>rotl</td><td>0</td><td>Rotates expression stack to the left.</td><td>a b c rotl -> b c a</td></tr>
   <tr><td>Anew</td><td>0</td><td>Create a new empty array</td><td>Anew -> []</td></tr>
   <tr><td>Acreate</td><td>1-n</td><td>Create an array from given string values on the stack. Last argument shall be the number of items to be read.</td><td>a b c d e 5 Acreate -> [a,b,c,d,e]</td></tr>
   <tr><td>Apush</td><td>2</td><td>Takes an array and a value and returns an array with this value at the end.</td><td>[a,b,c] d Apush -> [a,b,c,d]</td></tr>
