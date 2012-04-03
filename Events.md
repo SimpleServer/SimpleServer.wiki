@@ -21,7 +21,7 @@ The contained script code is optional as well.
 _To enable event processing, you have to set enableEvents in the simpleserver.properties!_
 
 ## Simple usage (non-programmers)
-There are **3 direct interactions** with Minecraft which are possible with events. In the following definitions note that **#PLAYER** will be replaced by the name of the triggering player, or you can apply the action to someone else, using a fixed name.
+There are a few direct interactions with Minecraft which are possible with events. In the following definitions note that **#PLAYER** will be replaced by the name of the triggering player, or you can apply the action to someone else, using a fixed name.
 
 ### Teleport
 ``
@@ -41,6 +41,13 @@ say player "some string"
 
 The quoted text will be displayed to the player.
 
+### Broadcast
+``
+broadcast "some string"
+``
+
+The quoted text will be displayed to all players on the server.
+
 ### Give
 ``
 give player item [amount]
@@ -48,6 +55,14 @@ give player item [amount]
 
 The item can be either an item id or a item name as used by the simpleserver in-game give command.
 The amount value is optional and set to 1, if not specified.
+
+### execcmd
+``
+execcmd command with arguments
+execcmd gamemode 0
+``
+
+Executes a command as if the player would have entered it himself, but ignores any permissions. So you can for example make 2 events which put players into creative/survival mode, disregarding their group.
 
 ### Usage example
 ```xml
