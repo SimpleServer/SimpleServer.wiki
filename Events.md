@@ -57,10 +57,10 @@ The item can be either an item id or a item name as used by the simpleserver in-
 The amount value is optional and set to 1, if not specified.
 
 ### execcmd
-``
+```
 execcmd command with arguments
 execcmd gamemode 0
-``
+```
 
 Executes a command as if the player would have entered it himself, but ignores any permissions. So you can for example make 2 events which put players into creative/survival mode, disregarding their group.
 
