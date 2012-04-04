@@ -370,6 +370,17 @@ So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem 
   <tr><td>Aget</td><td>2</td><td>Get the item at given index. null if not set.</td><td>[a,b,c] 1 Aget -> b | [a,b,c] 4 Aget -> null</td></tr>
   <tr><td>Agetlast</td><td>1</td><td>Get last item of array.</td><td>[a,b,c] Agetlast -> c | [] Agetlast -> null</td></tr>
   <tr><td>Ajoin</td><td>2</td><td>Joins the array to a string, seperating the items by a delimeter.</td><td>[a,b,c,d,e] ":" Ajoin -> a:b:c:d:e</td></tr>
+  <tr><td>Hnew</td><td>0</td><td>Creates an empty hash</td><td>Hnew -> {}</td></tr>
+  <tr><td>Hcreate</td><td>1-n</td><td>Create a hash from given mappings. Last argument shall be the number of pairs to be read.</td><td>a b c d 2 Hcreate -> {a:b,c:d}</td></tr>
+  <tr><td>Hput</td><td>3</td><td>Put a mapping into a hash. Key mustn't be null or empty.</td><td>{} a 1 Hput -> {a:1}</td></tr>
+  <tr><td>Hget</td><td>2</td><td>Get a value from the hash.</td><td>{a:b} a Hget -> b | {a:b} c Hget -> null</td></tr>
+  <tr><td>Hremove</td><td>2</td><td>Remove an element from the hash.</td><td>{a:b,c:d} Hremove c -> {a:b}</td></tr>
+  <tr><td>Hcontainskey</td><td>2</td><td>Return whether the hash contains a given key.</td><td>{a:b} a Hcontainskey -> true</td></tr>
+  <tr><td>Hcontainsvalue</td><td>2</td><td>Return whether the hash contains a given value.</td><td>{a:b} b Hcontainsvalue -> true</td></tr>
+  <tr><td>Hisempty</td><td>1</td><td>Return whether the hash is empty.</td><td>{a:b} Hisempty -> false</td>
+  <tr><td>Hsize</td><td>1</td><td>Return the hash size.</td><td>{a:b,c:d} Hsize -> 2</td></tr></tr>
+  <tr><td>Hkeys</td><td>1</td><td>Return all the keys from the hash in an array.</td><td>{a:b,c:d} Hkeys -> [a,c]</td></tr>
+  <tr><td>Hvalues</td><td>1</td><td>Return all the values from the hash in an array.</td><td>{a:b,c:d} Hkeys -> [b,d]</td></tr>
 <!--
   <tr><td>name</td><td>amount</td><td>Description</td><td>Example</td></tr>
 -->
