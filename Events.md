@@ -555,7 +555,7 @@ Here an improved version, maintaining a variable size list of the top N players 
   </event>
 ```
 
-Here's how it looks like: ![Highscore-Demo Image](http://s16.postimage.org/a3t4nsaab/2012_04_06_182834.jpg)
+Here's how it looks like: [![Image](Highscore-Demo Image)](http://s16.postimage.org/a3t4nsaab/2012_04_06_182834.jpg)
 
 ### Other ideas
 
