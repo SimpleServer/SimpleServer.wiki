@@ -496,12 +496,12 @@ Here an improved version, maintaining a variable size list of the top N players 
         set '#name '#score to #entry 0 Aget #entry 1 Aget totime
         push #i 1 + ")" . #name .. ":" .. #score ..
         say #PLAYER #POP
-        set '#i #i 1 +
+        inc '#i
       endwhile
       while #i #maxscores lt
         push #i 1 + ")" .
         say #PLAYER #POP
-        set '#i #i 1 +
+        inc '#i
       endwhile
 
       rem Show notification and leave if the player didn't participate in a race:
@@ -531,10 +531,10 @@ Here an improved version, maintaining a variable size list of the top N players 
           set '#tmp #VALUE #i Aget
           if #time #tmp Agetlast lt
             set #THIS #VALUE #i #entry Ainsert
-            set '#i #size
             set '#added true
+            break
           endif
-          set '#i #i 1 +
+          inc '#i
         endwhile
         if #VALUE Asize #maxscores lt #added not and
           set #THIS #VALUE #entry Apush
