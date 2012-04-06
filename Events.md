@@ -448,7 +448,7 @@ Just change the coordinates to your liking and try it out!
         push #GREEN "Current Highscore: " . #VALUE int . ms ..
         say #PLAYER #POP
 
-        if @starttime int 0 eq bool
+        if @starttime int 0 eq
           say #PLAYER "Go back to the start to challenge the score!"
           return
         endif
@@ -475,12 +475,81 @@ Just change the coordinates to your liking and try it out!
     </event>
 ```
 
-What you could improve:
+Here an improved version, maintaining a variable size list of the top N players and their times.. just replace ``raceend`` with:
+```
+    <event name="raceend" coordinate="461,73,300" interval="2">
+      rem Size of the highscore table! Modify to your liking:
+      set '#maxscores 5
 
-* Calculate seconds from the milliseconds for output
-* Save the name of the fastest player along with the score
-* Add some checkpoints one has to pass to make a run valid
-* Teleport the player back to the start after the finish
+      rem Pretty-print the current highscore table:
+
+      push #GREEN "Highscores:" .
+      say #PLAYER #POP
+      set '#i 0
+      set '#size #VALUE Asize
+      while #i #size lt
+        set '#entry #VALUE #i Aget
+        set '#name '#score to #entry 0 Aget #entry 1 Aget totime
+        push #i 1 + ")" . #name .. ":" .. #score ..
+        say #PLAYER #POP
+        set '#i #i 1 +
+      endwhile
+      while #i #maxscores lt
+        push #i 1 + ")" .
+        say #PLAYER #POP
+        set '#i #i 1 +
+      endwhile
+
+      rem Show notification and leave if the player didn't participate in a race:
+
+      if @starttime int 0 eq
+        push #YELLOW "Go back to the start to challenge the score!" .
+        say #PLAYER #POP
+        return
+      endif
+
+      set '#time #CURRTIME @starttime - 
+      push #YELLOW "Your time:" . #time totime ..
+      say #PLAYER #POP
+
+      rem Following part: add the current score to the highscores if necessary.
+
+      set '#entry #PLAYER #time 2 Acreate
+      set '#added false
+
+      if #VALUE Aisempty
+        set #THIS #VALUE #entry Apush
+      else
+        set '#i 0
+        set '#size #VALUE Asize
+        while #i #size lt
+          set '#tmp #VALUE #i Aget
+          if #time #tmp Agetlast lt
+            set #THIS #VALUE #i #entry Ainsert
+            set '#i #size
+            set '#added true
+          endif
+          set '#i #i 1 +
+        endwhile
+        if #VALUE Asize #maxscores lt #added not and
+          set #THIS #VALUE #entry Apush
+          set '#added true
+        endif
+      endif
+
+      while #VALUE Asize #maxscores gt
+        set #THIS #VALUE Apop
+      endwhile
+
+      if #added
+        push #RED "Congratulations, new high score!" .
+        say #PLAYER #POP
+      endif
+
+      rem Reset player time variable (or he could spam the scores)
+      set '@starttime 0
+  </event>
+```
 
 ### Other ideas
 
