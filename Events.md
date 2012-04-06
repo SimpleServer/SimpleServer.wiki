@@ -476,7 +476,7 @@ Just change the coordinates to your liking and try it out!
 ```
 
 Here an improved version, maintaining a variable size list of the top N players and their times.. just replace ``raceend`` with:
-```
+```xml
     <event name="raceend" coordinate="461,73,300" interval="2">
       rem Size of the highscore table! Modify to your liking:
       set '#maxscores 5
