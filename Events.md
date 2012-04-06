@@ -485,6 +485,8 @@ Here an improved version, maintaining a variable size list of the top N players 
       rem Pretty-print the current highscore table:
 
       push #GREEN "Highscores:" .
+      push #BLACK "--------" .
+      say #PLAYER #POP
       say #PLAYER #POP
       set '#i 0
       set '#size #VALUE Asize
@@ -520,6 +522,7 @@ Here an improved version, maintaining a variable size list of the top N players 
 
       if #VALUE Aisempty
         set #THIS #VALUE #entry Apush
+        set '#added true
       else
         set '#i 0
         set '#size #VALUE Asize
@@ -551,6 +554,8 @@ Here an improved version, maintaining a variable size list of the top N players 
       set '@starttime 0
   </event>
 ```
+
+Here's how it looks like: ![Highscore-Demo Image](http://s16.postimage.org/a3t4nsaab/2012_04_06_182834.jpg)
 
 ### Other ideas
 
