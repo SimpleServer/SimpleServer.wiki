@@ -194,10 +194,18 @@ endwhile
 
 As long as the expression given evaluates to a true-ish value, the code within will be executed.
 
+#### break **UPCOMING FEATURE!**
+**Form:** ``break``
+
+Works as expected - breaks out of a loop.
+
+#### continue **UPCOMING FEATURE!**
+**Form:** ``break``
+
+Works as expected - starts a new iteration of the loop (with new condition evaluation).
+
 #### return
 **Form:** ``return``
-
-**Example:** ``return``
 
 Works exactly like return in a void java function and just leaves an event.
 
@@ -242,6 +250,20 @@ Set also allows multiple assignment, if you specify multiple variables and seper
 1. If the number of values of the stack matches the number of variable names, they will be assigned accordingly.
 2. If there are more variables than values given, the **variables lacking a value will be set to ``null``**.
 3. If there are more values than variables given, the last variable will be assigned **an array, containing all the remaining values** (as seen in the example).
+
+#### inc **UPCOMING FEATURE**
+**Form:** ``inc var``
+
+**Example:** ``inc '#i``
+
+Increments a variable (treats it as a number) - works like ++ in Java, etc., convenient form for ``set '#i 1 +``.
+
+#### dec **UPCOMING FEATURE**
+**Form:** ``dec var``
+
+**Example:** ``dec '#i``
+
+Decrements a variable (treats it as a number) - works like -- in Java, etc., convenient form for ``set '#i 1 -``.
 
 #### push
 **Form:** ``push postfixexp``
