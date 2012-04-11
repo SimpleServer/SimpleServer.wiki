@@ -133,7 +133,7 @@ For example: you want to designate an area where players are switched into creat
     execcmd gamemode #PLAYER 1
 </event>
 
-</event name="creativeOff">
+<event name="creativeOff">
     push "Leaving creative area:" #POP ..
     say #PLAYER #POP 
     execcmd gamemode #PLAYER 0
