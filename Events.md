@@ -121,6 +121,7 @@ So if a player issues ``/test`` or ``/test2`` without arguments, he will be gree
 If you have some action you want to be executed which can not be bound to a single point, rather than making lots of events, create an area as usual and then bind the event code to be executed to either the ``onenter`` or the ``onleave`` attribute.
 
 For example: you want to designate an area where players are switched into creative mode and back to survival when they leave it, without forcing them to enter commands:
+
 ```xml
 <dimension name="Earth">
    <area name="A" start="0,0,0" end="32,127,32" onenter="creativeOn" onleave="creativeOff" />
