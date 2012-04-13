@@ -2,6 +2,7 @@
 **To enable event processing, you have to set ``enableEvents`` to ``true`` in the simpleserver.properties!**
 
 SimpleServer now includes an event scripting system, which allows to execute various actions which are triggered by a player for example by walking on a specified coordinate. This is accomplished by specifying a new element in the config.xml which looks like this:
+
 ```xml
 <event name="event1" coordinate="10,65,14" interval="5" allow="3+">
   (event code)
