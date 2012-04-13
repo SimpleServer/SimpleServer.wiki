@@ -97,7 +97,7 @@ There are a few event names which are automatically run by the server if somethi
 * **onPlayerConnect** = Is run when a player connects (that player is passed as the triggering player)
 * **onPlayerRespawn** = Is run when a player respawns (that player is passed as the triggering player)
 
-### Player command hooks **UPCOMING FEATURE!**
+### Player command hooks
 You can also bind an event to an existing or new player command, to create some kind of macro. All passed arguments will be put onto the stack of this event. Example:
 
 ```xml
@@ -117,7 +117,7 @@ execcmd gps
 
 So if a player issues ``/test`` or ``/test2`` without arguments, he will be greeted and shown his coordinates. If the player issues e.g. ``/test foobar``, foobar is the top element of the stack (they are popped in the order they are passed, for convenience), so _foobar_ is written instead of the player name. **So this is more or less a generic "command line interface" to call arbitrary events, which in turn can be used to automate some other player commands.**
 
-### Area enter/leave hooks **UPCOMING FEATURE!**
+### Area hooks
 If you have some action you want to be executed which can not be bound to a single point, rather than making lots of events, create an area as usual and then bind the event code to be executed to either the ``onenter`` or the ``onleave`` attribute.
 
 For example: you want to designate an area where players are switched into creative mode and back to survival when they leave it, without forcing them to enter commands:
@@ -219,12 +219,12 @@ endwhile
 
 As long as the expression given evaluates to a true-ish value, the code within will be executed.
 
-#### break **UPCOMING FEATURE!**
+#### break
 **Form:** ``break``
 
 Works as expected - breaks out of a loop.
 
-#### continue **UPCOMING FEATURE!**
+#### continue
 **Form:** ``break``
 
 Works as expected - starts a new iteration of the loop (with new condition evaluation).
@@ -241,7 +241,7 @@ Works exactly like return in a void java function and just leaves an event.
 
 Runs the script of the given event (WITHOUT prefix!) as a subroutine of current event in the same thread. The second optional argument is the playername (to set the context). If you need to pass anything else, use push (as the thread stack is shared).
 
-#### launch **UPCOMING FEATURE!**
+#### launch
 **Form:** ``launch strval [strval]``
 
 **Example:** ``launch backgroundEvent``
@@ -263,7 +263,7 @@ Delays the execution of the event by the given amount of milliseconds. (_Thread.
 
 Arguments are obviously a variable name and a value to be assigned.
 
-#### set (multiple assignment) **UPCOMING FEATURE**
+#### set (multiple assignment)
 **Form:** ``set var1 var2 to postfixexp``
 
 **Example:** ``set '#a '#b to 1 2 3 4 *``
@@ -276,14 +276,14 @@ Set also allows multiple assignment, if you specify multiple variables and seper
 2. If there are more variables than values given, the **variables lacking a value will be set to ``null``**.
 3. If there are more values than variables given, the last variable will be assigned **an array, containing all the remaining values** (as seen in the example).
 
-#### inc **UPCOMING FEATURE**
+#### inc
 **Form:** ``inc var``
 
 **Example:** ``inc '#i``
 
 Increments a variable (treats it as a number) - works like ++ in Java, etc., convenient form for ``set '#i 1 +``.
 
-#### dec **UPCOMING FEATURE**
+#### dec
 **Form:** ``dec var``
 
 **Example:** ``dec '#i``
@@ -401,7 +401,6 @@ So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem 
   <tr><td>isempty</td><td>1</td><td>Returns whether a value is not an empty string (equals: var "" eq)</td><td>"foobar" empty -> false</td></tr>
   <tr><td>length</td><td>1</td><td>Returns the length of a string</td><td>"foobar" length -> 6</td></tr>
   <tr><td>getgroup</td><td>1</td><td>Returns the group ID of a player</td><td>admin getgroup -> 4 | nosuchplayer getgroup -> -1</td></tr>
-  <tr><td><strong>UPCOMING FEATURES</strong></td></tr>
   <tr><td>totime</td><td>1</td><td>Convert a millisecond integer to a time string.</td><td>282776435 totime -> "3d 6h 32m 56s 435ms"</td></tr>
   <tr><td>dup</td><td>1</td><td>Duplicates an item on the stack</td><td>foo dup -> foo, foo</td></tr>
   <tr><td>drop</td><td>1</td><td>Drops an item on the stack (e.g. discarding results)</td><td>bar drop -> (nothing put back)</td></tr>
@@ -429,6 +428,7 @@ So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem 
   <tr><td>Hkeys</td><td>1</td><td>Return all the keys from the hash in an array.</td><td>{a:b,c:d} Hkeys -> [a,c]</td></tr>
   <tr><td>Hvalues</td><td>1</td><td>Return all the values from the hash in an array.</td><td>{a:b,c:d} Hkeys -> [b,d]</td></tr>
 <!--
+  <tr><td><strong>UPCOMING FEATURES</strong></td></tr>
   <tr><td>name</td><td>amount</td><td>Description</td><td>Example</td></tr>
 -->
 </table>
