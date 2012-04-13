@@ -1,7 +1,7 @@
 ## General
 **To enable event processing, you have to set ``enableEvents`` to ``true`` in the simpleserver.properties!**
 
-SimpleServer now includes an event scripting system, which allows to execute various actions which are triggered by a player by walking on a specified coordinate. This is accomplished by specifying a new element in the config.xml which looks like this:
+SimpleServer now includes an event scripting system, which allows to execute various actions which are triggered by a player for example by walking on a specified coordinate. This is accomplished by specifying a new element in the config.xml which looks like this:
 ```xml
 <event name="event1" coordinate="10,65,14" interval="5" allow="3+">
   (event code)
@@ -10,15 +10,15 @@ SimpleServer now includes an event scripting system, which allows to execute var
 
 ### Accepted attributes
 * **name** (required!) = A unique name identifying this event.
-* **coordinate** = The coordinate in "x,y,z" format, which triggers the event. When missing, the event can't be triggered.
+* **coordinate** = The coordinate in "x,y,z" format, which triggers the event. Only required for walk-on and right-click hook.
 * **dimension** = if set, specifies name of the dimension (default = "Earth")
-* **interval** = if present, the event will be only triggered once in the specified number of seconds (cooldown/timeout)
+* **interval** = if present, the event will be only triggered once in the specified number of seconds (cooldown/timeout). Useful to prevent spamming by keeping standing on a coordinate event
 * **allow** = if present, the event will only be triggered by a player with the specified permissions
-* **disabled** = if present and not false, the event will not get triggered by any player
-* **value** = arbitrary string data bound to this event
+* **disabled** = if present and not false, the event will not get triggered by any player (by clicking or walking)
+* **value** = arbitrary string data bound to this event (explained later)
 * **isbutton** = If true, the event will not be triggered by running onto it, but instead by right-clicking the block on that coordinate.
 
-The contained script code is optional as well.
+The contained script code is optional as well. So a minimal event is just ``<event name="event1" />``.
 
 ## Simple usage (non-programmers)
 There are a few direct interactions with Minecraft which are possible with events. In the following definitions note that **#PLAYER** will be replaced by the name of the triggering player, or you can apply the action to someone else, using a fixed name.
