@@ -1,4 +1,6 @@
 ## General
+**To enable event processing, you have to set ``enableEvents`` to ``true`` in the simpleserver.properties!**
+
 SimpleServer now includes an event scripting system, which allows to execute various actions which are triggered by a player by walking on a specified coordinate. This is accomplished by specifying a new element in the config.xml which looks like this:
 ```xml
 <event name="event1" coordinate="10,65,14" interval="5" allow="3+">
@@ -17,8 +19,6 @@ SimpleServer now includes an event scripting system, which allows to execute var
 * **isbutton** = If true, the event will not be triggered by running onto it, but instead by right-clicking the block on that coordinate.
 
 The contained script code is optional as well.
-
-_To enable event processing, you have to set enableEvents in the simpleserver.properties!_
 
 ## Simple usage (non-programmers)
 There are a few direct interactions with Minecraft which are possible with events. In the following definitions note that **#PLAYER** will be replaced by the name of the triggering player, or you can apply the action to someone else, using a fixed name.
