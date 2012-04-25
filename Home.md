@@ -15,7 +15,6 @@
 ### [[Configuration]]
 * [[Options Summary]]
 * [[config.xml]]
-* [[simpleserver.properties]]
 
 ### Special Features
 * [[Custom Authentication]]
