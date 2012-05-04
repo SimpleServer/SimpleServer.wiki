@@ -21,6 +21,8 @@ SimpleServer now includes an event scripting system, which allows to execute var
 
 The contained script code is optional as well. So a minimal event is just ``<event name="event1" />``.
 
+**Note that coordinate, dimension, interval, allow and isbutton only work for events which you place in the landscape to run on or click on it. It has no effect for other ways of event invocation.**
+
 ## Simple usage (non-programmers)
 There are a few direct interactions with Minecraft which are possible with events. In the following definitions note that **#PLAYER** will be replaced by the name of the triggering player, or you can apply the action to someone else, using a fixed name.
 
