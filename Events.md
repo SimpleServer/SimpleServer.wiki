@@ -17,7 +17,8 @@ SimpleServer now includes an event scripting system, which allows to execute var
 * **allow** = if present, the event will only be triggered by a player with the specified permissions
 * **disabled** = if present and not false, the event will not get triggered by any player (by clicking or walking)
 * **value** = arbitrary string data bound to this event (explained later)
-* **isbutton** = If true, the event will not be triggered by running onto it, but instead by right-clicking the block on that coordinate.
+* **isbutton** = If true, the event will not be triggered by running onto it, but instead by right-clicking the block on that coordinate. **DEPRECATED**
+* **type** = valid values are "plate" and "button". As plate the event is triggered by running onto it, as button by right-clicking the block on that coordinate. Replaces ``isbutton`` **UPCOMING FEATURE**
 
 The contained script code is optional as well. So a minimal event is just ``<event name="event1" />``.
 
