@@ -432,10 +432,15 @@ So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem 
   <tr><td>Hsize</td><td>1</td><td>Return the hash size.</td><td>{a:b,c:d} Hsize -> 2</td></tr></tr>
   <tr><td>Hkeys</td><td>1</td><td>Return all the keys from the hash in an array.</td><td>{a:b,c:d} Hkeys -> [a,c]</td></tr>
   <tr><td>Hvalues</td><td>1</td><td>Return all the values from the hash in an array.</td><td>{a:b,c:d} Hkeys -> [b,d]</td></tr>
-<!--
+
   <tr><td><strong>UPCOMING FEATURES</strong></td></tr>
+  <tr><td>getplayers</td><td>0</td><td>Array of current players on server.</td><td>getplayers -> [foo,bar]</td></tr>
+  <tr><td>isinarea</td><td>2</td><td>Returns whether a specified player is located within a specified area.</td><td>foo shop isinarea -> true</td></tr>
+<!--
   <tr><td>name</td><td>amount</td><td>Description</td><td>Example</td></tr>
 -->
+</td></tr>
+
 </table>
 
 <a name="examples" />
