@@ -418,6 +418,7 @@ So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem 
   <tr><td>Asize</td><td>1</td><td>Returns the array size.</td><td>[a,b,c] Asize -> 3</td></tr>
   <tr><td>Aisempty</td><td>1</td><td>Returns whether the array is empty.</td><td>[a,b,c] Aisempty -> false</td></tr>
   <tr><td>Aget</td><td>2</td><td>Get the item at given index. null if not set.</td><td>[a,b,c] 1 Aget -> b | [a,b,c] 4 Aget -> null</td></tr>
+  <tr><td>Acontains **UPCOMING FEATURE**</td><td>2</td><td>Returns whether that value is stored in array or not.</td><td>[a,b,c] b Acontains -> true | [a,b,c] d Acontains -> false</td></tr>
   <tr><td>Agetlast</td><td>1</td><td>Get last item of array.</td><td>[a,b,c] Agetlast -> c | [] Agetlast -> null</td></tr>
   <tr><td>Ajoin</td><td>2</td><td>Joins the array to a string, seperating the items by a delimeter.</td><td>[a,b,c,d,e] ":" Ajoin -> a:b:c:d:e</td></tr>
   <tr><td>Hnew</td><td>0</td><td>Creates an empty hash</td><td>Hnew -> {}</td></tr>
