@@ -461,7 +461,7 @@ So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem 
 
 <a name="npcs" />
 ## NPC bots **UPCOMING FEATURE**
-A new feature of the event system are the NPC bots. These are quite experimental at this stage, so it might not always work as expected and is more or less limited.
+A new feature of the event system are the NPC bots. **These are quite experimental at this stage, so it might often not work as expected and is more or less limited. In the next releases it should become more stable...**
 
 The idea is to enable the creation of more or less generic, permanent, event-programmable NPCs in the game. The main reason of this was the possibility to (**finally!**) make a finance system possible without using mods!
 
