@@ -485,6 +485,28 @@ additional passed parameters are:
 * count
 * metadata
 
+### A dummy bot callback function
+
+To understand how the callback function is called, here a dummy bot, just printing out all passed data.
+
+```xml
+    <event name="dummybot">
+      say #PLAYER "NPC event called!"
+      set '#name #POP
+      set '#trigger #POP
+
+      push "Bot name:" #name .. "Trigger:" .. #trigger ..
+      say #PLAYER #POP
+
+      say #PLAYER "Additional parameters:"
+      set '#a #POP
+      while #a null eq not
+        say #PLAYER #a
+        set '#a #POP
+      endwhile
+  </event>
+```
+
 <a name="examples" />
 ## Examples
 ### Checkpoints
