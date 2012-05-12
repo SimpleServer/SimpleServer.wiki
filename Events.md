@@ -361,7 +361,7 @@ See above. Difference: the command is not run by the player, but as a server com
 
 **Example:** ``npc Salesman saleScript 10,64,20``
 
-Spawn an NPC bot. The first argument ist the bot's player name (in the game it has the prefix npc, so ``Salesman`` becomes ``npcSalesman``), the second argument is the callback event function (read on in the NPC bot section about the npc callback event), the last arguments are the coordinates to spawn the bot on. The bot spawns in creative mode as default.
+Spawn an NPC bot. The first argument ist the bot's player name (in the game it has the prefix npc, so ``Salesman`` becomes ``npcSalesman``), the second argument is the callback event function (more about npc callbacks <a href="#npcs">here</a>), the last arguments are the coordinates to spawn the bot on. The bot spawns in creative mode as default.
 
 #### npckill **UPCOMING FEATURE**
 **Form:** ``npckill strval``
