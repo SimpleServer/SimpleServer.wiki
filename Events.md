@@ -356,6 +356,20 @@ The execcmd command passes everything that follows as a command to be executed b
 
 See above. Difference: the command is not run by the player, but as a server command (like from the server console). This way you can use some commands which refuse to work otherwise (e.g. example above, setting a player's rank higher than he would be able to, even with the command permissions).
 
+#### npc **UPCOMING FEATURE**
+**Form:** ``npc strval strval intval intval intval``
+
+**Example:** ``npc Salesman saleScript 10,64,20``
+
+Spawn an NPC bot. The first argument ist the bot's player name (in the game it has the prefix npc, so ``Salesman`` becomes ``npcSalesman``), the second argument is the callback event function (read on in the NPC bot section about the npc callback event), the last arguments are the coordinates to spawn the bot on. The bot spawns in creative mode as default.
+
+#### npckill **UPCOMING FEATURE**
+**Form:** ``npckill strval``
+
+**Example:** ``npckill Salesman``
+
+Logs out an NPC bot, if he is logged on. The argument is the bot name as given in the npc spawning command above.
+
 ###Various commands
 #### rem
 **Form:** ``rem ...``
@@ -442,6 +456,34 @@ So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem 
 </td></tr>
 
 </table>
+
+<a name="npcs" />
+## NPC bots **UPCOMING FEATURE**
+A new feature of the event system are the NPC bots. These are quite experimental at this stage, so it might not always work as expected and is more or less limited.
+
+The idea is to enable the creation of more or less generic, permanent, event-programmable NPCs in the game. The main reason of this was the possibility to (**finally!**) make a finance system possible without using mods!
+
+The invocation and destruction syntax for a bot is shown in the commands section. What you need for a bot to work is also some program logic, i.e. the callback event. This event is called, if something happens to the bot. The passed parameters are:
+
+* **the bot name**
+* **the trigger**
+* (optional) **trigger-specific parameters**
+
+The name is given so that you can use the same event for different bots of the same type and you can know who's who. Also the #PLAYER variable is set to the player standing nearest to the bot. The triggers are:
+
+### login
+Triggered at the bots creation.
+
+### logout
+Triggered as the bot disconnects. (e.g. by npckill)
+
+### collect
+Triggered, when the bot picks up something (technically, when you see the pick-up animation by the bot of some items you threw on the ground in front of him).
+
+additional passed parameters are:
+* itemid
+* count
+* metadata
 
 <a name="examples" />
 ## Examples
@@ -614,6 +656,9 @@ Here an improved version, maintaining a variable size list of the top N players 
 ```
 
 Here's how it looks like: [![Image](Highscore-Demo Image)](http://s16.postimage.org/a3t4nsaab/2012_04_06_182834.jpg)
+
+### Finance system with a shop
+to be written...
 
 ### Other ideas
 
