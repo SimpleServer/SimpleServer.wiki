@@ -448,8 +448,10 @@ So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem 
 
   <tr><td><strong>UPCOMING FEATURES</strong></td></tr>
   <tr><td>Acontains</td><td>2</td><td>Returns whether that value is stored in array or not.</td><td>[a,b,c] b Acontains -> true | [a,b,c] d Acontains -> false</td></tr>
+  <tr><td>Aexplode</td><td>1</td><td>Inversion of Acreate - pushes all the elements onto the stack (useful for multiple assignment)</td><td>[a,b,c] Aexplode -> a b c</td></tr>
   <tr><td>getplayers</td><td>0</td><td>Array of current players on server.</td><td>getplayers -> [foo,bar]</td></tr>
   <tr><td>isinarea</td><td>2</td><td>Returns whether a specified player is located within a specified area.</td><td>foo shop isinarea -> true</td></tr>
+  <tr><td>getcoord</td><td>1</td><td>Get coordinates of the player in an array.</td><td>herobrine getcoord -> [10,64,20]</td></tr>
 <!--
   <tr><td>name</td><td>amount</td><td>Description</td><td>Example</td></tr>
 -->
