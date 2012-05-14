@@ -1,4 +1,4 @@
-### Advanced: Finance system with shops (UPCOMING FEATURE)
+### Advanced: Finance system with shops
 **This is a very customizable shop system where you can define shop areas with their shop NPCs, define what can be bought and what can be sold, how much the shop has on stock, how fast it regenerates if something was bought and how fast it gets rid of abundant items.**
 
 **Currently the NPC bots are not completely stable. Try and use at your own risk!**
