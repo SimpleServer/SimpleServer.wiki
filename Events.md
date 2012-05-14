@@ -687,7 +687,8 @@ Here's how it looks like: [![Image](Highscore-Demo Image)](http://s16.postimage.
 
 #### Advanced: Finance + NPC Shop System UPCOMING FEATURE
 A glimpse on how it "looks" like: [![Image](Highscore-Demo Image)](http://postimage.org/image/7ocmto5j9/full/)
-[read on here](NpcShops)
+
+Interested? [read on here](NpcShops)
 
 ### Other ideas
 
