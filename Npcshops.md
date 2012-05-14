@@ -1,7 +1,7 @@
 ### Advanced: Finance system with shops (UPCOMING FEATURE)
 **This is a very customizable shop system where you can define shop areas with their shop NPCs, define what can be bought and what can be sold, how much the shop has on stock, how fast it regenerates if something was bought and how fast it gets rid of abundant items.**
 
-**CURRENTLY THE NPC BOTS ARE VERY UNSTABLE (DEMONSTRATION ONLY). TRY AND USE AT YOUR OWN RISK!**
+**Currently the NPC bots are not completely stable. Try and use at your own risk!**
 
 _You have to add the following events and commands into your config.xml and adapt the shop settings to your liking._
 
@@ -357,7 +357,7 @@ You can sell stuff to the NPC by throwing it on the ground in front of him. Do t
 **Currently, the bots might not work correctly and DC all the time. If this happens, rename the bot and restart.**
 
 #### Define new shops
-This unfortunately is the quite uncomfortable part **(a shop generator tool to ease this job is already in development)**
+This unfortunately is the quite uncomfortable part **(a shop generator tool to ease this job is already in development [here](https://github.com/felixwiemuth/ShopTool))**
 
 _When doing this, do not forget the escaping backslashes within the data parts, or it won't be read correctly._
 
