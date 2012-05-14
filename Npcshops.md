@@ -6,16 +6,17 @@
 _You have to add the following events and commands into your config.xml and adapt the shop settings to your liking._
 
 ```xml
-<!-- Required static additions -->
+    <!-- Required static additions -->
     <command name="balance" allow="1+" event="storeCreditsCmd"/>
     <command name="buy" allow="1+" event="storeBuy"/>
 
     <event name="onServerStart">
-        run storeBotsInit
-    </event>
-    <event name="storeBotsInit">
         sleep 3000
-        print "Initializing stores..."
+        launch storeBotsRestartService
+    </event>
+
+    <event name="storeBotsInit">
+        print "Initializing store bots..."
 
         set '#i 0
         while #i $store_areas Asize lt
@@ -29,7 +30,7 @@ _You have to add the following events and commands into your config.xml and adap
         endwhile
     </event>
     <event name="storeBotsShutdown">
-        print "Shutting down stores..."
+        print "Shutting down store bots..."
 
         set '#i 0
         while #i $store_areas Asize lt
@@ -39,6 +40,19 @@ _You have to add the following events and commands into your config.xml and adap
           npckill #botname
 
           inc '#i
+        endwhile
+    </event>
+    <event name="storeBotsRestartService">
+        run storeBotsInit
+
+        while true
+          sleep 360000
+          push #GRAY "Please stop NPC transactions! Bots restarting in 5 seconds!" .
+          broadcast #POP
+          sleep 5000
+          run storeBotsShutdown
+          sleep 3000
+          run storeBotsInit
         endwhile
     </event>
 
@@ -58,85 +72,12 @@ _You have to add the following events and commands into your config.xml and adap
         say #PLAYER #POP
     </event>
 
-    <event name="storeCreditsCmd">
-        set '#arg #POP
-        set '#dest #POP
-        set '#val #POP
+    <event name="storeUpdateStock">
+        set '#area #POP
 
-        if $store_playerBalances #PLAYER Hcontainskey not
-          set '$store_playerBalances $store_playerBalances #PLAYER 0 Hput
-        endif
-
-        if #arg null eq
-          push #GRAY "Your current balance is:" . #WHITE . $store_playerBalances #PLAYER Hget .. "Credits" ..
-          say #PLAYER #POP
-          return
-        endif
-
-        if #arg "transfer" eq not
-          push GRAY "/credits transfer PLAYER VALUE" .
-          push #GRAY "/credits" .
-          push #GRAY "Usage:" .
-          say #PLAYER #POP
-          say #PLAYER #POP
-          say #PLAYER #POP
-          return
-        endif
-
-        if getplayers #dest Acontains not
-          push #RED "Player not online!" .
-          say #PLAYER #POP
-          return
-        endif
-        
-        if $store_playerBalances #dest Hcontainskey not
-          set '$store_playerBalances $store_playerBalances #dest 0 Hput
-        endif
-        
-        if #val 0 gt not
-          push #RED "Invalid amount!" .
-          say #PLAYER #POP
-          return
-        endif
-
-        if #val $store_playerBalances #PLAYER Hget gt
-          push #RED "You have not enough Credits!" .
-          say #PLAYER #POP
-          return
-        endif
-        
-        set '#newsrc '#newdest to $store_playerBalances #PLAYER Hget $store_playerBalances #dest Hget
-        set '#newsrc #newsrc #val -
-        set '#newdest #newdest #val +
-        set '$store_playerBalance $store_playerBalance #PLAYER #newsrc Hput #dest #newdest Hput
-
-        push #GREEN #val . "Credits transferred to" .. #dest ..
-        say #PLAYER #POP
-        push #GREEN #val . "Credits received from" .. #PLAYER ..
-        say #dest #POP
-    </event>
-    <event name="storeBuy">
-        set '#i 0
-        while #i $store_areas Asize lt
-          set '#area $store_areas #i Aget
-          if #PLAYER #area isinarea
-            break
-          endif
-
-          set '#area null
-          inc '#i
-        endwhile
-
-        if #area null eq
-          push #RED "Go to a store!" .
-          say #PLAYER #POP
-          return
-        endif
-
-        set '#buylist $store_listBuy #area Hget
         set '#stockconf $store_stockConf #area Hget
         set '#stocklist $store_listStock #area Hget
-        
+
         set '#timepassed #CURRTIME $store_lastVisit #area Hget -
         set '$store_lastVisit $store_lastVisit #area #CURRTIME Hput
 
@@ -172,6 +113,107 @@ _You have to add the following events and commands into your config.xml and adap
           inc '#i
         endwhile
         set '$store_listStock $store_listStock #area #stocklist Hput
+    </event>
+    <event name="storeBot">
+      set '#botname #POP
+      set '#trigger #POP
+
+      if #trigger "collect" eq
+        if #PLAYER null eq
+          return
+        endif
+
+        set '#id #POP
+        set '#cnt #POP
+        set '#dat #POP
+
+        if #dat int 0 eq not
+          set '#id #id ":" . #dat .
+        endif
+        
+        set '#i 0
+        while #i $store_areas Asize lt
+          set '#area $store_areas #i Aget
+          if #PLAYER #area isinarea
+            break
+          endif
+
+          set '#area null
+          inc '#i
+        endwhile
+
+        if #area null eq
+          return
+        endif
+
+        push #GRAY "Picked up" . #cnt .. "of" .. #id getitemalias .. "!" .
+        say #PLAYER #POP
+
+        push #area
+        run storeUpdateStock
+
+        set '#selllist $store_listSell #area Hget
+        set '#stockconf $store_stockConf #area Hget        
+        set '#stocklist $store_listStock #area Hget
+        set '#keys #selllist Hkeys
+
+        if #keys #id Acontains not
+          push #RED "This shop does not buy this item!" .
+          say #PLAYER #POP
+          push #id ":" . #dat .
+          execcmd give #POP #cnt
+          return
+        endif
+
+        set '#max '#refill '#interval to #stockconf #id Hget Aexplode
+        set '#hypo #stocklist #id Hget #cnt +
+        if #hypo #max gt
+          push #RED "This shop can not buy so much now! Come back later!" .
+          say #PLAYER #POP
+          push #id ":" . #dat .
+          execcmd give #POP #cnt
+          return
+        endif
+
+        set '#playerbalance $store_playerBalances #PLAYER Hget
+        set '#pricesum #selllist #id Hget #cnt *
+        
+        set '#stocklist #stocklist #id #hypo Hput
+        set '#playerbalance #playerbalance #pricesum +
+
+        set '$store_playerBalances $store_playerBalances #PLAYER #playerbalance Hput
+        set '$store_listStock $store_listStock #area #stocklist Hput
+
+        execcmd credits
+        return
+      endif
+    </event>
+
+    <event name="storeBuy">
+        set '#i 0
+        while #i $store_areas Asize lt
+          set '#area $store_areas #i Aget
+          if #PLAYER #area isinarea
+            break
+          endif
+
+          set '#area null
+          inc '#i
+        endwhile
+
+        if #area null eq
+          push #RED "Go to a store!" .
+          say #PLAYER #POP
+          return
+        endif
+
+        push #area
+        run storeUpdateStock
+
+        set '#buylist $store_listBuy #area Hget
+        set '#stocklist $store_listStock #area Hget
+        set '#stockconf $store_stockConf #area Hget
+        set '#keys #buylist Hkeys
 
         set '#item #POP
         set '#count #POP
@@ -190,10 +232,7 @@ _You have to add the following events and commands into your config.xml and adap
           return
         endif
 
-
         if #item "list" eq
-          set '#keys #buylist Hkeys
-          
           push #GRAY "Price list:" .
           say #PLAYER #POP
 
@@ -204,7 +243,7 @@ _You have to add the following events and commands into your config.xml and adap
             set '#onstock #stocklist #key Hget
             set '#max '#refill '#interval to #stockconf #key Hget Aexplode
 
-            push #YELLOW #key getitemalias . #GRAY . "(" .. #onstock . "of" .. #max .. ")" . " : " . #WHITE . #price . "Credits" ..
+            push #YELLOW #key getitemalias . #GRAY . "(" .. #onstock . '/ . #max . ")" . " : " . #WHITE . #price . "Credits" ..
             say #PLAYER #POP
 
             inc '#i
@@ -252,83 +291,68 @@ _You have to add the following events and commands into your config.xml and adap
         execcmd give #item #count
         execcmd credits
     </event>
+    <event name="storeCreditsCmd">
+        set '#arg #POP
+        set '#dest #POP
+        set '#val #POP
 
-    <event name="storeBot">
-      set '#botname #POP
-      set '#trigger #POP
+        if $store_playerBalances #PLAYER Hcontainskey not
+          set '$store_playerBalances $store_playerBalances #PLAYER 0 Hput
+        endif
 
-      if #trigger "collect" eq
-        if #PLAYER null eq
+        if #arg null eq
+          push #GRAY "Your current balance is:" . #WHITE . $store_playerBalances #PLAYER Hget .. "Credits" ..
+          say #PLAYER #POP
           return
         endif
 
-        set '#id #POP
-        set '#cnt #POP
-        set '#dat #POP
+        if #arg "transfer" eq not
+          push #GRAY "/credits transfer PLAYER VALUE" .
+          push #GRAY "/credits" .
+          push #GRAY "Usage:" .
+          say #PLAYER #POP
+          say #PLAYER #POP
+          say #PLAYER #POP
+          return
+        endif
 
-        if #dat int 0 eq not
-          set '#id #id ":" . #dat .
+        if getplayers #dest Acontains not
+          push #RED "Player not online!" .
+          say #PLAYER #POP
+          return
         endif
         
-        set '#i 0
-        while #i $store_areas Asize lt
-          set '#area $store_areas #i Aget
-          if #PLAYER #area isinarea
-            break
-          endif
-
-          set '#area null
-          inc '#i
-        endwhile
-
-        if #area null eq
+        if $store_playerBalances #dest Hcontainskey not
+          set '$store_playerBalances $store_playerBalances #dest 0 Hput
+        endif
+        
+        if #val 0 gt not
+          push #RED "Invalid amount!" .
+          say #PLAYER #POP
           return
         endif
 
-        push #GRAY Got . #cnt .. of .. #id getitemalias .. "!" .
+        if #val $store_playerBalances #PLAYER Hget gt
+          push #RED "You have not enough Credits!" .
+          say #PLAYER #POP
+          return
+        endif
+        
+        set '#newsrc '#newdest to $store_playerBalances #PLAYER Hget $store_playerBalances #dest Hget
+        set '#newsrc #newsrc #val -
+        set '#newdest #newdest #val +
+        set '$store_playerBalance $store_playerBalance #PLAYER #newsrc Hput #dest #newdest Hput
+
+        push #GREEN #val . "Credits transferred to" .. #dest ..
         say #PLAYER #POP
-
-        set '#selllist $store_listSell #area Hget
-        set '#stockconf $store_stockConf #area Hget        
-        set '#stocklist $store_listStock #area Hget
-        set '#keys #selllist Hkeys
-
-        if #keys #id Acontains not
-          push #RED "This shop does not buy this item!" .
-          say #PLAYER #POP
-          push #id ":" . #dat .
-          execcmd give #POP #cnt
-          return
-        endif
-
-        set '#max '#refill '#interval to #stockconf #id Hget Aexplode
-        set '#hypo #stocklist #id Hget #cnt +
-        if #cnt #stocklist #id Hget + #max gt
-          push #RED "This shop can not buy so much now! Come back later!" .
-          say #PLAYER #POP
-          push #id ":" . #dat .
-          execcmd give #POP #cnt
-          return
-        endif
-
-        set '#playerbalance $store_playerBalances #PLAYER Hget
-        set '#pricesum #selllist #id Hget #cnt *
-        
-        set '#stocklist #stocklist #id #stocklist #id Hget #cnt + Hput
-        set '#playerbalance #playerbalance #pricesum +
-
-        set '$store_playerBalances $store_playerBalances #PLAYER #playerbalance Hput
-        set '$store_listStock $store_listStock #area #stocklist Hput
-
-        execcmd credits
-        return
-      endif
+        push #GREEN #val . "Credits received from" .. #PLAYER ..
+        say #dest #POP
     </event>
 
     <event name="store_lastVisit" />
     <event name="store_playerBalances" />
 
-<!-- Stuff to be customized -->
+    <!-- Stuff to be customized -->
     <dimension name="Earth">
         <area name="Store" start="-13,0,1" end="-7,255,-4" onenter="storeEnter" onleave="storeLeave"/>
     </dimension>
