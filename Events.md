@@ -165,7 +165,7 @@ There are some **special local variables** which are bound to some special and e
 ### The language
 The whole thing is designed to be small, dynamic and useful, not safe or maintainable. If you don't take care, you **can** bring the whole server down, even though there are taken some measures to prevent it. So it is important to understand the language first.
 
-Everything is just a string, with some strings at some places having special meanings. Double quotes make the parser leave the whitespace, a single quote (') before a variable makes the parser ignore a variable name to prevent the replacement with a corresponding value. A prefix ($, @ or #) makes a string a variable, at the beginning of the line a string is seen as a command and within expressions some strings are seen as operators. The expression evaluation is in postfix notation and evaluates on a simple stack. All tokens left are seen as string literals, unless the semantic of some operator makes an implicit conversion.
+Everything is just a string, with some strings at some places having special meanings. Double quotes make the parser leave the whitespace, a single quote (') before a variable makes the parser ignore a variable name to prevent the replacement with a corresponding value or a single quote before a stack operator escapes it to allow usage as a string. A prefix ($, @ or #) makes a string a variable, at the beginning of the line a string is seen as a command and within expressions some strings are seen as operators. The expression evaluation is in postfix notation and evaluates on a simple stack. All tokens left are seen as string literals, unless the semantic of some operator makes an implicit conversion.
 
 _The language is mainly just a stack-based language with shellscript-like variable evaluation, PHP-like typing, assembler-like function calling and with custom variable scoping and possible world interactions. It may be the worst language ever created, but it works ;)_
 
@@ -392,7 +392,7 @@ The scripting language uses postfix expressions for two reasons:
 * easy to implement
 * no ambiguity (no precedence or parantheses necessary)
 
-So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem strange, but it's quite fast to get accustomed to it. Note, that the ' escape symbol will be unescaped one more time in expressions. If you want to escape some literal which happens to be an operator, you have to double-escape it (``"and"`` or ``'and`` won't work as string, but ``''and`` will).
+So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem strange, but it's quite fast to get accustomed to it. Note, that the ' escape symbol will be unescaped in expressions. If you want to escape some literal which happens to be an operator, you have to escape it (``"and"`` will be treated as an operator and won't work as string, but ``'and`` will).
 
 Here is a list of operators which are understood. Some of them work more like things you could also have implemented as a command, but are integrated as stack operators to be more combinable. The following list shows most of them, but the only complete reference is the SimpleServer source...
 
