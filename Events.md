@@ -392,7 +392,9 @@ The scripting language uses postfix expressions for two reasons:
 * easy to implement
 * no ambiguity (no precedence or parantheses necessary)
 
-So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem strange, but it's quite fast to get accustomed to it. Here is a list of operators which are understood. Some of them work more like things you could also have implemented as a command, but are integrated as stack operators to be more combinable. The following list shows most of them, but the only complete reference is the SimpleServer source...
+So instead of writing ``(3+4)*2`` you write ``3 4 + 2 *``. At first it may seem strange, but it's quite fast to get accustomed to it. Note, that the ' escape symbol will be unescaped one more time in expressions. If you want to escape some literal which happens to be an operator, you have to double-escape it (``"and"`` or ``'and`` won't work as string, but ``''and`` will).
+
+Here is a list of operators which are understood. Some of them work more like things you could also have implemented as a command, but are integrated as stack operators to be more combinable. The following list shows most of them, but the only complete reference is the SimpleServer source...
 
 <table>
   <tr>
