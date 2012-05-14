@@ -378,7 +378,7 @@ The new command ``buy`` works only inside of shops you defined and allows to sho
 
 You can sell stuff to the NPC by throwing it on the ground in front of him. Do this carefully and wait until he picks up what is there before throwing more at him, or you WILL lose items for good. Better throw whole stacks from the inventory, if you want to sell huge amounts. It is faster and safer _(a 64x stack at once will work for sure, 64x pressing Q will make you really sad)_. If the NPC does not want your stuff, you will get it back.
 
-**Currently, the bots might not work correctly and DC all the time. If this happens, rename the bot and restart.**
+**Currently, the bots might not work correctly and DC. If this happens too often, rename the bot or delete it's player.dat + reinitialize.**
 
 #### Define new shops
 This unfortunately is the quite uncomfortable part **(a shop generator tool to ease this job is already in development [here](https://github.com/felixwiemuth/ShopTool))**
