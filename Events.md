@@ -686,6 +686,7 @@ Here an improved version, maintaining a variable size list of the top N players 
 Here's how it looks like: [![Image](Highscore-Demo Image)](http://s16.postimage.org/a3t4nsaab/2012_04_06_182834.jpg)
 
 #### Advanced: Finance + NPC Shop System UPCOMING FEATURE
+A glimpse on how it "looks" like: [![Image](Highscore-Demo Image)](http://postimage.org/image/7ocmto5j9/full/)
 [read on here](NpcShops)
 
 ### Other ideas
