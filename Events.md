@@ -462,9 +462,9 @@ Here is a list of operators which are understood. Some of them work more like th
 
 <a name="npcs" />
 ## NPC bots **UPCOMING FEATURE**
-A new feature of the event system are the NPC bots. **These are quite experimental at this stage, so it might often not work as expected and is more or less limited. In the next releases it should become more stable...**
+A new feature of the event system are the NPC bots. **These are quite experimental at this stage, so it might not work as expected and is more or less limited.**
 
-The idea is to enable the creation of more or less generic, permanent, event-programmable NPCs in the game. The main reason of this was the possibility to (**finally!**) make a finance system possible without using mods!
+The idea is to enable the creation of more or less generic, permanent, event-programmable (currently immobile) NPCs in the game. The main reason of this was the possibility to (**finally!**) make a finance system possible without using mods!
 
 The invocation and destruction syntax for a bot is shown in the commands section. What you need for a bot to work is also some program logic, i.e. the callback event. This event is called, if something happens to the bot. The passed parameters are:
 
@@ -476,6 +476,9 @@ The name is given so that you can use the same event for different bots of the s
 
 ### login
 Triggered at the bots creation.
+
+### respawn
+Triggered as the bot respawns after death.
 
 ### logout
 Triggered as the bot disconnects. (e.g. by npckill)
