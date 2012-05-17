@@ -180,7 +180,7 @@ The subroutine can call ``return`` to return values (events return an array so y
 <event name="void">
   print #POP
 </event>
-``
+```
 
 In this example 4 and 9 are passed to ``sum``. ``sum`` gets ``[4,9]`` from the stack, expands the values and saves them to variables so ``#a`` becomes 4 and ``#b`` becomes 9. Then ``sum`` returns the sum of these values. Back in the calling function the return array is printed out, which will be ``[13]``. You can operate on the return array in the way you like. To get the 13 out, you can use Apop, Aget or Aexplode.
 
@@ -467,7 +467,6 @@ Here is a list of operators which are understood. Some of them work more like th
 <!--
   <tr><td>name</td><td>amount</td><td>Description</td><td>Example</td></tr>
 -->
-</td></tr>
 
 </table>
 
