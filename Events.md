@@ -51,21 +51,14 @@ broadcast "some string"
 
 The quoted text will be displayed to all players on the server.
 
-### Give
-``
-give player item [amount]
-``
-
-The item can be either an item id or a item name as used by the simpleserver in-game give command.
-The amount value is optional and set to 1, if not specified.
-
 ### execcmd
 ```
 execcmd command with arguments
 execcmd gamemode 0
+execcmd give wood 53
 ```
 
-Executes a command as if the player would have entered it himself, but ignores any permissions. So you can for example make 2 events which put players into creative/survival mode, disregarding their group.
+Executes a command as if the player would have entered it himself, but ignores any permissions. So you can for example make 2 events which put players into creative/survival mode, disregarding their group or give some items.
 
 ### Usage example
 ```xml
@@ -112,8 +105,7 @@ if #name null eq
   set '#name #PLAYER
 endif
 
-push "Hello" #name .. "!" .
-say #PLAYER #POP
+say #PLAYER "Hello" #name .. "!" .
 execcmd gps
 </event>
 ```
@@ -121,32 +113,32 @@ execcmd gps
 So if a player issues ``/test`` or ``/test2`` without arguments, he will be greeted and shown his coordinates. If the player issues e.g. ``/test foobar``, foobar is the top element of the stack (they are popped in the order they are passed, for convenience), so _foobar_ is written instead of the player name. **So this is more or less a generic "command line interface" to call arbitrary events, which in turn can be used to automate some other player commands.**
 
 ### Area hooks
-If you have some action you want to be executed which can not be bound to a single point, rather than making lots of events, create an area as usual and then bind the event code to be executed to either the ``onenter`` or the ``onleave`` attribute.
+If you have some action you want to be executed which can not be bound to a single point, rather than making lots of events, create an area as usual and then bind the event code to be executed to the ``event`` attribute. The event will be called with the action and the area name.
 
 For example: you want to designate an area where players are switched into creative mode and back to survival when they leave it, without forcing them to enter commands:
 
 ```xml
 <dimension name="Earth">
-   <area name="A" start="0,0,0" end="32,127,32" onenter="creativeOn" onleave="creativeOff" />
+   <area name="A" start="0,0,0" end="32,127,32" event="creativeSwitch" />
 </dimension>
 
-<event name="creativeOn">
-    push "Entering creative area:" #POP ..
-    say #PLAYER #POP 
-    execcmd gamemode #PLAYER 1
-</event>
+<event name="creativeSwitch">
+    set '#action '#area to #POP Aexplode
 
-<event name="creativeOff">
-    push "Leaving creative area:" #POP ..
-    say #PLAYER #POP 
-    execcmd gamemode #PLAYER 0
+    if #action "enter" eq
+      say #PLAYER "Entering creative area:" #area ..
+      execcmd gamemode #PLAYER 1
+    else
+      say #PLAYER "Leaving creative area:" #area ..
+      execcmd gamemode #PLAYER 0
+    endif
 </event>
 ```
 
-As you can guess from the code, the name of the triggered area is put onto the event thread stack when the event is called. The rest should be self-explanatory..
+The first line evaluates the array of arguments on the stack and stores them in the variables #action and #area. The rest should be self-explainatory.
 
 ### Variables
-Global, permanent variables are stored within the value-attribute of an event. Other than this, there are also event-scope (local) variables, online-player-scope variables (current player who triggered the event) and the thread-scope data stack. All of these are not permanent and only exist in the specific context. **The prefixes for the variable scopes are $ for global variables (events), @ for player variables and # for local variables**. The thread stack can be used for passing arguments to calls of subroutines or as a general purpose stack and is only accessed passively by using the push command and the special #POP variable. You can use variables without declaration. Reading unset variables returns "null", Setting a variable also creates it. An exception are global variables, which are bound to events in the xml file and are **not** generated automatically.
+Global, permanent variables are stored within the value-attribute of an event. Other than this, there are also event-scope (local) variables, online-player-scope variables (current player who triggered the event) and the thread-scope data stack. All of these are not permanent and only exist in the specific context. **The prefixes for the variable scopes are $ for global variables (events), @ for player variables and # for local variables**. The thread stack is used for passing arguments to calls of subroutines or as a general purpose stack and is only accessed passively by using the push command, calling subroutines or by the special #POP variable. You can use variables without declaration. Reading unset variables returns "null", Setting a variable also creates it. An exception are global variables, which are bound to events in the xml file and are **not** generated automatically.
 
 What is also important to know is that **variables are weakly typed** and are all stored in string representation. There are facilities to use them as booleans or integer numbers and if an invalid value is passed, it will be replaced by a zero value of the correct data type. The benefit is that one can hack together scripts very fast, the drawback is that one has to be **very careful** when stuff is getting more complicated.
 
@@ -156,7 +148,6 @@ There are some **special local variables** which are bound to some special and e
 * **#EVENT**: The name of the current event executed.
 * **#THIS**: Same as above, but with $ prefix (to use with set)
 * **#VALUE**: The value stored in the current event.
-* **#CURRTIME**: The current system time (_System.currentTimeMillis()_)
 * **#COORD**: The coordinate of the current event (or null if not present)
 * **#POP**: The top element on the thread data stack (consuming, null if empty)
 * **#TOP**: The top element on the thread data stack (non-consuming, null if empty)
@@ -168,6 +159,32 @@ The whole thing is designed to be small, dynamic and useful, not safe or maintai
 Everything is just a string, with some strings at some places having special meanings. Double quotes make the parser leave the whitespace, a single quote (') before a variable makes the parser ignore a variable name to prevent the replacement with a corresponding value or a single quote before a stack operator escapes it to allow usage as a string. A prefix ($, @ or #) makes a string a variable, at the beginning of the line a string is seen as a command and within expressions some strings are seen as operators. The expression evaluation is in postfix notation and evaluates on a simple stack. All tokens left are seen as string literals, unless the semantic of some operator makes an implicit conversion.
 
 _The language is mainly just a stack-based language with shellscript-like variable evaluation, PHP-like typing, assembler-like function calling and with custom variable scoping and possible world interactions. It may be the worst language ever created, but it works ;)_
+
+## Calls to subroutines
+
+Subroutines (other events) are called with the ``run`` command. All arguments passed to run are put into an array which is put onto the stack. The subroutine takes the array from the stack and can retrieve the arguments from the array. The best way to do this is to use multiple assignment in combination with array expansion (``Aexplode``). Make yourself comfortable with multiple assignment to use event arguments effectively.
+
+The subroutine can call ``return`` to return values (events return an array so you can return multiple values). If a subroutine does not use return, an empty array is returned anyway to be consistent.
+
+```xml
+<event name="onServerStart">
+  run sum 4 9
+  print #POP
+  run void
+  print #POP
+</event>
+<event name="sum">
+  set '#a '#b to #POP Aexplode
+  return #a #b +
+</event>
+<event name="void">
+  print #POP
+</event>
+``
+
+In this example 4 and 9 are passed to ``sum``. ``sum`` gets ``[4,9]`` from the stack, expands the values and saves them to variables so ``#a`` becomes 4 and ``#b`` becomes 9. Then ``sum`` returns the sum of these values. Back in the calling function the return array is printed out, which will be ``[13]``. You can operate on the return array in the way you like. To get the 13 out, you can use Apop, Aget or Aexplode.
+
+The event called void does not return anything explicit, but the calling function will still receive ``[]`` as the response, which will be printed out. Be aware of this when using the thread stack for some operations.
 
 ## Commands
 Commands are the keywords which can be used as the beginning of a line. All of these are used for interaction with the world, changing state (variables) and program flow.
@@ -233,19 +250,21 @@ Works as expected - breaks out of a loop.
 Works as expected - starts a new iteration of the loop (with new condition evaluation).
 
 #### return
-**Form:** ``return``
+**Form:** ``return`` | ``return "foo" "bar"``
 
-Works exactly like return in a void java function and just leaves an event.
+**Effect:** ``[]`` | ``["foo","bar"]``
+
+Works exactly like return in a java function and leaves an event. If no expression given, returns an empty array. Otherwise the evaluated expression (which can be also multiple values).
 
 #### run
-**Form:** ``run strval [strval]``
+**Form:** ``run strval postfixexp``
 
-**Example:** ``run mySubroutine`` | ``run warpHimAway #PLAYER``
+**Example:** ``run mySubroutine`` | ``run warpHimAway playername``
 
-Runs the script of the given event (WITHOUT prefix!) as a subroutine of current event in the same thread. The second optional argument is the playername (to set the context). If you need to pass anything else, use push (as the thread stack is shared).
+Runs the script of the given event (WITHOUT prefix!) as a subroutine of current event in the same thread. Everything following the event name will be evaluated as a postfix expression and packed into the argument array for that event. In this case the playername is passed.
 
 #### launch
-**Form:** ``launch strval [strval]``
+**Form:** ``launch strval postfixexp``
 
 **Example:** ``launch backgroundEvent``
 
@@ -304,29 +323,20 @@ Pushes some value or expression to the thread stack. It can be used for preparin
 
 ### Minecraft world interaction
 #### broadcast
-**Form:** ``broadcast strval``
+**Form:** ``broadcast postfixexp``
 
 **Example:** ``broadcast "Now its time for our XYZ!"``
 
-The passed string will be shown to all players as a server message.
+The expression is evaluated to a string which will be shown to all players as a server message.
  
 #### say
-**Form:** ``say strval strval``
+**Form:** ``say strval postfixexp``
 
-**Example:** ``push "Hello," #RED . #PLAYER .. ; say #PLAYER #POP``
+**Example:** ``say #PLAYER "Hello," #RED . #PLAYER ..``
 
-**Effect:** the player (here: notch) sees the message: ``Hello, notch`` (notch written in red)
+**Effect:** the player sees the message written in red.
 
-The first string is used as a player name, the second string as the message. Shows the message to the specified player.
-
-#### give
-**Form:** ``give strval|intval [intval]``
-
-**Example:** ``give notch wood 60 ; give notch 1``
-
-**Effect:** Gives notch 60 pieces of wood and 1 piece of stone.
-
-The arguments are **player**, **itemid** or **itemname** and the optional **amount**. It gives the requested item to the specified player.
+The first string is used as a player name, the rest is evaluated to a string and used as the message. Shows the message to the specified player.
 
 #### teleport
 **Form:** ``teleport strval strval``
@@ -453,6 +463,7 @@ Here is a list of operators which are understood. Some of them work more like th
   <tr><td>getplayers</td><td>0</td><td>Array of current players on server.</td><td>getplayers -> [foo,bar]</td></tr>
   <tr><td>isinarea</td><td>2</td><td>Returns whether a specified player is located within a specified area.</td><td>foo shop isinarea -> true</td></tr>
   <tr><td>getcoord</td><td>1</td><td>Get coordinates of the player in an array.</td><td>herobrine getcoord -> [10,64,20]</td></tr>
+  <tr><td>currtime</td><td>0</td><td>Returns the current time (_System.currentTimeMillis()_)</td><td>currtime -> 3472344234324</td></tr>
 <!--
   <tr><td>name</td><td>amount</td><td>Description</td><td>Example</td></tr>
 -->
@@ -498,18 +509,10 @@ To understand how the callback function is called, here a dummy bot, just printi
 ```xml
     <event name="dummybot">
       say #PLAYER "NPC event called!"
-      set '#name #POP
-      set '#trigger #POP
-
-      push "Bot name:" #name .. "Trigger:" .. #trigger ..
-      say #PLAYER #POP
-
+      set '#name '#trigger '#rest to #POP Aexplode
+      say #PLAYER "Bot name:" #name .. "Trigger:" .. #trigger ..
       say #PLAYER "Additional parameters:"
-      set '#a #POP
-      while #a null eq not
-        say #PLAYER #a
-        set '#a #POP
-      endwhile
+      say #PLAYER #rest
   </event>
 ```
 
@@ -557,7 +560,7 @@ To understand how the callback function is called, here a dummy bot, just printi
     <event name="onPlayerRespawn">
         if #PLAYER $adv_player eq
           sleep 1000
-          run adv_wp2check #PLAYER
+          run adv_wp2check
         endif
     </event>
 ```
@@ -573,22 +576,19 @@ Just change the coordinates to your liking and try it out!
 
 ```xml
     <event name="raceend" coordinate="461,73,300" interval="2">
-        push #GREEN "Current Highscore: " . #VALUE int . ms ..
-        say #PLAYER #POP
+        say #PLAYER #GREEN "Current Highscore: " . #VALUE int . ms ..
 
         if @starttime int 0 eq
           say #PLAYER "Go back to the start to challenge the score!"
           return
         endif
 
-        set '#time #CURRTIME @starttime - 
-        push #YELLOW "Your time:" . #time .. ms ..
-        say #PLAYER #POP
+        set '#time currtime @starttime - 
+        say #PLAYER #YELLOW "Your time:" . #time .. ms ..
 
         if #VALUE int 0 eq #VALUE int #time gt or
           set #THIS #time
-          push #RED "Congratulations, new high score!" .
-          say #PLAYER #POP
+          say #PLAYER #RED "Congratulations, new high score!" .
         endif
 
         set '@starttime 0
@@ -598,7 +598,7 @@ Just change the coordinates to your liking and try it out!
         say #PLAYER "Score reset!"
     </event>
     <event name="racestart" coordinate="448,72,290" interval="1">
-        set '@starttime #CURRTIME
+        set '@starttime currtime
         say #PLAYER "READY, SET, GO!!!"
     </event>
 ```
@@ -612,36 +612,31 @@ Here an improved version, maintaining a variable size list of the top N players 
 
       rem Pretty-print the current highscore table:
 
-      push #GREEN "Highscores:" .
-      push #BLACK "--------" .
-      say #PLAYER #POP
-      say #PLAYER #POP
+      say #PLAYER #BLACK "--------" .
+      say #PLAYER #GREEN "Highscores:" .
+
       set '#i 0
       set '#size #VALUE Asize
       while #i #size lt
         set '#entry #VALUE #i Aget
         set '#name '#score to #entry 0 Aget #entry 1 Aget totime
-        push #i 1 + ")" . #name .. ":" .. #score ..
-        say #PLAYER #POP
+        say #PLAYER #i 1 + ")" . #name .. ":" .. #score ..
         inc '#i
       endwhile
       while #i #maxscores lt
-        push #i 1 + ")" .
-        say #PLAYER #POP
+        say #PLAYER #i 1 + ")" .
         inc '#i
       endwhile
 
       rem Show notification and leave if the player didn't participate in a race:
 
       if @starttime int 0 eq
-        push #YELLOW "Go back to the start to challenge the score!" .
-        say #PLAYER #POP
+        say #PLAYER #YELLOW "Go back to the start to challenge the score!" .
         return
       endif
 
       set '#time #CURRTIME @starttime - 
-      push #YELLOW "Your time:" . #time totime ..
-      say #PLAYER #POP
+      say #PLAYER #YELLOW "Your time:" . #time totime ..
 
       rem Following part: add the current score to the highscores if necessary.
 
