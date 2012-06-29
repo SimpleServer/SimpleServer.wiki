@@ -691,3 +691,14 @@ Interested? [read on here](NpcShops)
 * Create some logic riddle and use event-buttons instead of tendious redstone circuits
 * Create an awesome adventure dungeon and lock players within it (like in example above)
 * **If you create something awesome with events, don't hesitate to share it with the rest of the world!**
+
+## Upcoming changes
+* in event xml element: type="plate|button" replaces isbutton attribute
+* in area xml element: onenter + onleave attributes replaced by event attribute
+* Removed #CURRTIME special variable -> replaced by currtime stack operator
+* almost all commands/flow control structures support postfix expressions where it makes sense
+* Change argument passing for called events... now using Array + multiple assignment to retrieve
+* All events return a value (if none, then empty array), return command accepts values -> non-void
+* -> makes thread-stack usage move more into the background, language more usable
+* New commands: npc, npckill
+* new operators: Acontains, Aexplode, getplayers, isinarea, getcoord, currtime
