@@ -700,5 +700,7 @@ Interested? [read on here](NpcShops)
 * Change argument passing for called events... now using Array + multiple assignment to retrieve
 * All events return a value (if none, then empty array), return command accepts values -> non-void
 * -> makes thread-stack usage move more into the background, language more usable
+* improved single-quote escape behaviour
 * New commands: npc, npckill
-* new operators: Acontains, Aexplode, getplayers, isinarea, getcoord, currtime
+* new operators: Acontains, Aexplode, getplayers, isinarea, getcoord, currtime, getitemalias, getitemid
+* removed give command -> use execcmd give ...
