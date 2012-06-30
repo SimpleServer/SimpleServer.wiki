@@ -84,6 +84,14 @@ This maybe is caused by the AddressFactory in SimpleServer. Try adding `disableA
 ### Help! SimpleServer doesn't seem to be able to support colours. Hosting on a Mac.
 Please note, Mac Users, TextEdit and a few other Mac Text editing software likes to default encrypt everything into "Western (Mac OS Roman)". To fix this, use Save As... and change the encoding at the bottom to UTF-8.
 
+### I keep getting errors like: PlayerStream error handling traffic for xx.xxx.xx.xx (fffffffa)
+1. Do you use the right SimpleServer version with the right minecraft server version?
+SimpleServer works only with one or a few Minecraft versions which share exactly the same network protocol. Check the Minecraft version supported by your SimpleServer version in the forum thread and update/revert your server and client to that version!
+If you are using the development version of SimpleServer - be sure to get the correct prerelease jars from MinecraftWiki!
+
+2. Do you use some advanced mod which introduces new network packages on its own?
+SimpleServer does not play very well with such mods and they can not work, unless explicitly specified or using the new official mod network packet format.
+
 ## Mods/Plugins
 
 ### Can I install Plugins?
