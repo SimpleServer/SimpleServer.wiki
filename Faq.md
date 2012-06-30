@@ -92,6 +92,8 @@ If you are using the development version of SimpleServer - be sure to get the co
 2. Do you use some advanced mod which introduces new network packages on its own?
 SimpleServer does not play very well with such mods and they can not work, unless explicitly specified or using the new official mod network packet format.
 
+If you are **1000%** sure that you are using the correct Minecraft server and client versions with your SimpleServer **and** it does not even work on a fresh new server without any mods **THEN AND ONLY THEN** it might be a bug in SimpleServer and you should consider filing a bug report.
+
 ## Mods/Plugins
 
 ### Can I install Plugins?
