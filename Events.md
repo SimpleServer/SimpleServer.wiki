@@ -703,5 +703,4 @@ Interested? [read on here](NpcShops)
 * improved single-quote escape behaviour
 * New commands: npc, npckill
 * new operators: Acontains, Aexplode, getplayers, isinarea, getcoord, currtime, getitemalias, getitemid
-* removed give command -> use execcmd #PLAYER give ...
-* execcmd requires now a player name as first argument
+* removed give command -> use execcmd give ...
