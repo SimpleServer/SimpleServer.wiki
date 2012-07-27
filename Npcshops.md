@@ -381,7 +381,7 @@ You can sell stuff to the NPC by throwing it on the ground in front of him. Do t
 **Currently, the bots might not work correctly and DC. If this happens too often, rename the bot or delete it's player.dat + reinitialize.**
 
 #### Define new shops
-To define shops easily, we developed a seperate tool: [ShopTool](https://github.com/SimpleServer/ShopTool))**
+**To define shops easily, we developed a seperate tool: [ShopTool](https://github.com/SimpleServer/ShopTool)**
 
 If you want to do it manually or see the syntax, here is the description.
 
