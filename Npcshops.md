@@ -7,7 +7,7 @@
 see [here](https://github.com/SimpleServer/ShopTool).
 
 #### Usage
-The new command ``balance`` allows to see your balance (by calling it without parameters) and to transfer money to other players with ``/credits transfer PLAYER AMOUNT``.
+The new command ``balance`` allows to see your balance (by calling it without parameters) and to transfer money to other players with ``/balance transfer PLAYER AMOUNT``.
 
 The new command ``buy`` works only inside of shops you defined and allows to show what the shop sells (``/buy list``) or buy some blocks or items with your money (``/buy ITEMNAME [amount]``).
 
