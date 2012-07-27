@@ -4,7 +4,7 @@
 **Currently the NPC bots are not completely stable. Try and use at your own risk!**
 
 #### Installation
-see [here](https://github.com/SimpleServer/ShopTool).
+Doing something like this without tool support is not really pretty. So use ShopTool instead -> see [here](https://github.com/SimpleServer/ShopTool).
 
 #### Usage
 The new command ``balance`` allows to see your balance (by calling it without parameters) and to transfer money to other players with ``/balance transfer PLAYER AMOUNT``.
