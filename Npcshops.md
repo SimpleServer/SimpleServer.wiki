@@ -4,7 +4,7 @@
 **Currently the NPC bots are not completely stable. Try and use at your own risk!**
 
 #### Installation
-Doing something like this without tool support is not really pretty. So use [ShopTool](https://github.com/SimpleServer/ShopTool) instead.
+Doing something like this without tool support is not really pretty. Of course, you can sit down for many hours and roll your own vending system with events, but we already did that work for you and **recommend using [ShopTool](https://github.com/SimpleServer/ShopTool)** instead. It is your all-in-one package to create NPC shops with SimpleServer events - ShopTool aids the creation of pricelists and shops and introduces all neccessary event functions and commands for interaction with the shops.
 
 #### Usage
 The new command ``balance`` allows to see your balance (by calling it without parameters) and to transfer money to other players with ``/balance transfer PLAYER AMOUNT``.
