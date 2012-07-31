@@ -17,7 +17,7 @@ SimpleServer now includes an event scripting system, which allows to execute var
 * **allow** = if present, the event will only be triggered by a player with the specified permissions
 * **disabled** = if present and not false, the event will not get triggered by any player (by clicking or walking)
 * **value** = arbitrary string data bound to this event (explained later)
-* **type** = valid values are "plate" and "button". As plate the event is triggered by running onto it, as button by right-clicking the block on that coordinate. Replaces ``isbutton`` (because it was confusing) **UPCOMING FEATURE**
+* **type** = valid values are "plate" and "button". As plate the event is triggered by running onto it, as button by right-clicking the block on that coordinate. 
 
 The contained script code is optional as well. So a minimal event is just ``<event name="event1" />``.
 
@@ -365,14 +365,14 @@ The execcmd command passes everything that follows as a command to be executed b
 
 See above. Difference: the command is not run by the player, but as a server command (like from the server console). This way you can use some commands which refuse to work otherwise (e.g. example above, setting a player's rank higher than he would be able to, even with the command permissions).
 
-#### npc **UPCOMING FEATURE**
+#### npc
 **Form:** ``npc strval strval intval intval intval``
 
 **Example:** ``npc Salesman saleScript 10,64,20``
 
 Spawn an NPC bot. The first argument ist the bot's player name (in the game it has the prefix npc, so ``Salesman`` becomes ``npcSalesman``), the second argument is the callback event function (more about npc callbacks <a href="#npcs">here</a>), the last arguments are the coordinates to spawn the bot on. The bot spawns in creative mode as default.
 
-#### npckill **UPCOMING FEATURE**
+#### npckill
 **Form:** ``npckill strval``
 
 **Example:** ``npckill Salesman``
@@ -444,6 +444,8 @@ Here is a list of operators which are understood. Some of them work more like th
   <tr><td>Aisempty</td><td>1</td><td>Returns whether the array is empty.</td><td>[a,b,c] Aisempty -> false</td></tr>
   <tr><td>Aget</td><td>2</td><td>Get the item at given index. null if not set.</td><td>[a,b,c] 1 Aget -> b | [a,b,c] 4 Aget -> null</td></tr>
   <tr><td>Agetlast</td><td>1</td><td>Get last item of array.</td><td>[a,b,c] Agetlast -> c | [] Agetlast -> null</td></tr>
+  <tr><td>Acontains</td><td>2</td><td>Returns whether that value is stored in array or not.</td><td>[a,b,c] b Acontains -> true | [a,b,c] d Acontains -> false</td></tr>
+  <tr><td>Aexplode</td><td>1</td><td>Inversion of Acreate - pushes all the elements onto the stack (useful for multiple assignment)</td><td>[a,b,c] Aexplode -> a b c</td></tr>
   <tr><td>Ajoin</td><td>2</td><td>Joins the array to a string, seperating the items by a delimeter.</td><td>[a,b,c,d,e] ":" Ajoin -> a:b:c:d:e</td></tr>
   <tr><td>Hnew</td><td>0</td><td>Creates an empty hash</td><td>Hnew -> {}</td></tr>
   <tr><td>Hcreate</td><td>1-n</td><td>Create a hash from given mappings. Last argument shall be the number of pairs to be read.</td><td>a b c d 2 Hcreate -> {a:b,c:d}</td></tr>
@@ -456,22 +458,19 @@ Here is a list of operators which are understood. Some of them work more like th
   <tr><td>Hsize</td><td>1</td><td>Return the hash size.</td><td>{a:b,c:d} Hsize -> 2</td></tr></tr>
   <tr><td>Hkeys</td><td>1</td><td>Return all the keys from the hash in an array.</td><td>{a:b,c:d} Hkeys -> [a,c]</td></tr>
   <tr><td>Hvalues</td><td>1</td><td>Return all the values from the hash in an array.</td><td>{a:b,c:d} Hkeys -> [b,d]</td></tr>
-
-  <tr><td><strong>UPCOMING FEATURES</strong></td></tr>
-  <tr><td>Acontains</td><td>2</td><td>Returns whether that value is stored in array or not.</td><td>[a,b,c] b Acontains -> true | [a,b,c] d Acontains -> false</td></tr>
-  <tr><td>Aexplode</td><td>1</td><td>Inversion of Acreate - pushes all the elements onto the stack (useful for multiple assignment)</td><td>[a,b,c] Aexplode -> a b c</td></tr>
   <tr><td>getplayers</td><td>0</td><td>Array of current players on server.</td><td>getplayers -> [foo,bar]</td></tr>
   <tr><td>isinarea</td><td>2</td><td>Returns whether a specified player is located within a specified area.</td><td>foo shop isinarea -> true</td></tr>
   <tr><td>getcoord</td><td>1</td><td>Get coordinates of the player in an array.</td><td>herobrine getcoord -> [10,64,20]</td></tr>
   <tr><td>currtime</td><td>0</td><td>Returns the current time (_System.currentTimeMillis()_)</td><td>currtime -> 3472344234324</td></tr>
 <!--
+  <tr><td><strong>UPCOMING FEATURES</strong></td></tr>
   <tr><td>name</td><td>amount</td><td>Description</td><td>Example</td></tr>
 -->
 
 </table>
 
 <a name="npcs" />
-## NPC bots **UPCOMING FEATURE**
+## NPC bots
 A new feature of the event system are the NPC bots. **These are quite experimental at this stage, so it might not work as expected and is more or less limited.**
 
 The idea is to enable the creation of more or less generic, permanent, event-programmable (currently immobile) NPCs in the game. The main reason of this was the possibility to (**finally!**) make a finance system possible without using mods!
@@ -679,7 +678,7 @@ Here an improved version, maintaining a variable size list of the top N players 
 
 Here's how it looks like: [![Image](Highscore-Demo Image)](http://s16.postimage.org/a3t4nsaab/2012_04_06_182834.jpg)
 
-#### Advanced: Finance + NPC Shop System UPCOMING FEATURE
+#### Advanced: Finance + NPC Shop System
 A glimpse on how it "looks" like: [![Image](Highscore-Demo Image)](http://postimage.org/image/7ocmto5j9/full/)
 
 Interested? [read on here](NpcShops)
@@ -691,17 +690,3 @@ Interested? [read on here](NpcShops)
 * Create some logic riddle and use event-buttons instead of tendious redstone circuits
 * Create an awesome adventure dungeon and lock players within it (like in example above)
 * **If you create something awesome with events, don't hesitate to share it with the rest of the world!**
-
-## Upcoming changes
-* in event xml element: type="plate|button" replaces isbutton attribute
-* in area xml element: onenter + onleave attributes replaced by event attribute
-* Removed #CURRTIME special variable -> replaced by currtime stack operator
-* almost all commands/flow control structures support postfix expressions where it makes sense
-* Change argument passing for called events... now using Array + multiple assignment to retrieve
-* All events return a value (if none, then empty array), return command accepts values -> non-void
-* -> makes thread-stack usage move more into the background, language more usable
-* improved single-quote escape behaviour
-* New commands: npc, npckill
-* new operators: Acontains, Aexplode, getplayers, isinarea, getcoord, currtime, getitemalias, getitemid
-* removed give command -> use execcmd #PLAYER give ...
-* execcmd requires now a player name as first argument
