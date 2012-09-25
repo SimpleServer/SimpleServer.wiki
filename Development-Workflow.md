@@ -35,5 +35,6 @@ Some parts of SimpleServer have to be updated if special changes are made.
 This list should help to check if an update is needed.
 
 ### Backup system
-**Cause:** The way backups are made is changed.
+**Occasion:** The way backups are made is changed.
+
 **Todo:** Change the `VERSION` field in `src/simpleserver/thread/AutoBackup.java`.
