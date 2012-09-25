@@ -19,7 +19,8 @@ Including new commands, options, config files and behavior
 
 1. Post your plans as an issue
 1. Develop on a new branch
-1. Get feedback (if available)
+1. Get feedback (if available), use "test" issues
+1. Carefully check if your changes interfere with other SimpleServer systems and further adjustments have to be made. Consider the *Stability check* section below.
 1. Merge into master branch
 1. Update the wiki reflecting your change or new feature (the documentation must not become outdated!)
 1. Delete old branch (it gets cluttered otherwise)
@@ -27,3 +28,12 @@ Including new commands, options, config files and behavior
 
 ## Localization Development
 see [[Localization Development Guidelines]]
+
+## Stability check
+
+Some parts of SimpleServer have to be updated if special changes are made.
+This list should help to check if an update is needed.
+
+### Backup system
+**Cause:** The way backups are made is changed.
+**Todo:** Change the `VERSION` field in `src/simpleserver/thread/AutoBackup.java`.
