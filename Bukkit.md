@@ -1,5 +1,8 @@
 SimpleServer is mostly suited and compatible to work in sync with Bukkit Servers.
 
+## Note
+- SimpleServer recognizes the existence of a Bukkit server by looking for the file `bukkit.yml`. So make sure that this file only exists and does exist when Bukkit is used.
+
 ## Installation
 *When some configuration files aren't present, do a simple stop and start of the server and they will appear.*
 * Copy the Bukkit jar file into the same directory as SimpleServer.jar
