@@ -8,7 +8,7 @@
 ### General
 * [[Updating]]
 * [[Commands]]
-* [[Backups|Backup-System]]
+* [[Backup and Rollback|Backup-and-Rollback]]
 * [[Chat Messages|Chat-messages]]
 * [[FAQ]]
 
