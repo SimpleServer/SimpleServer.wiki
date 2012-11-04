@@ -4,7 +4,7 @@
 
 ## Command Reference
 * `/area` -- Show the name of current area
-* `/backup` -- Backup the map
+* `/backup [TAG|list] [LISTSIZE]` -- Backup the map
 * `/ban PLAYER [REASON]` -- Kick and ban the named player
 * `/banip IPADDRESS` -- Kick and ban players with this IP
 * `/chat MODE [ARGUMENTS]` -- Set default chatroom
@@ -38,6 +38,7 @@
 * `/rename PLAYER RENAME` -- Constantly rename a player.
 * `/reply MESSAGE` -- Sends a message to the player that last told you something
 * `/restart` -- Stop the Minecraft server and start it again
+* `/rollback [force] [TAG|@NUMBER]` -- Reset the servers status to a previous backup
 * `/rules` -- Display the server rules
 * `/save` -- Store configuration to disk and force a map save
 * `/servertime` -- Display the real-world time of the server
