@@ -10,6 +10,7 @@
 * [[Commands]]
 * [[Backup and Rollback|Backup-and-Rollback]]
 * [[Chat Messages|Chat-messages]]
+* [[Known problems]]
 * [[FAQ]]
 
 ### [[Configuration]]
