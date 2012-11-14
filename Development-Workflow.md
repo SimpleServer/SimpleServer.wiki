@@ -37,4 +37,6 @@ This list should help to check if an update is needed.
 ### Backup system
 **Occasion:** The way backups are made is changed.
 
-**Todo:** Change the `VERSION` field in `src/simpleserver/thread/AutoBackup.java`.
+**Todo:**
+- Change the `VERSION` field in `src/simpleserver/thread/AutoBackup.java`
+- Update the archive structure in the [[wiki page|Backup and Rollback]]
