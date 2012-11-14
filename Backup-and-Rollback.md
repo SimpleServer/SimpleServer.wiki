@@ -3,13 +3,13 @@ SimpleServer has a backup system that enables you to save the server´s map and 
 Backups are saved to ZIP-archives which can be found in the `backups/` directory.
 Backups can be initiated automatically or by users with enough permissions for the command.
 
-###Auto-backups
+### Auto-backups
 By default, SimpleServer initiates an automatic backup every 30 minutes.
 This behaviour can be changed in the configuration files, see [[Options Summary]].
 Automatic backups are stored in the `backups/auto/` directory and are named in a `yyyy-MM-dd-HH-mm.zip` format.
 The names should *not* be changed because they are also used for handling old backup deleting and other server actions.
 
-###Manual backups
+### Manual backups
 If you want to initiate a backup manually, you can use the `backup` command:
 - `backup` to create a default backup, the same way like auto-backups
 - `backup <tag>` to create a backup that is named *tag* and stored in the `backups/tagged` directory.
@@ -25,7 +25,7 @@ simpleserver/                --> ./config/
 simpleserver.properties      --> ./config/:if expand("%") == ""|browse confirm w|else|confirm w|endif
  
 ```
-###'backup.info' file
+### 'backup.info' file
 This file includes the following information about the backup:
 - Version of the backup system (how the archive is structured)
 - Information if Bukkit was used (archive content is different)
@@ -39,8 +39,18 @@ With the `rollback` command, the server status can be set back to a status of a 
 
 **Syntax:** `rollback [force] [tag|@n]`
 
-- `force`: Do the rollback even if there are warnings, for example because the integrity check failed
+- `force` Do the rollback even if there are warnings, for example because the integrity check failed
 - `tag` Rollback to the backup named *tag*
+- `@n` Rollback to the n-th last auto backup
+
+## Known problems
+
+### The status after rollback is not the same as the one from the backup
+When doing two backups right one after the other you do not get the same (smiliar) statuses when you roll back to them.
+The second backup seems to be the correct status, the first seems older.
+The reason for this behavior is not clear.
+
+**Workaround:** Creating two backups instead of one -- if you roll back to the second one, you will probably get the correct status.
 
 ## Manually restoring to an older backup
 If a rollback us not applicable, not working or you want to reset manually, follow these steps:
