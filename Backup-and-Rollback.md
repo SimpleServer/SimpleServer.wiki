@@ -43,6 +43,14 @@ With the `rollback` command, the server status can be set back to a status of a 
 - `tag` Rollback to the backup named *tag*
 - `@n` Rollback to the n-th last auto backup
 
+### Integrity check
+Before executing the rollback, SimpleServer checks for integrity using the `backup.info` file.
+If the current backup system version is different from the one with which the backup was created or
+bukkit was used before and isn´t now (or the other way round) SimpleServer won´t do the rollback
+and show a warning. To reset the status anyway, you may have to do the rollback manually.
+If you are really sure that the rollback command would function anyway,
+you can force it with the `force` option.
+
 ## Known problems
 
 ### The status after rollback is not the same as the one from the backup
