@@ -1,3 +1,5 @@
+***Attention Bukkit users:*** Make sure you set up Bukkit to work with SimpleServer (world-container)! See the installation section at the [[Bukkit]] page.
+
 ## Backup
 SimpleServer has a backup system that enables you to save the server´s map and configuration.
 Backups are saved to ZIP-archives which can be found in the `backups/` directory.
