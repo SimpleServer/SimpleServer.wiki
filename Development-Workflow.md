@@ -40,3 +40,9 @@ This list should help to check if an update is needed.
 **Todo:**
 - Change the `VERSION` field in `src/simpleserver/thread/AutoBackup.java`
 - Update the archive structure in the [[wiki page|Backup and Rollback]]
+
+## Release a new version
+1. Update version constant `baseVersion` in `src/simpleserver/Main.java`
+2. Clone [Localization repository](http://github.com/SimpleServer/Localization) into the SimpleServer repository or make sure it is up-to-date
+3. Run `ant release` inside the SimpleServer repository
+4. Upload `release/SimpleServer.zip` and `release/SimpleServer.jar`
