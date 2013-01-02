@@ -691,7 +691,7 @@ Interested? [read on here](NpcShops)
 * Create an awesome adventure dungeon and lock players within it (like in example above)
 * **If you create something awesome with events, don't hesitate to share it with the rest of the world!**
 
-#  User-Created Events
+##  User-Created Events
 
 This section is for event scripts that users themselves have created for their servers.
 Format your text code as follows.
