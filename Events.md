@@ -712,8 +712,7 @@ say #PLAYER "Sample code"
 NOTE: Replace the apostrophes with the grave character, which looks like this: **`** This tells GitHub that it's a block of code.
 
 
-#### Command redirection
-_Code by ginbot86_
+#### Command redirection, by ginbot86
 
 This event takes a command not normally supported by SimpleServer, such as **/sethome**, and redirects into **/home set**, and notifiying the player that it was automatically redirected.
 
