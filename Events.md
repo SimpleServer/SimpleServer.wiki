@@ -717,9 +717,10 @@ NOTE: Replace the apostrophes with the grave character, which looks like this: *
 This event takes a command not normally supported by SimpleServer, such as **/sethome**, and redirects into **/home set**, and notifiying the player that it was automatically redirected.
 
 ```xml
-<command name="sethome" event="sethome" allow="*">
+<command name="sethome" event="sethome" allow="1+"/>
 
 <event name="sethome">
 say #PLAYER "Redirecting command to /home set."
 execcmd #PLAYER home set
+</event>
 ```
