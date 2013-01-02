@@ -690,3 +690,29 @@ Interested? [read on here](NpcShops)
 * Create some logic riddle and use event-buttons instead of tendious redstone circuits
 * Create an awesome adventure dungeon and lock players within it (like in example above)
 * **If you create something awesome with events, don't hesitate to share it with the rest of the world!**
+
+# User-Created Events
+This section is for event scripts that users themselves have created for their servers.
+Format your text code as follows.
+
+```
+'''xml
+<event name="YourCodeHere">
+say #PLAYER "Sample code"
+</event>
+'''
+```
+NOTE: Replace the apostrophes with the grave character, which looks like this: **`** This tells GitHub that it's a block of code.
+
+
+## Command redirection
+_Code by ginbot86_
+This event takes a command not normally supported by SimpleServer, such as /sethome, and redirects into /home set, and notifiying the player that it was automatically redirected.
+
+```xml
+<command name="sethome" event="sethome" allow="*">
+
+<event name="sethome">
+say #PLAYER "§eRedirecting the §6/sethome§e command to §6/home set"
+execcmd #PLAYER home set
+```
