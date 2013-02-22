@@ -113,7 +113,7 @@ execcmd gps
 So if a player issues ``/test`` or ``/test2`` without arguments, he will be greeted and shown his coordinates. If the player issues e.g. ``/test foobar``, foobar is the top element of the stack (they are popped in the order they are passed, for convenience), so _foobar_ is written instead of the player name. **So this is more or less a generic "command line interface" to call arbitrary events, which in turn can be used to automate some other player commands.**
 
 ### Area hooks
-If you have some action you want to be executed which can not be bound to a single point, rather than making lots of events, create an area as usual and then bind the event code to be executed to the ``event`` attribute. The event will be called with the action and the area name.
+If you have some action you want to be executed which can not be bound to a single point, rather than making lots of events, create an area as usual and then bind the event code to be executed to the ``event`` attribute. The event will be called with the action and the area name; the action will be the string "enter" and "leave" when the player enters and exits an area, respectively.
 
 For example: you want to designate an area where players are switched into creative mode and back to survival when they leave it, without forcing them to enter commands:
 
