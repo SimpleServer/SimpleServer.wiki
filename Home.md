@@ -5,9 +5,11 @@ For Minecraft 1.4.6 & 1.4.7
 
 Released: 23 December 2012
 
-### Latest Offical Version:
+### Latest Offical Version: [8.4.7](http://cl.ly/LnRr)
 
-Released:
+For Minecraft 1.4.6 & 1.4.7
+
+Released: 23 December 2012
 
 ### Latest Unofficial Version: [8.4.8](https://www.dropbox.com/s/9vklasr6cxmnu3c/SimpleServer.jar)
 
