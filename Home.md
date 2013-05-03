@@ -1,6 +1,6 @@
 ## User Guides
 ### Installation
-* [[Versions & Download|Version Checker]]
+* [[Versions & Download]]
 * [[Windows|Installing-On-Windows]]
 * [[Mac OS X|Installing-on-Mac-OS-X]]
 * [[Linux/BSD|Installing-on-Linux-BSD]]
