@@ -1,14 +1,16 @@
-## Recommended Offical Version: [8.4.7](http://cl.ly/LnRr)
+The official downloads can be found on [SourceForge](https://sourceforge.net/projects/mcsimpleserver/files/?source=navbar).
+
+## Recommended Offical Version (stable): [8.4.7](http://cl.ly/LnRr)
 
 **For Minecraft** _1.4.6 & 1.4.7_
 
 **Released** _23 December 2012_
 
-## Latest Offical Version: [8.4.7](http://cl.ly/LnRr)
+## Latest Offical Version (unstable): [8.4.8](https://sourceforge.net/projects/mcsimpleserver/files/SimpleServer%208.4.8%20unstable/)
 
-**For Minecraft** _1.4.6 & 1.4.7_
+**For Minecraft** _1.5_
 
-**Released** _23 December 2012_
+**Released** _03 May 2013_
 
 ## Latest Unofficial Version: [8.4.8](https://www.dropbox.com/s/9vklasr6cxmnu3c/SimpleServer.jar)
 
