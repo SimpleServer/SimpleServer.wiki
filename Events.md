@@ -396,6 +396,24 @@ Introduces a comment line (**rem**ark). Anything after it is just ignored. Shoul
 
 Prints a string value to the console, also printing the current event and line. It is meant for debugging your scripts.
 
+#### log
+**Form:** ``log strval``
+
+**Example:** ``log "Let's make a note of this."``
+
+**Effect:** Prints the text to the events log file: ``2013-05-29 23:54:48	SomeEvent @L1	Let's make a note of this.``
+
+Prints a string value to a log file rather than the console. Useful for keeping track of event usage (say, recording every time someone walks on a pressure plate).
+
+#### logprint
+**Form:** ``logprint strval``
+
+**Example:** ``logprint "Let's make a note of this."``
+
+**Effect:** Prints the text to the events log file: ``2013-05-29 23:54:48	SomeEvent @L1	Let's make a note of this.`` and also prints to the console: ``L1@SomeEvent msg: Let's make a note of this.``
+
+Prints a string value to a log file, and prints to the console at the same time.
+
 ## Postfix expression operators
 The scripting language uses postfix expressions for two reasons:
 
