@@ -742,3 +742,89 @@ say #PLAYER "Redirecting command to /home set."
 execcmd #PLAYER home set
 </event>
 ```
+
+
+#### LastOn, by Xyvius
+
+This event provides a quick output of the last few (# is configurable, default is 4) players on. As of V2.0 it also tracks the Most players that have been on at once, broadcasting whenever a new record is set.
+
+The event should be called from the onPlayerConnect event. See the example below. (I preceed it with a sleep in order to delay the initial output till after the other "On Connect" items (i.e. MOTD, etc.)
+
+```xml
+<event name="onPlayerConnect">
+    sleep 1000
+    run lastOn true
+</event>
+```
+Note:  The event is called from the onPlayerConnect event using the argument "true".  This is to be set anytime that you want the event to actually update the player name list.  The reason for this, if it is not obvious, is so that if you desire you can also set up a custom command which allows your players to view this data at will without "reordering" the list every time they do so. (See example below)
+
+```xml
+<command name="laston" allow="1+" event="lastOn"/>
+```
+
+To customize the number of Player names displayed (I use 7 on my server) simply change #numDisp from 4 to whatever you would like and adjust the number of global variables at the bottom to match (The naming scheme should be obvious).
+
+```xml
+<event name="lastOn">
+rem Init Vars
+	set '#update '#rest to #POP Aexplode
+	set '#numDisp 4
+	set '#count #numDisp
+	set '#msg " "
+	set '#players getplayers
+	set '#numOn #players Asize
+		
+rem Disp Header
+	say #PLAYER "§6-=== Last" #numDisp .. "Players to LogOn / ReSpawn ===- §1(lastOn v2.0 By:Xyvius)§r" ..
+		
+rem Disp last players on
+	while #count 0 gt
+		set '#msgA "§6" #count . ":§f" .
+		set '#msgB "'$lastOn_" #count . evalvar
+		if #msgB "Xyvius" eq
+			set '#msgA "§b" #count . ":§9" .
+		endif			
+		set '#msg #msg #msgA .. #msgB ..
+		dec '#count
+	endwhile
+	say #PLAYER #msg
+
+rem Set $lastOn_X (Max On Simu.)
+	if #numOn $lastOn_X gt
+		set '$lastOn_X #numOn
+		broadcast "§6New Record! - Most Players Online: §e" $lastOn_X .. " §6Players§r" ..
+	else
+		say #PLAYER "§6-=== Most players Online: §e" $lastOn_X .. " §6Players§r" ..
+	endif
+	
+rem Update List?
+	if #update true eq
+	rem Check player in list?
+		set '#limit #numDisp
+		while #count #numDisp lt
+			inc '#count
+			set '#player "'$lastOn_" #count . evalvar
+			if #PLAYER #player eq
+				set '#limit #count
+			endif
+		endwhile
+	rem Set Shift Limit
+		if #limit #count lt
+			set '#count #limit
+		endif
+	rem Shift names
+		while #count 1 gt
+			set '$lastOn_ #count . '$lastOn_ #count 1 - . evalvar
+			dec '#count
+		endwhile
+	rem Set player to last on
+		set '$lastOn_1 #PLAYER
+	endif
+
+</event>
+<event name="lastOn_1" value="---"/>
+<event name="lastOn_2" value="---"/>
+<event name="lastOn_3" value="---"/>
+<event name="lastOn_4" value="---"/>
+<event name="lastOn_X" value="0"/>
+```
