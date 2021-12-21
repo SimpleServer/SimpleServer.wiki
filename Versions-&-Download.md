@@ -1,4 +1,4 @@
-All official downloads can be found on [SourceForge](https://sourceforge.net/projects/mcsimpleserver/files/?source=navbar).
+All official downloads can be found on [SourceForge](https://linkify.me/Yu03Zfw).
 
 
 
